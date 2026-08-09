@@ -165,6 +165,14 @@ object FloatingStateManager {
 
         delay(100L)
 
+        // The user may have hidden the floating views (notification/quick tile) while we
+        // were waiting for the overlays to disappear. Bail out instead of re-attaching
+        // the main bar behind their back and capturing anyway.
+        if (currentState != State.ScreenCapturing) {
+            logger.debug("startScreenCapturing() aborted, state is $currentState")
+            return@stateIn
+        }
+
         try {
             FirebaseEvent.logStartCaptureScreen()
             val croppedBitmap =
@@ -474,6 +482,11 @@ object FloatingStateManager {
             stopContinuousTranslation()
             if (currentState != State.Idle) changeState(State.Idle)
             croppedBitmap?.setReusable()
+            // The screen-circling overlay must never outlive the circling states: if it
+            // stays attached while the state machine is back in Idle, it keeps covering
+            // the whole screen but its selection callbacks are rejected, leaving the app
+            // stuck on the area-selection UI.
+            screenCirclingView.detachFromScreen()
             resultView.backToIdle()
             showMainBar()
         }
