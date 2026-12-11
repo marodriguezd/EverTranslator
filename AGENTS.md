@@ -8,6 +8,13 @@
 
 **EverTranslator** es una aplicación Android de traducción en pantalla (overlay/OCR).
 
+### Identidad y privacidad (REGLA GRABADA A FUEGO)
+
+- 🆔 **Identidad estándar del mantenedor:** `applicationId` y namespace son `com.marodriguezd.evertranslator` (dev: `com.marodriguezd.evertranslator_debug`), y los paquetes Kotlin viven bajo ese mismo prefijo. No volver a `tw.firemaples.onscreenocr` (ese queda solo como atribución del fork original en `NOTICE.md` y en el código heredado de `deprecated/`).
+- 🚫 **Sin anuncios ni telemetría:** la app no integra AdMob ni Firebase (Analytics, Crashlytics, Performance, Remote Config) ni ningún SDK equivalente. Los eventos y trazas se quedan en el dispositivo (`log/EventLog.kt`, `log/PerformanceTracer.kt`) y la configuración se empaqueta en el APK (`config/AppConfig.kt`). No reintroducirlos sin decisión expresa del mantenedor.
+- 🏷️ **Releases siempre en pre-release:** `release.yml` publica con `prerelease: true`; ninguna release pasa a estable (Latest) sin la prueba y el visto bueno del mantenedor.
+- 🧪 **La CI corre los tests:** `ci.yml` ejecuta `testDevDebugUnitTest` además de compilar `assembleDevDebug`; no quitar ese paso.
+
 ---
 
 ## 2. CI/CD y Workflows

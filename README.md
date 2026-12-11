@@ -121,7 +121,21 @@ This project utilizes GitHub Actions for continuous integration and automated re
   Automatically builds and tests every push or pull request to `master`. Debug APKs are preserved as workflow artifacts.
 
 - **Automated Releases (`.github/workflows/release.yml`)**:  
-  Triggered automatically on new version tags (`v*`) or manually via **Workflow Dispatch**. Generates signed, installable APKs directly attached to the corresponding [GitHub Release](https://github.com/marodriguezd/EverTranslator/releases).
+  Triggered automatically on new version tags (`v*`) or manually via **Workflow Dispatch**. Generates signed, installable APKs directly attached to the corresponding [GitHub Release](https://github.com/marodriguezd/EverTranslator/releases). Every release is published as a **pre-release** until the maintainer has tested it thoroughly and promotes it manually.
+
+> **Identity change (3.1.28)**: the application id / namespace moved from the
+> original upstream `tw.firemaples.onscreenocr` to the maintainer standard
+> `com.marodriguezd.evertranslator` (dev builds: `com.marodriguezd.evertranslator_debug`).
+> Because Android treats this as a different app, 3.1.28 installs alongside
+> older versions instead of updating them; uninstall the old build once you
+> have switched. This is also the first release with **no ads and no
+> telemetry at all**: the AdMob and Firebase (Analytics, Crashlytics,
+> Performance, Remote Config) integrations were removed, so the statement
+> above is now literally true. Configuration that used to come from Firebase
+> Remote Config is bundled in the APK (`AppConfig`); the Microsoft Azure
+> provider reads its subscription key from the bundled string resource
+> `microsoftSubscriptionKey` (empty by default — the on-device ML Kit
+> providers need no key).
 
 - **Custom Release Keystore (GitHub Secrets)**:  
   Configure `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` in repository secrets for custom signing. If unconfigured, GitHub Actions generates a valid self-signed release keystore automatically.

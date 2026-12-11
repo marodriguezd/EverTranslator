@@ -28,5 +28,6 @@ In accordance with **Section 5(a) of the GNU General Public License v3.0**, this
 2. **Modernization & Refactoring**: Upgraded build toolchains to modern Android SDK standards (API Level 34 / compileSdk 34), Gradle 8+, and JDK 17.
 3. **UI & Performance Enhancements**: Introduced Material Design 3 dynamic themes, optimized screen capture grid sampling (`ScreenExtractor.kt`), and improved bitmap cache recycling.
 4. **Maintenance & Bug Fixes**: Continuous refactoring, bug fixes, and active maintenance driven by standalone commits.
+5. **Identity & Privacy Sanitation (3.1.28)**: Renamed the application id, namespace and Kotlin packages from `tw.firemaples.onscreenocr` to `com.marodriguezd.evertranslator`; removed the AdMob advertising integration and all Firebase services (Analytics, Crashlytics, Performance, Remote Config) so the app ships with no ads and no telemetry — events and traces are logged locally only, and configuration is bundled in the APK; releases are now always published as pre-releases until manually promoted by the maintainer.
 
 All original copyrights remain with their respective copyright holders.

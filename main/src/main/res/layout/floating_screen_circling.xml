@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@color/circlingView_background">
 
-    <tw.firemaples.onscreenocr.floatings.screenCircling.ProgressBorderView
+    <com.marodriguezd.evertranslator.floatings.screenCircling.ProgressBorderView
         android:id="@+id/view_progressBorder"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -14,7 +14,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <tw.firemaples.onscreenocr.floatings.screenCircling.CirclingView
+    <com.marodriguezd.evertranslator.floatings.screenCircling.CirclingView
         android:id="@+id/view_circlingView"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -23,7 +23,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <tw.firemaples.onscreenocr.floatings.screenCircling.HelperTextView
+    <com.marodriguezd.evertranslator.floatings.screenCircling.HelperTextView
         android:id="@+id/view_helperText"
         android:layout_width="0dp"
         android:layout_height="0dp"
