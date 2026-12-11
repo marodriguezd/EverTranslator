@@ -5,6 +5,45 @@ plugins {
     id 'androidx.navigation.safeargs.kotlin'
 }
 
+// Gauntlet gate 1: format, via the ktlint CLI as a plain JavaExec task
+// (the ktlint-gradle plugin's worker daemons are unreliable in restricted
+// network sandboxes; a JavaExec needs no loopback IPC). Pre-existing
+// violations live in the baseline; anything new fails the build.
+// Regenerate the baseline by deleting ktlint-baseline.xml and running
+// :main:ktlintGenerateBaseline.
+configurations {
+    ktlintTool
+}
+
+dependencies {
+    ktlintTool 'com.pinterest.ktlint:ktlint-cli:1.2.1'
+}
+
+def ktlintArgs = [
+    '--baseline=ktlint-baseline.xml',
+    'src/main/java/**/*.kt',
+    'src/test/java/**/*.kt',
+    'src/androidTest/java/**/*.kt',
+]
+
+tasks.register('ktlintCheck', JavaExec) {
+    group = 'verification'
+    description = 'Gauntlet gate 1: ktlint format check (baseline-aware).'
+    classpath = configurations.ktlintTool
+    mainClass = 'com.pinterest.ktlint.Main'
+    jvmArgs '-Xmx1g'
+    args = ktlintArgs
+}
+
+tasks.register('ktlintGenerateBaseline', JavaExec) {
+    group = 'verification'
+    description = 'Regenerates ktlint-baseline.xml (delete the file first).'
+    classpath = configurations.ktlintTool
+    mainClass = 'com.pinterest.ktlint.Main'
+    jvmArgs '-Xmx1g'
+    args = ktlintArgs
+}
+
 android {
     compileSdk 34
     buildToolsVersion = "34.0.0"
@@ -88,6 +127,14 @@ android {
                 signingConfig signingConfigs.playStore
             }
         }
+    }
+
+    // Gauntlet gate 2: Android lint, warnings as errors. Pre-existing
+    // findings live in the baseline; anything new fails the build.
+    lint {
+        warningsAsErrors = true
+        abortOnError = true
+        baseline = file('lint-baseline.xml')
     }
 
     compileOptions {
