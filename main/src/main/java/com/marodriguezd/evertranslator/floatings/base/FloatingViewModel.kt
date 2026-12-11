@@ -1,0 +1,5 @@
+package com.marodriguezd.evertranslator.floatings.base
+
+import kotlinx.coroutines.CoroutineScope
+
+open class FloatingViewModel(protected val viewScope: CoroutineScope)

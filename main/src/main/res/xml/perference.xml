@@ -105,7 +105,7 @@
             android:summary="@string/pref_summary_enable_continuous_translation"
             android:title="@string/pref_title_enable_continuous_translation" />
 
-        <tw.firemaples.onscreenocr.pages.setting.DecimalSeekBarPreference
+        <com.marodriguezd.evertranslator.pages.setting.DecimalSeekBarPreference
             android:defaultValue="20"
             android:dependency="pref_enable_continuous_translation"
             android:key="pref_continuous_translation_interval"

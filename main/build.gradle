@@ -3,20 +3,6 @@ plugins {
     id 'kotlin-android'
     id 'kotlin-kapt'
     id 'androidx.navigation.safeargs.kotlin'
-    id 'com.google.gms.google-services'
-    id 'com.google.firebase.crashlytics'
-    id 'com.google.firebase.firebase-perf'
-}
-
-def buildParams = getGradle().getStartParameter().toString().toLowerCase()
-
-task ensureFiles {
-    if (buildParams.contains("ProdRelease".toLowerCase())) {
-        println("#### Checking must-have files ####")
-        assert file("./src/prod/google-services.json").exists()
-        assert file("./src/prod/res/values/config_ad.xml").exists()
-        println("#### Must-have files included ####")
-    }
 }
 
 android {
@@ -24,19 +10,18 @@ android {
     buildToolsVersion = "34.0.0"
 
     defaultConfig {
-        applicationId "tw.firemaples.onscreenocr"
+        applicationId "com.marodriguezd.evertranslator"
         minSdkVersion 21
         targetSdkVersion 33
-        versionCode 119
-        versionName "3.1.27"
+        versionCode 120
+        versionName "3.1.28"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField "boolean", "DISABLE_LOGGING", "true"
-        buildConfigField "boolean", "ENABLE_ADS", "true"
     }
 
-    namespace 'tw.firemaples.onscreenocr'
+    namespace 'com.marodriguezd.evertranslator'
 
     signingConfigs {
         release {
@@ -90,10 +75,9 @@ android {
     productFlavors {
         dev {
             dimension "tier"
-            applicationId "tw.firemaples.onscreenocr_debug"
+            applicationId "com.marodriguezd.evertranslator_debug"
 
             buildConfigField "boolean", "DISABLE_LOGGING", "false"
-            buildConfigField "boolean", "ENABLE_ADS", "false"
         }
         prod {
             dimension "tier"
@@ -161,14 +145,6 @@ dependencies {
     // required to avoid crash on Android 12 API 31
     implementation 'androidx.work:work-runtime-ktx:2.8.1'
 
-    // Firebase
-    implementation platform('com.google.firebase:firebase-bom:32.6.0')
-    implementation 'com.google.firebase:firebase-crashlytics'
-    implementation 'com.google.firebase:firebase-analytics'
-    //  implementation 'com.google.firebase:firebase-core'
-    implementation 'com.google.firebase:firebase-config'
-    implementation 'com.google.firebase:firebase-perf'
-
     // Google MLKit - Text recognition v2
     // To recognize Latin script
     implementation 'com.google.mlkit:text-recognition:16.0.0'
@@ -214,34 +190,6 @@ dependencies {
 
     // koral--/android-gif-drawable
     implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.28'
-
-//    // Ad network mediation - Mopub
-//    implementation('com.mopub:mopub-sdk:+@aar') {
-//        transitive = true
-//    }
-//    implementation('com.mopub:mopub-sdk-banner:+@aar') {
-//        transitive = true
-//    }
-//    // Facebook Ad network - Audience network
-//    implementation 'com.facebook.android:audience-network-sdk:6.5.0'
-//    implementation 'com.mopub.mediation:facebookaudiencenetwork:6.5.0.0'
-//    // Google Ad network - Admob
-//    implementation 'com.google.android.gms:play-services-ads:20.6.0'
-//    implementation 'com.mopub.mediation:admob:20.2.0.0'
-//    // Adcolony Ad network
-//    implementation 'com.adcolony:sdk:4.5.0'
-//    implementation 'com.mopub.mediation:adcolony:4.5.0.1'
-
-    // Admob
-    implementation 'com.google.android.gms:play-services-ads:22.5.0'
-    // Facebook Ad network
-    implementation 'com.google.ads.mediation:facebook:6.16.0.0'
-    // Adcolony Ad network
-    implementation 'com.google.ads.mediation:adcolony:4.8.0.2'
-    // To fix build failed with issue
-    // Missing class com.facebook.infer.annotation.Nullsafe (referenced from: com.facebook.ads.NativeAdBase)
-    // https://stackoverflow.com/a/74718984/2906153
-    implementation 'com.facebook.infer.annotation:infer-annotation:0.18.0'
 
     // TouchImageView
     implementation 'com.github.MikeOrtiz:TouchImageView:3.6'

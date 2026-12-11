@@ -31,10 +31,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.EverTranslator">
 
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="@string/admob_application_id" />
-
         <activity
             android:name=".pages.launch.LaunchActivity"
             android:exported="true"

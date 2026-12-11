@@ -108,6 +108,8 @@ jobs:
           files: release_assets/*
           generate_release_notes: true
           draft: false
-          prerelease: false
+          # House policy: every release ships as a pre-release until the
+          # maintainer has tested it thoroughly and promotes it manually.
+          prerelease: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

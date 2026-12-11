@@ -6,7 +6,7 @@
     android:layoutDirection="ltr"
     android:background="@color/dialogOutside">
 
-    <tw.firemaples.onscreenocr.floatings.result.TextBoundingBoxView
+    <com.marodriguezd.evertranslator.floatings.result.TextBoundingBoxView
         android:id="@+id/view_textBoundingBoxView"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
