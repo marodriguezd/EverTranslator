@@ -1,34 +1,34 @@
-# AGENTS.md — Guía para asistentes de IA
+# AGENTS.md — EverTranslator
 
-> Archivo de instrucciones para agentes IA que trabajen en este repositorio (`EverTranslator`). Define stack, reglas de CI/CD y convenciones agénticas.
+Traductor de pantalla Android (Kotlin): burbuja overlay + MediaProjection + OCR on-device (ML Kit / Tesseract) + traducción. Fork GPL-3.0 de FireMaples/EverTranslator; la atribución vive en `NOTICE.md`.
 
----
+Toda regla mecanizable vive como mecanismo y este manual solo la referencia. Lo no mecanizable va marcado «solo disciplina». Si el manual y el código discrepan, manda el código y el manual se corrige en la misma tarea.
 
-## 1. Resumen del Proyecto
+## El Gauntlet — tras cada tarea, en este orden
 
-**EverTranslator** es una aplicación Android de traducción en pantalla (overlay/OCR).
+```bash
+./gauntlet.sh
+```
 
-### Identidad y privacidad (REGLA GRABADA A FUEGO)
+1. **Formato** — `:main:ktlintCheck` (ktlint CLI 1.2.1 como tarea JavaExec en `main/build.gradle`; estilo en `main/.editorconfig`). Lo preexistente vive en `main/ktlint-baseline.xml`; toda violación nueva falla. Regenerar la baseline (borrar el fichero y correr `:main:ktlintGenerateBaseline`) solo al adoptar una versión nueva, nunca para tapar una violación propia.
+2. **Análisis** — `:main:lintDevDebug` con `warningsAsErrors`: lo preexistente vive en `main/lint-baseline.xml`; todo aviso nuevo falla.
+3. **Tests unitarios** — `:main:testDevDebugUnitTest`, suite al 100% en verde.
+4. **Guardarraíles** — `GuardrailsTest` (también corre dentro de la suite; el paso 4 lo aísla para que el fallo se vea).
 
-- 🆔 **Identidad estándar del mantenedor:** `applicationId` y namespace son `com.marodriguezd.evertranslator` (dev: `com.marodriguezd.evertranslator_debug`), y los paquetes Kotlin viven bajo ese mismo prefijo. No volver a `tw.firemaples.onscreenocr` (ese queda solo como atribución del fork original en `NOTICE.md` y en el código heredado de `deprecated/`).
-- 🚫 **Sin anuncios ni telemetría:** la app no integra AdMob ni Firebase (Analytics, Crashlytics, Performance, Remote Config) ni ningún SDK equivalente. Los eventos y trazas se quedan en el dispositivo (`log/EventLog.kt`, `log/PerformanceTracer.kt`) y la configuración se empaqueta en el APK (`config/AppConfig.kt`). No reintroducirlos sin decisión expresa del mantenedor.
-- 🏷️ **Releases siempre en pre-release:** `release.yml` publica con `prerelease: true`; ninguna release pasa a estable (Latest) sin la prueba y el visto bueno del mantenedor.
-- 🧪 **La CI corre los tests:** `ci.yml` ejecuta `testDevDebugUnitTest` además de compilar `assembleDevDebug`; no quitar ese paso.
+CI (`.github/workflows/ci.yml`) ejecuta el mismo `./gauntlet.sh` en cada PR y push a `master`; si una puerta falla, no hay build.
 
----
+## Reglas con mecanismo (guardarraíles en `main/src/test/java/com/marodriguezd/evertranslator/guardrails/GuardrailsTest.kt`)
 
-## 2. CI/CD y Workflows
+- **Identidad estándar:** `applicationId` y namespace `com.marodriguezd.evertranslator` (dev: `…_debug`); paquetes Kotlin bajo ese prefijo. → guardarraíl «identity is the maintainer standard» y «no source file uses the upstream package».
+- **Sin anuncios ni telemetría:** nada de AdMob, Firebase (Analytics, Crashlytics, Performance, Remote Config) ni SDKs equivalentes; eventos y trazas solo locales (`log/EventLog.kt`, `log/PerformanceTracer.kt`), configuración empaquetada (`config/AppConfig.kt`). → guardarraíl «no ads or firebase anywhere in the build».
+- **Releases siempre en pre-release:** `release.yml` publica con `prerelease: true`; ninguna pasa a Latest sin la prueba y el visto bueno de Miguel. → guardarraíl «releases are always pre-release».
+- **La CI corre el Gauntlet** y el Gauntlet conserva su orden. → guardarraíles «ci runs the gauntlet» y «gauntlet steps stay in order».
+- **Versión documentada:** `NOTICE.md` nombra la `versionName` vigente de `main/build.gradle`. → guardarraíl «notice documents the current version».
+- Si un cambio altera un hecho fijado por un guardarraíl, el guardarraíl se actualiza en la misma tarea y el motivo va en el commit. → solo disciplina.
 
-### Build Pipeline & Continuous Integration (REGLA GRABADA A FUEGO)
+## Flujo y releases
 
-- 🤖 **Compilaciones y CI:** Se realizan a través de GitHub Actions (`.github/workflows/ci.yml`).
-- 🚀 **Compilaciones de Lanzamiento (Release):** Se realizan a través de GitHub Actions (`.github/workflows/release.yml`).
-- 🛠️ **Disparador Manual Obligatorio (`workflow_dispatch`):** Todos los workflows de release (`release.yml`) deben mantener habilitado `workflow_dispatch` en su bloque `on:` y `tag_name: ${{ inputs.tag_name || github.ref_name }}` en el paso de publicación. Esto garantiza resiliencia si GitHub Actions sufre un outage o pierde un evento de tag.
-
-### Regla de validación por entorno (REGLA GRABADA A FUEGO)
-
-Los agentes deben validar compilaciones según el host donde se ejecutan:
-
-- 📱 **Host tipo dispositivo móvil / embebido (p. ej. Android userspace ARM64 sin KVM): NUNCA ejecutar compilaciones pesadas locales.** `./gradlew assembleRelease`, etc., sobrecargan el sistema. Toda validación de compilación se realiza vía GitHub Actions: `git commit` + `git push` a `master` dispara el CI en GitHub. El agente lee el resultado con `gh run list` / `gh run view`.
-- 💻 **Equipo físico (portátil/ordenador del mantenedor):** Se puede compilar localmente con Gradle si se desea.
-- 🛠️ `gh` está autenticado como el mantenedor en el host embebido; úsalo para inspeccionar runs del CI en vez de compilar localmente.
+- Todo cambio entra por rama y PR; subir la rama y abrir la PR no requiere permiso. **Fusionar y borrar la rama se acuerda con Miguel en cada caso**, aunque la CI esté en verde. → solo disciplina.
+- Builds y releases solo por GitHub Actions: `ci.yml` compila; `release.yml` (tags `v*` o `workflow_dispatch`, con `tag_name: ${{ inputs.tag_name || github.ref_name }}`) firma y adjunta los APK. La firma persistente sale de los secretos `KEYSTORE_*`; nunca se publica una release firmada con la clave debug como si fuera la buena. → solo disciplina.
+- Dependencias y toolchain en la última versión completamente estable (hoy: AGP 8.1.3, Kotlin 1.9.10, Gradle 8.3, JDK 17). → solo disciplina.
+- En esta máquina no se compila a pelo con `./gradlew`: se usa el wrapper local documentado en las notas del mantenedor; en CI manda `./gauntlet.sh` tal cual. → solo disciplina.

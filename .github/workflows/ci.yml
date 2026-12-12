@@ -20,10 +20,21 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
+    - name: Prune platforms that AGP 8.1 lint cannot parse
+      # Lint in AGP 8.1 crashes on platforms whose ApiLevel is not an
+      # integer (e.g. android-37.0 ships ApiLevel=37.0). Drop any such
+      # platform from the runner SDK; the app only needs android-34.
+      run: |
+        for p in "$ANDROID_HOME"/platforms/*/; do
+          if grep -q "ApiLevel=.*\." "$p/source.properties" 2>/dev/null; then
+            echo "Removing unparsable platform $p"
+            rm -rf "$p"
+          fi
+        done
     - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
-    - name: Run unit tests
-      run: ./gradlew testDevDebugUnitTest
+      run: chmod +x gradlew gauntlet.sh
+    - name: Gauntlet (format, lint, unit tests, guardrails)
+      run: ./gauntlet.sh
     - name: Build with Gradle
       run: ./gradlew assembleDevDebug
     - name: Upload debug APK
