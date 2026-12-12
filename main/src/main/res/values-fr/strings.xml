@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EverTranslator</string>
+
+    <string name="channel_default">Canal de notification par défaut</string>
+
+    <string name="version_history_url">https://firemaples.github.io/EverTranslator/version_history.html</string>
+
+    <string name="translation_provider_microsoft_azure">Microsoft Azure</string>
+    <string name="translation_provider_google_ml_kit">Google MLKit</string>
+    <string name="translation_provider_google_translate_app">Application Google Traduction</string>
+    <string name="translation_provider_Bing_translate_app">Application Microsoft Translator</string>
+    <string name="translation_provider_Papago_translate_app">Application Papago Translator</string>
+    <string name="translation_provider_yandex_translate_app">Application Yandex Translate</string>
+    <string name="translation_provider_other_translate_app">Autre application de traduction</string>
+    <string name="translation_provider_none">OCR uniquement</string>
+    <string name="ocr_provider_google_ml_kit">Google MLKit (recommandé)</string>
+    <string name="ocr_provider_tesseract">Tesseract</string>
+
+    <string name="pref_title_use_simple_style">Utiliser le style simple</string>
+    <string name="pref_summary_use_simple_style">Style simple :\nUtilise un seul bouton pour réduire la barre flottante, touchez-le pour rechercher des textes, appuyez longuement pour afficher le menu, faites-le glisser pour déplacer la barre.\n\nStyle complet :\nAffiche deux boutons, l\'un pour rechercher des textes, l\'autre pour afficher le menu et déplacer la barre en la faisant glisser.</string>
+    <string name="pref_title_enable_fade_out_while_idle">Activer l\'estompage en cas d\'inactivité</string>
+    <string name="pref_title_fade_out_after_seconds">Estomper après (secondes)</string>
+    <string name="pref_title_opaque_percentage">Pourcentage d\'opacité (%)</string>
+    <string name="pref_category_floating_bar">Barre flottante</string>
+    <string name="pref_category_text_blocks_selector">Sélecteur de blocs de texte</string>
+    <string name="pref_joiner_between_text_blocks">Séparateur entre les blocs de texte</string>
+    <string name="pref_other_settings">Autres réglages</string>
+    <string name="pref_category_continuous_translation">Traduction continue (sous-titres)</string>
+    <string name="pref_title_enable_continuous_translation">Activer la traduction continue</string>
+    <string name="pref_summary_enable_continuous_translation">Relit en permanence la zone sélectionnée et actualise automatiquement la traduction. Utile pour les sous-titres. Le texte inchangé n\'est pas traduit à nouveau.</string>
+    <string name="pref_title_continuous_translation_interval">Intervalle d\'actualisation (secondes)</string>
+    <string name="pref_summary_continuous_translation_interval">Fréquence à laquelle la zone sélectionnée est capturée à nouveau.</string>
+    <string name="msg_continuous_translation_running">Traduction en direct ACTIVÉE</string>
+    <string name="pref_title_translation_only_mode">Traduction seule (texte flottant)</string>
+    <string name="pref_summary_translation_only_mode">Affiche uniquement le texte traduit par-dessus l\'écran : aucun bloc OCR, aucune barre d\'icônes et aucun arrière-plan assombri.</string>
+    <string name="pref_title_translation_text_color">Couleur du texte traduit</string>
+    <string name="pref_title_translation_text_size">Taille du texte traduit (sp)</string>
+    <string name="pref_summary_translation_text_size">Taille de police du texte traduit.</string>
+    <string name="pref_title_translation_panel_opacity">Opacité du panneau (%)</string>
+    <string name="pref_summary_translation_panel_opacity">Transparence du cadre derrière le texte. Le texte lui-même reste toujours entièrement opaque.</string>
+    <string name="pref_save_last_selected_area">Enregistrer la dernière zone sélectionnée</string>
+    <string name="pref_exit_app_while_spen_inserted">Quitter l\'application lorsque le S Pen est inséré (Samsung uniquement)</string>
+    <string name="pref_member_last_main_bar_position">Mémoriser la dernière position de la barre principale</string>
+    <string name="pref_result_panel">Panneau de résultats</string>
+    <string name="pref_auto_copy_the_recognized_result">Copier automatiquement le résultat reconnu</string>
+    <string name="pref_hide_recognized_result_after_translated">Masquer le résultat reconnu après la traduction</string>
+    <string name="pref_category_text_recognition">Reconnaissance de texte</string>
+    <string name="pref_capturing_screen_timeout">Délai de capture d\'écran (secondes)</string>
+    <string name="pref_title_enable_unrecommended_lang_items">Afficher les options de langues non recommandées</string>
+    <string name="pref_title_remove_end_dash">Supprimer les tirets de fin de ligne</string>
+    <string name="pref_summary_remove_end_dash">Supprime les tirets à la fin des lignes</string>
+    <string name="pref_summary_unrecommended_items_will_show_in_red">Les options non recommandées s\'afficheront en rouge</string>
+    <string name="pref_title_remove_line_breaks_in_block">Supprimer les sauts de ligne dans les blocs de texte</string>
+    <string name="pref_summary_remove_line_breaks_in_block">Évite les coupures de paragraphe dues aux sauts de ligne</string>
+    <string name="pref_bypass_battery_optimization">Ignorer l\'optimisation de la batterie</string>
+    <string name="pref_summary_bypass_battery_optimization">EverTranslator a besoin de [Ignorer l\'optimisation de la batterie] pour éviter d\'être fermé en arrière-plan.</string>
+    <string name="pref_title_remove_spaces_in_cjk">Supprimer les espaces dans le texte chinois, japonais et coréen</string>
+    <string name="pref_summary_remove_spaces_in_cjk">Supprime les espaces lorsque la langue d\'OCR est le chinois, le japonais ou le coréen</string>
+    <string name="pref_category_translation">Traduction</string>
+    <string name="pref_summary_mymemory_email">Vous pouvez fournir une adresse e-mail valide à la traduction MyMemory pour un quota de 50000 caractères par jour.\nEverTranslator n\'utilisera jamais cette adresse à d\'autres fins.</string>
+    <string name="pref_title_mymemory_email">E-mail MyMemory</string>
+    <string name="pref_screenshot">Capture d\'écran</string>
+    <string name="pref_summary_on_keep_media_projection_resources">Conserver les ressources jusqu\'au redémarrage</string>
+    <string name="pref_summary_off_keep_media_projection_resources">Libérer les ressources après utilisation</string>
+
+    <string name="menu_setting">Réglages</string>
+    <string name="menu_privacy_policy">Politique de confidentialité</string>
+    <string name="menu_about">À propos</string>
+    <string name="menu_version_history">Historique des versions</string>
+    <string name="menu_readme">Lisez-moi</string>
+    <string name="menu_hide">Masquer</string>
+    <string name="menu_exit">Quitter</string>
+
+    <string name="text_ocr_language">Langue d\'OCR</string>
+    <string name="text_translation">Traduction</string>
+    <string name="text_field_provider">Fournisseur :</string>
+    <string name="text_field_language">Langue :</string>
+    <string name="text_close">Fermer</string>
+    <string name="text_ocr_text">Texte OCR</string>
+    <string name="text_translated_text">Texte traduit</string>
+    <string name="text_translated_by">traduit par</string>
+    <string name="msg_models_to_download">Ces modèles de langue ne sont pas encore téléchargés. Voulez-vous les télécharger maintenant ?</string>
+    <string name="msg_wait_for_resources_downloading">Les ressources suivantes sont en cours de téléchargement, veuillez patienter.</string>
+    <string name="msg_downloading_language_models">Téléchargement des modèles de langue. Gardez l\'application ouverte jusqu\'à la fin.</string>
+    <string name="msg_downloading_current_model">Téléchargement : %1$s</string>
+    <string name="msg_download_progress_count">Modèle %1$d sur %2$d</string>
+    <string name="msg_download_pending_models">En attente : %1$s</string>
+    <string name="msg_download_completed_models">Terminés : %1$s</string>
+    <string name="msg_resouces_downloaded">Ressources téléchargées, touchez OK pour continuer.</string>
+    <string name="msg_select_lang_in_translate_app">Sélectionnez la langue de traduction dans [%s]</string>
+    <string name="msg_ocr_only_mode_hint">La sélection de la langue de traduction n\'est pas disponible en mode OCR uniquement</string>
+    <string name="text_request_permission">Demander l\'autorisation</string>
+    <string name="text_open_in_browser">Ouvrir dans le navigateur</string>
+
+    <string name="msg_evertranslator_needs_display_over_other_apps_permission_to_show_a_floating_window_for_easily_using">EverTranslator a besoin de l\'autorisation [Afficher par-dessus les autres applications] pour afficher une fenêtre flottante sur l\'écran.</string>
+    <string name="msg_evertranslator_needs_capture_screen_to_find_the_text_from_the_screen_for_you">EverTranslator a besoin de l\'autorisation [Capturer l\'écran] pour trouver le texte sur l\'écran pour vous.</string>
+    <string name="msg_textHasBeenCopied">Le texte [%s] a été copié.</string>
+    <string name="msg_click_to_show_the_floating_bar">Touchez pour afficher la barre flottante</string>
+    <string name="msg_click_to_hide_the_floating_bar">Touchez pour masquer la barre flottante</string>
+    <string name="msg_recreate_selection_area">Faites glisser ici pour recréer une zone de traduction, pincez pour zoomer ou dézoomer la zone sélectionnée</string>
+    <string name="msg_create_selection_area">Faites glisser ici pour créer une zone de traduction</string>
+    <string name="msg_image_reader_format_unmatched">Erreur temporaire détectée, veuillez réessayer. (Format du lecteur d\'images)</string>
+    <string name="msg_translator_provider_does_not_support_the_ocr_lang">Ce fournisseur de traduction ne prend pas en charge la langue de reconnaissance sélectionnée.</string>
+    <string name="msg_please_restart_the_app_to_take_effect">Veuillez redémarrer l\'application pour appliquer le changement</string>
+
+    <string name="title_version_history">Historique des versions</string>
+    <string name="title_error">Erreur</string>
+    <string name="title_guide">Mode d\'emploi</string>
+    <string name="title_failed_to_check_resources">Échec de la vérification des ressources</string>
+    <string name="title_download">Télécharger</string>
+    <string name="title_resources_downloading">Téléchargement des ressources</string>
+    <string name="title_resouces_downloaded">Ressources téléchargées</string>
+    <string name="title_downloading_resouces_failed">Échec du téléchargement des ressources</string>
+    <string name="title_result_window_font_size_adjuster">Ajuster la taille de police</string>
+
+    <string name="error_an_unknown_error_found_while_recognition_text">Une erreur inconnue est survenue lors de la reconnaissance du texte</string>
+    <string name="error_capture_screen_timeout">Échec de la capture d\'écran : délai dépassé, veuillez réessayer plus tard</string>
+    <string name="error_unknown_error_capturing_screen">Une erreur inconnue est survenue lors de la capture d\'écran</string>
+    <string name="error_unknown">Erreur inconnue</string>
+    <string name="error_translator_app_is_not_found">[%s] est introuvable sur votre appareil ; ce fournisseur dépend de cette application, touchez le bouton OK pour l\'installer depuis le Play Store ou choisissez un autre fournisseur de traduction.</string>
+    <string name="error_no_translator_app_is_not_found">Vous devez installer une autre application de traduction prise en charge pour utiliser ce fournisseur ; installez n\'importe quelle application de traduction depuis une boutique ou utilisez un autre fournisseur</string>
+    <string name="error_selected_area_too_small">La zone sélectionnée est trop petite, veuillez l\'agrandir.</string>
+    <string name="error_microsoft_translation_out_of_quota">Désolé, le quota de traduction de Microsoft Azure est presque épuisé.\n\nIl sera réinitialisé le mois prochain, veuillez utiliser un autre fournisseur de traduction.\n\n(%1$s/%2$s)</string>
+    <string name="error_can_not_connect_to_translation_server">Impossible de se connecter au serveur de traduction, veuillez vérifier votre connexion Internet</string>
+
+    <string-array name="translationTextColorNames">
+        <item>Blanc</item>
+        <item>Jaune</item>
+        <item>Vert clair</item>
+        <item>Cyan</item>
+        <item>Orange</item>
+        <item>Rose</item>
+        <item>Noir</item>
+    </string-array>
+
+    <string-array name="textBlockJoinersNames">
+        <item>Saut de ligne</item>
+        <item>Espace</item>
+        <item>Aucun</item>
+    </string-array>
+    <string name="pref_title_keep_media_projection_resources">Conserver les ressources MediaProjection</string>
+</resources>

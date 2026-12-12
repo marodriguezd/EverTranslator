@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Guide text -->
+    <string name="guide_select_source_language_and_translation_destination_language">1. Tippen, um die Ausgangssprache und die Zielsprache der Übersetzung auszuwählen</string>
+    <string name="guide_lang_selector">2. (1)Seite zum Herunterladen der Dateien, (2)Ausgangssprache, (3)Übersetzungsdienst, (4)Zielsprache</string>
+    <string name="guide_click_selection_button">3. Auf die Auswahlschaltfläche tippen</string>
+    <string name="guide_tap_and_drag_on_screen_to_create_selection_area_for_translation">4. Mit einem Finger auf dem Bildschirm ziehen, um einen Übersetzungsbereich zu erstellen, dann mit zwei Fingern ziehen, um ihn zu verschieben und seine Größe zu ändern</string>
+    <string name="guide_click_translation_button">5. Auf die Übersetzungsschaltfläche tippen</string>
+    <string name="guide_get_the_result">6. Das Ergebnis erhalten</string>
+    <string name="guide_clear_result">7. Außerhalb des Ergebnisfensters tippen oder die Zurück-Taste drücken, um das Ergebnis zu löschen</string>
+    <string name="guide_menu">** Die Menüschaltfläche ziehen, um sie zu verschieben, oder tippen, um das Menü zu öffnen **</string>
+</resources>

@@ -116,6 +116,92 @@ class GuardrailsTest {
     }
 
     @Test
+    fun `ui locales are exactly the closed standard set`() {
+        // Every source set counts (main, flavors): lint merges them all.
+        val localeDirs = File(repoRoot, "main/src").listFiles().orEmpty()
+            .filter { it.isDirectory }
+            .flatMap { File(it, "res").listFiles().orEmpty().toList() }
+            .filter { it.isDirectory }
+            .map { it.name }
+            .filter { Regex("""values-[a-z]{2}(-r[A-Z]{2})?""").matches(it) }
+            .toSet()
+        val expected = setOf(
+            "values-es",
+            "values-de",
+            "values-fr",
+            "values-it",
+            "values-zh-rCN"
+        )
+        assertTrue(
+            "UI locales must be exactly es, de, fr, it, zh-rCN; found: $localeDirs",
+            localeDirs == expected
+        )
+    }
+
+    @Test
+    fun `every ui locale has full key parity with the default`() {
+        fun keysOf(file: File): Map<String, String> {
+            // Entries marked translatable="false" live only in the default
+            // file by design (lint Untranslatable), so they are excluded.
+            val text = file.readText()
+            val stringPattern = Regex(
+                """<string name="([^"]+)"([^>]*)>(.*?)</string>""",
+                RegexOption.DOT_MATCHES_ALL
+            )
+            val strings = stringPattern.findAll(text)
+                .filter { !it.groupValues[2].contains("translatable=\"false\"") }
+                .associate { it.groupValues[1] to it.groupValues[3] }
+            val arrayPattern = Regex(
+                """<string-array name="([^"]+)"([^>]*)>(.*?)</string-array>""",
+                RegexOption.DOT_MATCHES_ALL
+            )
+            val arrays = arrayPattern.findAll(text)
+                .filter { !it.groupValues[2].contains("translatable=\"false\"") }
+                .associate {
+                    val itemCount = Regex("""<item>""").findAll(it.groupValues[3]).count()
+                    it.groupValues[1] to "items:$itemCount"
+                }
+            return strings + arrays
+        }
+
+        fun formatSpecifiers(value: String): List<String> =
+            Regex("""%\d*\$?[sd]""").findAll(value).map { it.value }.sorted().toList()
+
+        val base = keysOf(File(repoRoot, "main/src/main/res/values/strings.xml")) +
+            keysOf(File(repoRoot, "main/src/main/res/values/strings_guide.xml"))
+        listOf("es", "de", "fr", "it", "zh-rCN").forEach { locale ->
+            val localized = keysOf(
+                File(repoRoot, "main/src/main/res/values-$locale/strings.xml")
+            ) + keysOf(
+                File(repoRoot, "main/src/main/res/values-$locale/strings_guide.xml")
+            )
+            assertTrue(
+                "values-$locale is missing keys: ${base.keys - localized.keys}",
+                (base.keys - localized.keys).isEmpty()
+            )
+            assertTrue(
+                "values-$locale has unknown keys: ${localized.keys - base.keys}",
+                (localized.keys - base.keys).isEmpty()
+            )
+            base.forEach { (key, value) ->
+                val localizedValue = localized.getValue(key)
+                if (!value.startsWith("items:")) {
+                    assertTrue(
+                        "values-$locale/$key format specifiers differ: " +
+                            "${formatSpecifiers(value)} vs ${formatSpecifiers(localizedValue)}",
+                        formatSpecifiers(value) == formatSpecifiers(localizedValue)
+                    )
+                } else {
+                    assertTrue(
+                        "values-$locale/$key array size differs: $value vs $localizedValue",
+                        value == localizedValue
+                    )
+                }
+            }
+        }
+    }
+
+    @Test
     fun `notice documents the current version`() {
         val gradle = read("main/build.gradle")
         val versionName = Regex("""versionName "([^"]+)"""").find(gradle)?.groupValues?.get(1)
