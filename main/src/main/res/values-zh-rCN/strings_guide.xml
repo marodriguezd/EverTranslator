@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Guide text -->
-    <string name="guide_select_source_language_and_translation_destination_language">1. 选择识别语言及要翻译的目标语言</string>
-    <string name="guide_click_selection_button">3. 点击[选择]按钮</string>
-    <string name="guide_tap_and_drag_on_screen_to_create_selection_area_for_translation">4. 在画面上单指拖曳圈选翻译区域, 双指拖曳移动圈选区域及改变大小</string>
-    <string name="guide_click_translation_button">5. 点击[翻译]按钮</string>
-    <string name="guide_get_the_result">6. 获得结果</string>
-    <string name="guide_clear_result">7. 点击结果视窗外或返回键清除结果</string>
-    <string name="guide_menu">** 拖曳[选单]按钮移动主视窗或点击[选单]按钮开启选单 **</string>
-    <string name="guide_lang_selector">2. (1)识别档案下载来源, (2)识别语言, (3)翻译服务, (4)翻译目标语言</string>
+    <string name="guide_select_source_language_and_translation_destination_language">1. 点击选择源语言和翻译目标语言</string>
+    <string name="guide_lang_selector">2. (1)下载文件的站点，(2)源语言，(3)翻译服务，(4)目标语言</string>
+    <string name="guide_click_selection_button">3. 点击选择按钮</string>
+    <string name="guide_tap_and_drag_on_screen_to_create_selection_area_for_translation">4. 单指在屏幕上拖动创建翻译区域，再用双指拖动移动并调整大小</string>
+    <string name="guide_click_translation_button">5. 点击翻译按钮</string>
+    <string name="guide_get_the_result">6. 查看结果</string>
+    <string name="guide_clear_result">7. 点击结果窗口外或按返回键清除结果</string>
+    <string name="guide_menu">** 拖动菜单按钮可移动，点击菜单按钮可打开菜单 **</string>
 </resources>

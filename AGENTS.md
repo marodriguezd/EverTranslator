@@ -24,6 +24,7 @@ CI (`.github/workflows/ci.yml`) ejecuta el mismo `./gauntlet.sh` en cada PR y pu
 - **Releases siempre en pre-release:** `release.yml` publica con `prerelease: true`; ninguna pasa a Latest sin la prueba y el visto bueno de Miguel. → guardarraíl «releases are always pre-release».
 - **La CI corre el Gauntlet** y el Gauntlet conserva su orden. → guardarraíles «ci runs the gauntlet» y «gauntlet steps stay in order».
 - **Versión documentada:** `NOTICE.md` nombra la `versionName` vigente de `main/build.gradle`. → guardarraíl «notice documents the current version».
+- **Idiomas de la UI, conjunto cerrado:** exactamente ES, EN (por defecto), DE, FR, IT y ZH simplificado (`values-zh-rCN`), con paridad total de claves y de especificadores de formato en `strings.xml` + `strings_guide.xml`; ninguna locale fuera del conjunto. Las listas `lang_*_name.xml` son nombres de idiomas destino de OCR/traducción, no UI: quedan en inglés por defecto. → guardarraíles «ui locales are exactly the closed standard set» y «every ui locale has full key parity with the default».
 - Si un cambio altera un hecho fijado por un guardarraíl, el guardarraíl se actualiza en la misma tarea y el motivo va en el commit. → solo disciplina.
 
 ## Flujo y releases

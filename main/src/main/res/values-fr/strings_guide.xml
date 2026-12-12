@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Guide text -->
+    <string name="guide_select_source_language_and_translation_destination_language">1. Touchez pour sélectionner la langue source et la langue de destination de la traduction</string>
+    <string name="guide_lang_selector">2. (1)Site de téléchargement des fichiers, (2)Langue source, (3)Service de traduction, (4)Langue cible</string>
+    <string name="guide_click_selection_button">3. Touchez le bouton de sélection</string>
+    <string name="guide_tap_and_drag_on_screen_to_create_selection_area_for_translation">4. Faites glisser un doigt sur l\'écran pour créer une zone de traduction, puis faites glisser deux doigts pour la déplacer et la redimensionner</string>
+    <string name="guide_click_translation_button">5. Touchez le bouton de traduction</string>
+    <string name="guide_get_the_result">6. Obtenez le résultat</string>
+    <string name="guide_clear_result">7. Touchez en dehors de la fenêtre de résultats ou appuyez sur le bouton Retour pour effacer le résultat</string>
+    <string name="guide_menu">** Faites glisser le bouton de menu pour le déplacer ou touchez-le pour ouvrir le menu **</string>
+</resources>
