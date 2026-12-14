@@ -21,7 +21,7 @@ object MicrosoftAzureTranslatorAPI {
         )
 
         if (!result.isSuccessful) {
-            throw IOException("Getting result failed: ${result.errorBody()?.toString()}")
+            throw IOException("Getting result failed: ${result.errorBody()?.string()}")
         }
         val data = result.body() ?: error("Got null body: $result")
         logger.debug("Get translation result: $data")
