@@ -9,6 +9,7 @@ import com.marodriguezd.evertranslator.translator.TranslationResult
 import com.marodriguezd.evertranslator.translator.Translator
 import com.marodriguezd.evertranslator.utils.Logger
 import com.marodriguezd.evertranslator.utils.firstPart
+import kotlinx.coroutines.CancellationException
 
 object MicrosoftAzureTranslator : Translator {
     private val logger: Logger by lazy { Logger(this::class) }
@@ -61,6 +62,8 @@ object MicrosoftAzureTranslator : Translator {
         return try {
             val result = MicrosoftAzureTranslatorAPI.translate(text = text, targetLang = lang)
             TranslationResult.TranslatedResult(result, type)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Throwable) {
             logger.error(t = e)
             var error: Throwable? = null

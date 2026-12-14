@@ -16,7 +16,7 @@ import com.marodriguezd.evertranslator.pages.setting.SettingManager
 import com.marodriguezd.evertranslator.utils.Utils
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
-import kotlin.coroutines.suspendCoroutine
+import kotlinx.coroutines.suspendCancellableCoroutine
 
 class GoogleMLKitTextRecognizer : TextRecognizer {
     companion object {
@@ -110,7 +110,7 @@ class GoogleMLKitTextRecognizer : TextRecognizer {
     }
 
     private suspend fun doRecognize(bitmap: Bitmap, lang: String, rtl: Boolean): RecognitionResult =
-        suspendCoroutine {
+        suspendCancellableCoroutine {
             val script = getScriptType(lang)
 
             val recognizer = getOrCreateRecognizer(script)
@@ -119,6 +119,7 @@ class GoogleMLKitTextRecognizer : TextRecognizer {
 
             recognizer.process(image)
                 .addOnSuccessListener { result ->
+                    if (!it.isActive) return@addOnSuccessListener
                     val joiner = SettingManager.textBlockJoiner.joiner
                     val text = result.textBlocks
                         .joinToString(separator = joiner) {
@@ -145,7 +146,7 @@ class GoogleMLKitTextRecognizer : TextRecognizer {
                     )
                 }
                 .addOnFailureListener { e ->
-                    it.resumeWithException(e)
+                    if (it.isActive) it.resumeWithException(e)
                 }
         }
 

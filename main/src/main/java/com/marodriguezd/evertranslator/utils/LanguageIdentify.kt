@@ -4,15 +4,16 @@ import com.google.mlkit.nl.languageid.LanguageIdentification
 import com.google.mlkit.nl.languageid.LanguageIdentifier
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
-import kotlin.coroutines.suspendCoroutine
+import kotlinx.coroutines.suspendCancellableCoroutine
 
 object LanguageIdentify {
     private val client: LanguageIdentifier by lazy { LanguageIdentification.getClient() }
 
     suspend fun identifyLanguage(text: String): String? =
-        suspendCoroutine { c ->
+        suspendCancellableCoroutine { c ->
             client.identifyLanguage(text)
                 .addOnSuccessListener {
+                    if (!c.isActive) return@addOnSuccessListener
                     if (it.equals("und", ignoreCase = true)) {
                         c.resume(null)
                     } else {
@@ -20,7 +21,7 @@ object LanguageIdentify {
                     }
                 }
                 .addOnFailureListener {
-                    c.resumeWithException(it)
+                    if (c.isActive) c.resumeWithException(it)
                 }
         }
 }
