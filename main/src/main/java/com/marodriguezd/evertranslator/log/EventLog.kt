@@ -6,7 +6,6 @@ import com.marodriguezd.evertranslator.pref.AppPref
 import com.marodriguezd.evertranslator.translator.Translator
 import com.marodriguezd.evertranslator.translator.azure.MicrosoftAzureTranslator
 import com.marodriguezd.evertranslator.utils.Logger
-import com.marodriguezd.evertranslator.utils.SignatureUtil
 import com.marodriguezd.evertranslator.utils.Utils
 import java.io.FileNotFoundException
 
@@ -150,15 +149,5 @@ object EventLog {
 
     fun logException(t: Throwable) {
         logger.error("exception", t)
-    }
-
-    fun validateSignature() {
-        try {
-            val sha = SignatureUtil.getCurrentSignatureSHA(context)
-            val result = SignatureUtil.validateSignature(context)
-            logger.debug("Signature_SHA: $sha, is_correct: $result, package: ${context.packageName}")
-        } catch (e: Throwable) {
-            logger.warn("ValidateSignatureFailed", e)
-        }
     }
 }

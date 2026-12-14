@@ -2,7 +2,6 @@ package com.marodriguezd.evertranslator
 
 import android.app.Application
 import com.google.android.material.color.DynamicColors
-import com.marodriguezd.evertranslator.log.EventLog
 
 class CoreApplication : Application() {
     companion object {
@@ -16,7 +15,5 @@ class CoreApplication : Application() {
 
         // Apply Material 3 Dynamic Colors across the application where supported (Android 12+)
         DynamicColors.applyToActivitiesIfAvailable(this)
-
-        EventLog.validateSignature()
     }
 }
