@@ -3,50 +3,6 @@
 
     <issue
         id="NewApi"
-        message="Call requires API level 24 (current min is 21): `java.util.concurrent.ConcurrentHashMap#newKeySet`"
-        errorLine1="    private val activeDownloadCalls = ConcurrentHashMap.newKeySet&lt;Call&lt;ResponseBody>>()"
-        errorLine2="                                                        ~~~~~~~~~">
-        <location
-            file="src/main/java/com/marodriguezd/evertranslator/repo/OCRRepository.kt"
-            line="36"
-            column="57"/>
-    </issue>
-
-    <issue
-        id="NewApi"
-        message="Call requires API level 24 (current min is 21): `java.util.concurrent.ConcurrentHashMap.KeySetView#add`"
-        errorLine1="            activeDownloadCalls.add(call)"
-        errorLine2="                                ~~~">
-        <location
-            file="src/main/java/com/marodriguezd/evertranslator/repo/OCRRepository.kt"
-            line="69"
-            column="33"/>
-    </issue>
-
-    <issue
-        id="NewApi"
-        message="Call requires API level 24 (current min is 21): `java.util.concurrent.ConcurrentHashMap.KeySetView#remove`"
-        errorLine1="                activeDownloadCalls.remove(call)"
-        errorLine2="                                    ~~~~~~">
-        <location
-            file="src/main/java/com/marodriguezd/evertranslator/repo/OCRRepository.kt"
-            line="103"
-            column="37"/>
-    </issue>
-
-    <issue
-        id="NewApi"
-        message="Cast from `KeySetView` to `Iterable` requires API level 24 (current min is 21)"
-        errorLine1="        activeDownloadCalls.forEach { it.cancel() }"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/marodriguezd/evertranslator/repo/OCRRepository.kt"
-            line="108"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="NewApi"
         message="`android:windowLightStatusBar` requires API level 23 (current min is 21)"
         errorLine1="        &lt;item name=&quot;android:windowLightStatusBar&quot;>false&lt;/item>"
         errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
