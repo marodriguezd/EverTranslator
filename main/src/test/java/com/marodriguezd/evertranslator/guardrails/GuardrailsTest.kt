@@ -243,9 +243,15 @@ class GuardrailsTest {
             return sizes
         }
 
-        val byDir = File(repoRoot, "main/src").listFiles().orEmpty()
-            .filter { it.isDirectory }
-            .flatMap { File(it, "res").listFiles().orEmpty().toList() }
+        // Only the main source set carries the lang arrays. Scanning every
+        // source set and keying by directory name was a real bug: the dev
+        // flavor also has a res/values (only the dev app name, no lang
+        // arrays), and with associate-by-name plus the unspecified order
+        // of listFiles(), the empty dev map sometimes won as "values" and
+        // the default sizes vanished — the failure depended on the
+        // filesystem's directory order, so CI on master failed while the
+        // same tree passed on a branch checkout.
+        val byDir = File(repoRoot, "main/src/main/res").listFiles().orEmpty()
             .filter { it.isDirectory && it.name.startsWith("values") }
             .associate { it.name to arraySizes(it) }
         val defaultSizes = byDir.getValue("values")
