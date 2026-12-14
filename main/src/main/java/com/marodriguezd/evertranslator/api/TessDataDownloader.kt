@@ -8,6 +8,6 @@ import retrofit2.http.Streaming
 
 interface TessDataDownloader {
     @Streaming
-    @GET("https://github.com/firemaples/tessdata/blob/tag/4.0.0/{lang}.traineddata?raw=true")
+    @GET("{lang}.traineddata?raw=true")
     fun downloadFromGithub(@Path("lang") lang: String): Call<ResponseBody>
 }
