@@ -6,11 +6,7 @@ import androidx.annotation.StringRes
 import kotlinx.coroutines.CoroutineScope
 import com.marodriguezd.evertranslator.R
 import com.marodriguezd.evertranslator.pref.AppPref
-import com.marodriguezd.evertranslator.translator.app.BingTranslateAppTranslator
-import com.marodriguezd.evertranslator.translator.app.GoogleTranslateAppTranslator
-import com.marodriguezd.evertranslator.translator.app.OtherTranslateAppTranslator
-import com.marodriguezd.evertranslator.translator.app.PapagoTranslateAppTranslator
-import com.marodriguezd.evertranslator.translator.app.YandexTranslateAppTranslator
+import com.marodriguezd.evertranslator.translator.app.AppTranslators
 import com.marodriguezd.evertranslator.translator.azure.MicrosoftAzureTranslator
 import com.marodriguezd.evertranslator.translator.googlemlkit.GoogleMLKitTranslator
 import com.marodriguezd.evertranslator.translator.mymemory.MyMemoryTranslator
@@ -30,12 +26,10 @@ interface Translator {
                 TranslationProviderType.MicrosoftAzure -> MicrosoftAzureTranslator
                 TranslationProviderType.GoogleMLKit -> GoogleMLKitTranslator
                 TranslationProviderType.MyMemory -> MyMemoryTranslator
-                TranslationProviderType.GoogleTranslateApp -> GoogleTranslateAppTranslator
-                TranslationProviderType.BingTranslateApp -> BingTranslateAppTranslator
-                TranslationProviderType.PapagoTranslateApp -> PapagoTranslateAppTranslator
-                TranslationProviderType.YandexTranslateApp -> YandexTranslateAppTranslator
-                TranslationProviderType.OtherTranslateApp -> OtherTranslateAppTranslator
                 TranslationProviderType.OCROnly -> OCROnlyTranslator
+                // Every external-app provider is served from the one
+                // AppTranslators data table.
+                else -> AppTranslators.translatorFor(type)
             }
     }
 
