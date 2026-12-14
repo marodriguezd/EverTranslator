@@ -5,13 +5,19 @@ import androidx.lifecycle.asFlow
 import com.chibatching.kotpref.livedata.asLiveData
 import java.io.File
 import java.io.IOException
+import java.util.concurrent.ConcurrentHashMap
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import okhttp3.ResponseBody
 import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 import com.marodriguezd.evertranslator.api.ApiHub
 import com.marodriguezd.evertranslator.pref.AppPref
 import com.marodriguezd.evertranslator.recognition.RecognitionLanguage
@@ -25,7 +31,9 @@ class OCRRepository {
     private val logger: Logger by lazy { Logger(OCRRepository::class) }
     private val context: Context by lazy { Utils.context }
 
-    private var downloadingTessDataCall: Call<ResponseBody>? = null
+    // Every in-flight download, not just the latest: a second download must
+    // never orphan the first one's cancellation handle.
+    private val activeDownloadCalls = ConcurrentHashMap.newKeySet<Call<ResponseBody>>()
 
     val selectedOCRLangFlow: Flow<String>
         get() = AppPref.asLiveData(AppPref::selectedOCRLang).asFlow()
@@ -57,35 +65,47 @@ class OCRRepository {
         onProgress: (downloadedBytes: Long, totalBytes: Long) -> Unit = { _, _ -> },
     ): Boolean =
         withContext(Dispatchers.IO) {
+            val call = ApiHub.tessDataDownloader.downloadFromGithub(langCode)
+            activeDownloadCalls.add(call)
             try {
-                val call = ApiHub.tessDataDownloader.downloadFromGithub(langCode)
-                downloadingTessDataCall = call
-                try {
-                    val response = call.execute()
-                    if (response.isSuccessful) {
-                        return@withContext response.body()?.saveToFile(destFile, onProgress) == true
-                    } else {
-                        val status = response.code()
-                        val error = response.errorBody()?.string()
-                        val msg = "Download Tesseract data failed, status: $status, error: $error"
-                        logger.warn(msg)
+                // Enqueued instead of execute(): cancelling the coroutine
+                // now cancels the HTTP call, and vice versa.
+                val response = suspendCancellableCoroutine {
+                    it.invokeOnCancellation { call.cancel() }
+                    call.enqueue(object : Callback<ResponseBody> {
+                        override fun onResponse(
+                            call: Call<ResponseBody>,
+                            response: Response<ResponseBody>
+                        ) {
+                            if (it.isActive) it.resume(response)
+                        }
 
-                        throw Exception(msg)
-                    }
-                } finally {
-                    if (downloadingTessDataCall === call) {
-                        downloadingTessDataCall = null
-                    }
+                        override fun onFailure(call: Call<ResponseBody>, t: Throwable) {
+                            if (it.isActive) it.resumeWithException(t)
+                        }
+                    })
+                }
+                if (response.isSuccessful) {
+                    return@withContext response.body()?.saveToFile(destFile, onProgress) == true
+                } else {
+                    val status = response.code()
+                    val error = response.errorBody()?.string()
+                    val msg = "Download Tesseract data failed, status: $status, error: $error"
+                    logger.warn(msg)
+
+                    throw Exception(msg)
                 }
             } catch (e: Exception) {
                 logger.warn("Download Tesseract data failed", e)
 
                 throw e
+            } finally {
+                activeDownloadCalls.remove(call)
             }
         }
 
     fun cancelDownloadingTessData() {
-        downloadingTessDataCall?.cancel()
+        activeDownloadCalls.forEach { it.cancel() }
     }
 
     @Throws(IOException::class)
