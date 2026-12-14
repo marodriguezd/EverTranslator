@@ -5,6 +5,7 @@ import androidx.lifecycle.asFlow
 import com.chibatching.kotpref.livedata.asLiveData
 import java.io.File
 import java.io.IOException
+import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -33,7 +34,10 @@ class OCRRepository {
 
     // Every in-flight download, not just the latest: a second download must
     // never orphan the first one's cancellation handle.
-    private val activeDownloadCalls = ConcurrentHashMap.newKeySet<Call<ResponseBody>>()
+    // (newSetFromMap, not ConcurrentHashMap.newKeySet: the latter needs
+    // API 24 and minSdk is 21.)
+    private val activeDownloadCalls: MutableSet<Call<ResponseBody>> =
+        Collections.newSetFromMap(ConcurrentHashMap())
 
     val selectedOCRLangFlow: Flow<String>
         get() = AppPref.asLiveData(AppPref::selectedOCRLang).asFlow()
