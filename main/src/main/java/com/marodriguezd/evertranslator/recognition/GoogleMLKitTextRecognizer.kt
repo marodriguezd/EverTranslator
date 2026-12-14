@@ -56,6 +56,42 @@ class GoogleMLKitTextRecognizer : TextRecognizer {
                 .distinctBy { it.displayName }
                 .sortedBy { it.displayName }
         }
+
+        // Clients are shared by every instance (getRecognizer creates a new
+        // instance per recognition pass): creation is atomic under the lock
+        // so no duplicate client is ever created and orphaned, and all of
+        // them are closed together when the floating service is destroyed.
+        private val recognizerLock = Any()
+        private val recognizerMap =
+            mutableMapOf<ScriptType, com.google.mlkit.vision.text.TextRecognizer>()
+
+        private fun getOrCreateRecognizer(
+            script: ScriptType
+        ): com.google.mlkit.vision.text.TextRecognizer = synchronized(recognizerLock) {
+            recognizerMap.getOrPut(script) {
+                val providerName = TextRecognitionProviderType.GoogleMLKit.name
+                EventLog.logStartOCRInitializing(providerName)
+
+                val options = when (script) {
+                    ScriptType.Chinese -> ChineseTextRecognizerOptions.Builder().build()
+                    ScriptType.Devanagari -> DevanagariTextRecognizerOptions.Builder().build()
+                    ScriptType.Japanese -> JapaneseTextRecognizerOptions.Builder().build()
+                    ScriptType.Korean -> KoreanTextRecognizerOptions.Builder().build()
+                    ScriptType.Latin -> TextRecognizerOptions.DEFAULT_OPTIONS
+                }
+
+                TextRecognition.getClient(options).also {
+                    EventLog.logOCRInitialized(providerName)
+                }
+            }
+        }
+
+        fun closeRecognizers() {
+            synchronized(recognizerLock) {
+                recognizerMap.values.forEach { it.close() }
+                recognizerMap.clear()
+            }
+        }
     }
 
     private val context: Context by lazy { Utils.context }
@@ -65,9 +101,6 @@ class GoogleMLKitTextRecognizer : TextRecognizer {
 
     override val name: String
         get() = type.name
-
-    private val recognizerMap =
-        mutableMapOf<ScriptType, com.google.mlkit.vision.text.TextRecognizer>()
 
     override suspend fun recognize(lang: RecognitionLanguage, bitmap: Bitmap): RecognitionResult {
         val langInfo = lang.code.split(":")
@@ -80,21 +113,7 @@ class GoogleMLKitTextRecognizer : TextRecognizer {
         suspendCoroutine {
             val script = getScriptType(lang)
 
-            val recognizer = recognizerMap.getOrPut(script) {
-                EventLog.logStartOCRInitializing(name)
-
-                val options = when (script) {
-                    ScriptType.Chinese -> ChineseTextRecognizerOptions.Builder().build()
-                    ScriptType.Devanagari -> DevanagariTextRecognizerOptions.Builder().build()
-                    ScriptType.Japanese -> JapaneseTextRecognizerOptions.Builder().build()
-                    ScriptType.Korean -> KoreanTextRecognizerOptions.Builder().build()
-                    ScriptType.Latin -> TextRecognizerOptions.DEFAULT_OPTIONS
-                }
-
-                TextRecognition.getClient(options).also {
-                    EventLog.logOCRInitialized(name)
-                }
-            }
+            val recognizer = getOrCreateRecognizer(script)
 
             val image = InputImage.fromBitmap(bitmap, 0)
 

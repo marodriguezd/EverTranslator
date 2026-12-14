@@ -71,13 +71,20 @@ class TesseractTextRecognizer : TextRecognizer {
 
     override suspend fun recognize(lang: RecognitionLanguage, bitmap: Bitmap): RecognitionResult {
         val tess = TessBaseAPI()
-        tess.init(tessBaseDir.absolutePath, lang.innerCode)
-        tess.setImage(bitmap)
-        val resultText = tess.utF8Text
-        val boxes = tess.regions.boxRects
-        tess.recycle()
-
-        return RecognitionResult(lang.code, resultText, boxes)
+        try {
+            if (!tess.init(tessBaseDir.absolutePath, lang.innerCode)) {
+                throw IllegalStateException(
+                    "Tesseract failed to initialize for language ${lang.innerCode}; " +
+                        "its trained data may be missing or corrupted"
+                )
+            }
+            tess.setImage(bitmap)
+            val resultText = tess.utF8Text
+            val boxes = tess.regions.boxRects
+            return RecognitionResult(lang.code, resultText, boxes)
+        } finally {
+            tess.recycle()
+        }
     }
 
     override suspend fun parseToDisplayLangCode(langCode: String): String {

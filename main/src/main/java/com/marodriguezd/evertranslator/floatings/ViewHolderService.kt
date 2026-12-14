@@ -17,6 +17,7 @@ import com.marodriguezd.evertranslator.R
 import com.marodriguezd.evertranslator.floatings.manager.FloatingStateManager
 import com.marodriguezd.evertranslator.pages.launch.LaunchActivity
 import com.marodriguezd.evertranslator.pages.setting.SettingManager
+import com.marodriguezd.evertranslator.recognition.GoogleMLKitTextRecognizer
 import com.marodriguezd.evertranslator.screenshot.ScreenExtractor
 import com.marodriguezd.evertranslator.utils.Logger
 import com.marodriguezd.evertranslator.utils.SamsungSpenInsertedReceiver
@@ -128,6 +129,7 @@ class ViewHolderService : Service() {
 
     override fun onDestroy() {
         super.onDestroy()
+        GoogleMLKitTextRecognizer.closeRecognizers()
         SamsungSpenInsertedReceiver.stop()
         floatingStateListenerJob?.cancel()
     }
