@@ -21,7 +21,7 @@ object MyMemoryTranslatorAPI {
         if (!result.isSuccessful) {
             return Result.failure(
                 IllegalStateException(
-                    "API failed(${result.code()}): ${result.errorBody()?.toString()}"
+                    "API failed(${result.code()}): ${result.errorBody()?.string()}"
                 )
             )
         }
