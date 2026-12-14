@@ -208,17 +208,17 @@ class GuardrailsTest {
         // languages at runtime. Languages disabled upstream are commented
         // out in the XML, so comments are stripped before counting (a raw
         // text count would include the disabled items).
+        // Only pairs the app actually reads are listed: the Google
+        // Translate and ML Kit script arrays were deleted as unused
+        // resources (Decision 12), so their pairs left with them.
         val pairs = listOf(
             "google_MLKit_translationLangCode_iso6391" to
                 "google_MLKit_translationLangName",
-            "google_translationLangCode_iso6391" to "google_translationLangName",
             "microsoft_translationLangCode_iso639_iso3166" to
                 "microsoft_translationLangName",
             "mymemory_translationLangCode_iso639_iso3166" to
                 "mymemory_translationLangName",
             "lang_ocr_google_mlkit_code_bcp_47" to "lang_ocr_google_mlkit_name",
-            "google_MLKit_translationScriptCode" to
-                "google_MLKit_translationScriptName",
             "lang_ocr_tesseract_code_iso6393" to "lang_ocr_tesseract_name",
             "lang_ocr_tesseract_display_code_iso6391" to "lang_ocr_tesseract_name"
         )

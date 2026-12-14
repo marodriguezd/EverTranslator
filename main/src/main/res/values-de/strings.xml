@@ -20,15 +20,12 @@
     <string name="pref_title_fade_out_after_seconds">Ausblenden nach (Sekunden)</string>
     <string name="pref_title_opaque_percentage">Deckkraft in Prozent (%)</string>
     <string name="pref_category_floating_bar">Schwebende Leiste</string>
-    <string name="pref_category_text_blocks_selector">Auswahl der Textblöcke</string>
     <string name="pref_joiner_between_text_blocks">Trennzeichen zwischen Textblöcken</string>
     <string name="pref_other_settings">Weitere Einstellungen</string>
     <string name="pref_category_continuous_translation">Fortlaufende Übersetzung (Untertitel)</string>
     <string name="pref_title_enable_continuous_translation">Fortlaufende Übersetzung aktivieren</string>
     <string name="pref_summary_enable_continuous_translation">Den ausgewählten Bereich immer wieder einlesen und die Übersetzung automatisch aktualisieren. Nützlich für Untertitel. Unveränderter Text wird nicht erneut übersetzt.</string>
     <string name="pref_title_continuous_translation_interval">Aktualisierungsintervall (Sekunden)</string>
-    <string name="pref_summary_continuous_translation_interval">Wie oft der ausgewählte Bereich erneut erfasst wird.</string>
-    <string name="msg_continuous_translation_running">Live-Übersetzung EIN</string>
     <string name="pref_title_translation_only_mode">Nur Übersetzung (schwebender Text)</string>
     <string name="pref_summary_translation_only_mode">Nur den übersetzten Text über dem Bildschirm anzeigen: kein OCR-Block, keine Symbolleiste und kein abgedunkelter Hintergrund.</string>
     <string name="pref_title_translation_text_color">Farbe des übersetzten Textes</string>
@@ -78,7 +75,6 @@
     <string name="text_translated_text">Übersetzter Text</string>
     <string name="text_translated_by">übersetzt von</string>
     <string name="msg_models_to_download">Diese Sprachmodelle wurden noch nicht heruntergeladen. Möchten Sie sie jetzt herunterladen?</string>
-    <string name="msg_wait_for_resources_downloading">Die folgenden Ressourcen werden heruntergeladen, bitte warten.</string>
     <string name="msg_downloading_language_models">Sprachmodelle werden heruntergeladen. Bitte lassen Sie die App geöffnet, bis der Vorgang abgeschlossen ist.</string>
     <string name="msg_downloading_current_model">Wird heruntergeladen: %1$s</string>
     <string name="msg_download_progress_count">Modell %1$d von %2$d</string>

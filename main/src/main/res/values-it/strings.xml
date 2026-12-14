@@ -20,15 +20,12 @@
     <string name="pref_title_fade_out_after_seconds">Dissolvenza dopo (secondi)</string>
     <string name="pref_title_opaque_percentage">Percentuale di opacità (%)</string>
     <string name="pref_category_floating_bar">Barra mobile</string>
-    <string name="pref_category_text_blocks_selector">Selettore dei blocchi di testo</string>
     <string name="pref_joiner_between_text_blocks">Separatore tra i blocchi di testo</string>
     <string name="pref_other_settings">Altre impostazioni</string>
     <string name="pref_category_continuous_translation">Traduzione continua (sottotitoli)</string>
     <string name="pref_title_enable_continuous_translation">Attiva la traduzione continua</string>
     <string name="pref_summary_enable_continuous_translation">Continua a rileggere l\'area selezionata e aggiorna automaticamente la traduzione. Utile per i sottotitoli. Il testo invariato non viene tradotto di nuovo.</string>
     <string name="pref_title_continuous_translation_interval">Intervallo di aggiornamento (secondi)</string>
-    <string name="pref_summary_continuous_translation_interval">Ogni quanto tempo l\'area selezionata viene acquisita di nuovo.</string>
-    <string name="msg_continuous_translation_running">Traduzione in tempo reale ATTIVA</string>
     <string name="pref_title_translation_only_mode">Solo traduzione (testo mobile)</string>
     <string name="pref_summary_translation_only_mode">Mostra solo il testo tradotto sopra lo schermo: nessun blocco OCR, nessuna barra di icone e nessuno sfondo oscurato.</string>
     <string name="pref_title_translation_text_color">Colore del testo tradotto</string>
@@ -78,7 +75,6 @@
     <string name="text_translated_text">Testo tradotto</string>
     <string name="text_translated_by">tradotto da</string>
     <string name="msg_models_to_download">Questi modelli linguistici non sono ancora stati scaricati. Vuoi scaricarli adesso?</string>
-    <string name="msg_wait_for_resources_downloading">Le seguenti risorse sono in download, attendi.</string>
     <string name="msg_downloading_language_models">Download dei modelli linguistici. Tieni l\'app aperta fino al completamento.</string>
     <string name="msg_downloading_current_model">Download: %1$s</string>
     <string name="msg_download_progress_count">Modello %1$d di %2$d</string>

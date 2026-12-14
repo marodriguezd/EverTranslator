@@ -20,15 +20,12 @@
     <string name="pref_title_fade_out_after_seconds">淡出时间（秒）</string>
     <string name="pref_title_opaque_percentage">不透明度百分比（%）</string>
     <string name="pref_category_floating_bar">悬浮条</string>
-    <string name="pref_category_text_blocks_selector">文本块选择器</string>
     <string name="pref_joiner_between_text_blocks">文本块之间的连接符</string>
     <string name="pref_other_settings">其他设置</string>
     <string name="pref_category_continuous_translation">连续翻译（字幕）</string>
     <string name="pref_title_enable_continuous_translation">启用连续翻译</string>
     <string name="pref_summary_enable_continuous_translation">持续重新读取所选区域并自动刷新翻译。适用于字幕。未变化的文本不会重复翻译。</string>
     <string name="pref_title_continuous_translation_interval">刷新间隔（秒）</string>
-    <string name="pref_summary_continuous_translation_interval">多久重新截取一次所选区域。</string>
-    <string name="msg_continuous_translation_running">实时翻译已开启</string>
     <string name="pref_title_translation_only_mode">仅翻译（悬浮文字）</string>
     <string name="pref_summary_translation_only_mode">只在屏幕上显示译文：没有 OCR 区块、没有图标栏、没有变暗的背景。</string>
     <string name="pref_title_translation_text_color">译文颜色</string>
@@ -78,7 +75,6 @@
     <string name="text_translated_text">译文</string>
     <string name="text_translated_by">翻译来源</string>
     <string name="msg_models_to_download">以下语言模型尚未下载。现在下载吗？</string>
-    <string name="msg_wait_for_resources_downloading">以下资源正在下载，请稍候。</string>
     <string name="msg_downloading_language_models">正在下载语言模型。请保持应用打开，直到下载完成。</string>
     <string name="msg_downloading_current_model">正在下载：%1$s</string>
     <string name="msg_download_progress_count">第 %1$d 个模型，共 %2$d 个</string>
