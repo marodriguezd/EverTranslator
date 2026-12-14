@@ -10,7 +10,6 @@ import com.marodriguezd.evertranslator.R
 import com.marodriguezd.evertranslator.floatings.dialog.DialogView
 import com.marodriguezd.evertranslator.log.EventLog
 import com.marodriguezd.evertranslator.translator.TranslationProviderType
-import com.marodriguezd.evertranslator.utils.Constants
 import com.marodriguezd.evertranslator.utils.Logger
 import com.marodriguezd.evertranslator.utils.Utils
 
@@ -73,7 +72,7 @@ abstract class TranslatorUtils {
     }
 
     private fun getPackageInfo(): String? {
-        return Utils.getPackageInfo(Constants.PACKAGE_NAME_GOOGLE_TRANSLATE)?.let {
+        return Utils.getPackageInfo(packageName)?.let {
             val code =
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode
                 else it.versionCode.toLong()
@@ -120,3 +119,10 @@ abstract class TranslatorUtils {
         }
     }
 }
+
+/** A [TranslatorUtils] whose identity is pure data: one row of the AppTranslators table. */
+class DataTranslatorUtils(
+    override val type: TranslationProviderType,
+    override val packageName: String,
+    override val targetActivityName: String
+) : TranslatorUtils()

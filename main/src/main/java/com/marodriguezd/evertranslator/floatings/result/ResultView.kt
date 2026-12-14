@@ -23,7 +23,7 @@ import com.marodriguezd.evertranslator.floatings.textInfoSearch.TextInfoSearchVi
 import com.marodriguezd.evertranslator.pages.setting.SettingManager
 import com.marodriguezd.evertranslator.recognition.RecognitionResult
 import com.marodriguezd.evertranslator.translator.TranslationProviderType
-import com.marodriguezd.evertranslator.translator.utils.GoogleTranslateUtils
+import com.marodriguezd.evertranslator.translator.app.AppTranslators
 import com.marodriguezd.evertranslator.utils.Logger
 import com.marodriguezd.evertranslator.utils.UIUtils
 import com.marodriguezd.evertranslator.utils.Utils
@@ -230,11 +230,13 @@ class ResultView(context: Context) : FloatingView(context) {
             Utils.copyToClipboard(LABEL_TRANSLATED_TEXT, tvTranslatedText.text.toString())
         }
         btTranslateOCRTextWithGoogleTranslate.clickOnce {
-            GoogleTranslateUtils.launchTranslator(viewModel.ocrText.value?.text() ?: "")
+            AppTranslators.utilsFor(TranslationProviderType.GoogleTranslateApp)
+                .launchTranslator(viewModel.ocrText.value?.text() ?: "")
             onUserDismiss?.invoke()
         }
         btTranslateTranslatedTextWithGoogleTranslate.clickOnce {
-            GoogleTranslateUtils.launchTranslator(tvTranslatedText.text.toString())
+            AppTranslators.utilsFor(TranslationProviderType.GoogleTranslateApp)
+                .launchTranslator(tvTranslatedText.text.toString())
             onUserDismiss?.invoke()
         }
         btShareOCRText.clickOnce {
