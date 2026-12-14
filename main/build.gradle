@@ -194,21 +194,21 @@ dependencies {
 
     // Google MLKit - Text recognition v2
     // To recognize Latin script
-    implementation 'com.google.mlkit:text-recognition:16.0.0'
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
     // To recognize Chinese script
-    implementation 'com.google.mlkit:text-recognition-chinese:16.0.0'
+    implementation 'com.google.mlkit:text-recognition-chinese:16.0.1'
     // To recognize Devanagari script
-    implementation 'com.google.mlkit:text-recognition-devanagari:16.0.0'
+    implementation 'com.google.mlkit:text-recognition-devanagari:16.0.1'
     // To recognize Japanese script
-    implementation 'com.google.mlkit:text-recognition-japanese:16.0.0'
+    implementation 'com.google.mlkit:text-recognition-japanese:16.0.1'
     // To recognize Korean script
-    implementation 'com.google.mlkit:text-recognition-korean:16.0.0'
+    implementation 'com.google.mlkit:text-recognition-korean:16.0.1'
 
     // Google MLKit - Text translate
-    implementation 'com.google.mlkit:translate:17.0.2'
+    implementation 'com.google.mlkit:translate:17.0.3'
 
     // Google MLKit - Identify Languages
-    implementation 'com.google.mlkit:language-id:17.0.4'
+    implementation 'com.google.mlkit:language-id:17.0.6'
 
     // Kotpref
     // core
@@ -232,11 +232,11 @@ dependencies {
     implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
 
     // Tesseract
-    implementation 'cz.adaptech.tesseract4android:tesseract4android:4.5.0'
+    implementation 'cz.adaptech.tesseract4android:tesseract4android:4.9.0'
 //    implementation 'cz.adaptech:tesseract4android:4.1.0'
 
     // koral--/android-gif-drawable
-    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.28'
+    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.32'
 
     // TouchImageView
     implementation 'com.github.MikeOrtiz:TouchImageView:3.6'
