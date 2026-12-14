@@ -4,7 +4,11 @@ import retrofit2.Retrofit
 
 object ApiHub {
     private val retrofit: Retrofit by lazy {
-        Retrofit.Builder().baseUrl("http://localhost/").build()
+        // This Retrofit serves only the tessdata downloader; its base URL
+        // is our own traineddata mirror (Decision 8).
+        Retrofit.Builder()
+            .baseUrl("https://github.com/marodriguezd/evertranslator-tessdata/blob/main/")
+            .build()
     }
 
     val tessDataDownloader: TessDataDownloader by lazy {
