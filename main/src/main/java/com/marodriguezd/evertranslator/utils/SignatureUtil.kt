@@ -10,7 +10,6 @@ import java.security.NoSuchAlgorithmException
 class SignatureUtil {
     companion object {
         private const val SIGNATURE_SHA = "gK7G8ZtYKeXYMsWzOZ0wP+rTP50=\n"
-        private const val SIGNATURE_HASH = 116585913
 
         @Throws(PackageManager.NameNotFoundException::class, NoSuchAlgorithmException::class)
         fun validateSignature(context: Context): Boolean {
@@ -29,10 +28,6 @@ class SignatureUtil {
 
             return Base64.encodeToString(md.digest(), Base64.DEFAULT)
         }
-
-        @Throws(PackageManager.NameNotFoundException::class)
-        fun getCurrentSignatureHashCode(context: Context): Int =
-            getCurrentSignature(context)?.hashCode() ?: -1
 
         @Throws(PackageManager.NameNotFoundException::class)
         fun getCurrentSignature(context: Context): Signature? {

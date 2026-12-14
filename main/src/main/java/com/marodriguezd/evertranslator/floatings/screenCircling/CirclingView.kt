@@ -160,8 +160,6 @@ class CirclingView @JvmOverloads constructor(
         super.onDraw(canvas)
         if (isInEditMode) return
 
-//        canvas.save()
-
         val startPoint = startPoint
         val endPoint = endPoint
 
@@ -173,8 +171,6 @@ class CirclingView @JvmOverloads constructor(
         if (box != null) {
             canvas.drawRect(box, boxPaint)
         }
-
-//        canvas.restore()
     }
 
     private fun Rect.fixBoxSize(): Rect {

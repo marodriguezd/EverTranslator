@@ -48,20 +48,6 @@ object PerformanceTracer {
         }
     }
 
-    fun putMetric(key: String, attr: String, value: Long): Unit = synchronized(this) {
-        getTrace(key)?.also {
-            logger.debug("Put metric [$attr] for tracing [$key]")
-            it.metrics[attr] = value
-        }
-    }
-
-    fun increaseMetric(key: String, attr: String, value: Long): Unit = synchronized(this) {
-        getTrace(key)?.also {
-            logger.debug("Increase metric [$attr] for tracing [$key] with $value")
-            it.metrics[attr] = (it.metrics[attr] ?: 0L) + value
-        }
-    }
-
     fun stopTracing(key: String, isSuccess: Boolean? = null): Unit = synchronized(this) {
         getTrace(key)?.also {
             isSuccess?.also { success ->

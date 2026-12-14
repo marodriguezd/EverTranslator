@@ -84,7 +84,6 @@ interface TextRecognizer {
     val name: String
     suspend fun recognize(lang: RecognitionLanguage, bitmap: Bitmap): RecognitionResult
 
-    //    suspend fun supportedLanguages(): List<RecognitionLanguage>
     suspend fun parseToDisplayLangCode(langCode: String): String
 }
 

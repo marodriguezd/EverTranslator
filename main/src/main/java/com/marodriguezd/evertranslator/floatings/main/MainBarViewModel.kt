@@ -87,8 +87,6 @@ class MainBarViewModel(viewScope: CoroutineScope) : FloatingViewModel(viewScope)
     private var _selectedOCRLang: String = Constants.DEFAULT_OCR_LANG
     val selectedOCRLang: String get() = _selectedOCRLang
 
-    //    private var selectedTranslationProvider: TranslationProvider =
-//        TranslationProvider.fromType(context, Constraints.DEFAULT_TRANSLATION_PROVIDER)
     private var selectedTranslationProviderType: TranslationProviderType =
         Constants.DEFAULT_TRANSLATION_PROVIDER
     private var selectedTranslationLang: String = Constants.DEFAULT_TRANSLATION_LANG

@@ -15,10 +15,6 @@ import com.marodriguezd.evertranslator.utils.Logger
 import com.marodriguezd.evertranslator.utils.Utils
 
 class GeneralRepository {
-    companion object {
-        private const val FORMAT_VERSION_MESSAGE_KEY = "version_%s"
-    }
-
     private val logger: Logger by lazy { Logger(GeneralRepository::class) }
     private val context: Context by lazy { Utils.context }
 

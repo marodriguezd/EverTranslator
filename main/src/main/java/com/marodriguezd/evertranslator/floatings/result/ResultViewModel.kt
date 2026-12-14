@@ -76,13 +76,6 @@ class ResultViewModel(viewScope: CoroutineScope) : FloatingViewModel(viewScope) 
     private var lastLangCode: String = Constants.DEFAULT_OCR_LANG
     private var lastTextBoundingBoxes: List<Rect> = listOf()
 
-//    companion object {
-//        private const val STATE_RECOGNIZING = 0
-//        private const val STATE_RECOGNIZED = 0
-//        private const val STATE_TRANSLATING = 0
-//        private const val STATE_TRANSLATED = 0
-//    }
-
     fun startRecognition() {
         viewScope.launch {
             _displayRecognizedTextAreas.value = emptyList<Rect>() to Rect()
@@ -203,13 +196,6 @@ class ResultViewModel(viewScope: CoroutineScope) : FloatingViewModel(viewScope) 
         viewScope.launch {
             val langCode = _ocrText.value!!.langCode()
             _ocrText.value = text to langCode
-
-//            val langCode = try {
-//                LanguageIdentify.identifyLanguage(text)
-//            } catch (e: Exception) {
-//                logger.debug(t = e)
-//                null
-//            } ?: lastLangCode
 
             FloatingStateManager.startTranslation(
                 RecognitionResult(

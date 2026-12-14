@@ -51,7 +51,6 @@ class HomeButtonWatcher(
     ) : BroadcastReceiver() {
         companion object {
             private const val SYSTEM_DIALOG_REASON_KEY = "reason"
-            private const val SYSTEM_DIALOG_REASON_GLOBAL_ACTIONS = "globalactions"
             private const val SYSTEM_DIALOG_REASON_RECENT_APPS = "recentapps"
             private const val SYSTEM_DIALOG_REASON_HOME_KEY = "homekey"
 

@@ -9,7 +9,6 @@ import kotlin.math.absoluteValue
 
 class CircleGestureAdapter(view: View, private val callback: OnGesture) {
     companion object {
-        private const val THRESHOLD_DETERMINE_FINGERS = 20
         private const val THRESHOLD_MIN_MOVE = 20
     }
 

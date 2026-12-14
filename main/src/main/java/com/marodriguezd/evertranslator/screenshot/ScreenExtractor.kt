@@ -5,7 +5,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
-import android.graphics.Color
 import android.graphics.Point
 import android.graphics.Rect
 import android.hardware.display.DisplayManager
@@ -150,7 +149,6 @@ object ScreenExtractor {
                     )
                     this@ScreenExtractor.virtualDisplay = virtualDisplay
                 } else if (screenConfigurationChanged) {
-                    // Update configuration changes
                     logger.debug("screenConfigurationChanged: $lastScreenSize")
                     virtualDisplay.resize(width, height, screenDensityDpi)
                     virtualDisplay.surface = imageReader.surface
@@ -204,24 +202,20 @@ object ScreenExtractor {
         try {
             imageReader?.setOnImageAvailableListener(null, null)
         } catch (e: Exception) {
-            // ignore exceptions
         }
         try {
             imageReader?.close()
         } catch (e: Exception) {
-            // ignore exceptions
         }
         imageReader = null
         try {
             virtualDisplay?.release()
         } catch (e: Exception) {
-            // ignore exceptions
         }
         virtualDisplay = null
         try {
             projection?.stop()
         } catch (e: Exception) {
-            // ignore exceptions
         }
         projection = null
     }
@@ -337,7 +331,6 @@ object ScreenExtractor {
                     try {
                         image?.close()
                     } catch (@Suppress("TooGenericExceptionCaught") e: Throwable) {
-                        // Ignore closing failed
                         logger.warn("Error while closing image", e)
                         EventLog.logException(e)
                     }
@@ -355,11 +348,8 @@ object ScreenExtractor {
         with(planes[0]) {
             val screenWidth = screenSize.x
             val screenHeight = screenSize.y
-//            val deviceWidth = screenWidth
-//            val rowPadding = rowStride - pixelStride * deviceWidth
             val bufferedBitmap = BitmapCache.getReusableBitmapOrCreate(
                 width = rowStride / pixelStride,
-//                width = screenWidth + rowPadding / pixelStride,
                 height = screenHeight,
                 config = Bitmap.Config.ARGB_8888,
                 fixedSize = true,

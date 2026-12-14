@@ -73,11 +73,8 @@ class ProgressBorderView @JvmOverloads constructor(
     private fun drawBorder(canvas: Canvas, progress: Int) {
         if (DEBUG) logger.info("drawBorder(), progress: $progress")
 
-        // The percent of drawing the top border.
         val topSteps = 25
-        // The percent of drawing the left/right border.
         val centerSteps = 50
-        // The percent of drawing the bottom border.
         val bottomSteps = 25
 
         val width = canvas.width.toFloat()
@@ -89,12 +86,9 @@ class ProgressBorderView @JvmOverloads constructor(
         } else {
             width / 2f / topSteps.toFloat() * progress.toFloat()
         }
-        // Draw the top-center to top-right border.
         canvas.drawLine(topXStart, 0f, topXStart + topRunLength, 0f, paint)
-        // Draw the top-center to top-left border.
         canvas.drawLine(topXStart, 0f, topXStart - topRunLength, 0f, paint)
 
-        // Draw the left/right border.
         if (progress > topSteps) {
             val leftRightYStartY = 0f
             val leftRightRunLength: Float = if (progress >= topSteps + centerSteps) {
@@ -102,9 +96,7 @@ class ProgressBorderView @JvmOverloads constructor(
             } else {
                 height / centerSteps.toFloat() * (progress - topSteps).toFloat()
             }
-            //Draw the left border.
             canvas.drawLine(0f, leftRightYStartY, 0f, leftRightYStartY + leftRightRunLength, paint)
-            //Draw the right border.
             canvas.drawLine(
                 width,
                 leftRightYStartY,
@@ -114,7 +106,6 @@ class ProgressBorderView @JvmOverloads constructor(
             )
         }
 
-        // Draw the bottom border.
         if (progress > topSteps + centerSteps) {
             val bottomLeftXStart = 0f
 
@@ -126,7 +117,6 @@ class ProgressBorderView @JvmOverloads constructor(
             } else {
                 width / 2f / bottomSteps.toFloat() * (progress - topSteps - centerSteps).toFloat()
             }
-            //Draw the bottom-center to bottom-right border.
             canvas.drawLine(
                 bottomRightXStart,
                 height,
@@ -134,7 +124,6 @@ class ProgressBorderView @JvmOverloads constructor(
                 height,
                 paint
             )
-            //draw the bottom-center to bottom-left border.
             canvas.drawLine(
                 bottomLeftXStart,
                 height,

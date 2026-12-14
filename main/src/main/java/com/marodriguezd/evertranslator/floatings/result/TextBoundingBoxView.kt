@@ -25,12 +25,6 @@ class TextBoundingBoxView @JvmOverloads constructor(
         invalidate()
     }
 
-//    private var rectanglesToDraw: List<Rect> = emptyList()
-//
-//    fun updateBoundingBoxes(boundingBoxes: List<Rect>) {
-//
-//    }
-
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
 
