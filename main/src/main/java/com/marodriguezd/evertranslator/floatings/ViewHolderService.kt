@@ -122,7 +122,7 @@ class ViewHolderService : Service() {
 
     private fun exit() {
         hideViews()
-        ScreenExtractor.release()
+        CoroutineScope(Dispatchers.Main).launch { ScreenExtractor.release() }
         stopSelf()
     }
 

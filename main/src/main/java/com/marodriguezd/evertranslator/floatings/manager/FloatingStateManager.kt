@@ -125,7 +125,7 @@ object FloatingStateManager {
         logger.debug("startScreenCircling()")
         stopContinuousTranslation()
         resultView.backToIdle()
-        changeState(State.ScreenCircling)
+        if (!changeState(State.ScreenCircling)) return@stateIn
         EventLog.logStartAreaSelection()
         screenCirclingView.attachToScreen()
         arrangeMainBarToTop()
@@ -159,7 +159,7 @@ object FloatingStateManager {
         val parent = parentRect ?: return@stateIn
         val selected = selectedRect ?: return@stateIn
         logger.debug("startScreenCapturing(), parentRect: $parent, selectedRect: $selected")
-        changeState(State.ScreenCapturing)
+        if (!changeState(State.ScreenCapturing)) return@stateIn
         mainBar.detachFromScreen()
         screenCirclingView.detachFromScreen()
 
@@ -196,7 +196,7 @@ object FloatingStateManager {
 
     private fun startRecognition(croppedBitmap: Bitmap, parent: Rect, selected: Rect) =
         stateIn(State.ScreenCapturing::class) {
-            changeState(State.TextRecognizing)
+            if (!changeState(State.TextRecognizing)) return@stateIn
             try {
                 resultView.startRecognition()
                 val recognizer = TextRecognizer.getRecognizer(selectedOCRProvider)
@@ -488,16 +488,23 @@ object FloatingStateManager {
             showMainBar()
         }
 
+    // Guards the state check in stateIn and every changeState call, so a
+    // check-and-launch and a transition can never interleave: two rapid
+    // requests for the same transition cannot both get through.
+    private val stateLock = Any()
+
     private fun stateIn(
         vararg states: KClass<out State>,
         block: suspend CoroutineScope.() -> Unit
     ) {
-        if (states.contains(currentState::class)) {
-            scope.launch { block.invoke(this) }
-        } else logger.error(t = IllegalStateException("The state should be in ${states.toList()}, current is $currentState"))
+        synchronized(stateLock) {
+            if (states.contains(currentState::class)) {
+                scope.launch { block.invoke(this) }
+            } else logger.error(t = IllegalStateException("The state should be in ${states.toList()}, current is $currentState"))
+        }
     }
 
-    private fun changeState(newState: State) {
+    private fun changeState(newState: State): Boolean = synchronized(stateLock) {
         val allowedNextStates = when (currentState) {
             State.Idle -> arrayOf(State.ScreenCircling::class)
             State.ScreenCircling -> arrayOf(State.Idle::class, State.ScreenCircled::class)
@@ -528,8 +535,10 @@ object FloatingStateManager {
         if (allowedNextStates.contains(newState::class)) {
             logger.debug("Change state $currentState > $newState")
             currentStateFlow.value = newState
+            true
         } else {
             logger.error("Change state from $currentState to $newState is not allowed")
+            false
         }
     }
 }

@@ -9,11 +9,13 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.marodriguezd.evertranslator.databinding.PermissionCaptureScreenFragmentBinding
 import com.marodriguezd.evertranslator.floatings.ViewHolderService
 import com.marodriguezd.evertranslator.pages.setting.SettingManager
 import com.marodriguezd.evertranslator.screenshot.ScreenExtractor
 import com.marodriguezd.evertranslator.utils.clickOnce
+import kotlinx.coroutines.launch
 
 class PermissionCaptureScreenFragment : Fragment() {
 
@@ -55,11 +57,13 @@ class PermissionCaptureScreenFragment : Fragment() {
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             val intent = it.data
             if (it.resultCode == Activity.RESULT_OK && intent != null) {
-                ScreenExtractor.onMediaProjectionGranted(
-                    intent = intent,
-                    keepMediaProjection = SettingManager.keepMediaProjectionResources,
-                )
-                startService()
+                lifecycleScope.launch {
+                    ScreenExtractor.onMediaProjectionGranted(
+                        intent = intent,
+                        keepMediaProjection = SettingManager.keepMediaProjectionResources,
+                    )
+                    startService()
+                }
             }
         }
 
