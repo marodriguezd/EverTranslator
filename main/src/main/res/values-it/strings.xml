@@ -16,9 +16,6 @@
     <string name="translation_provider_none">Solo OCR</string>
     <string name="ocr_provider_google_ml_kit">Google MLKit (consigliato)</string>
     <string name="ocr_provider_tesseract">Tesseract</string>
-
-    <string name="pref_title_use_simple_style">Usa stile semplice</string>
-    <string name="pref_summary_use_simple_style">Stile semplice:\nUsa un solo pulsante per ridurre a icona la barra mobile, toccalo per cercare i testi, tienilo premuto per mostrare il menu, trascinalo per spostare la barra.\n\nStile completo:\nMostra due pulsanti, uno per cercare i testi e un altro per mostrare il menu e spostare la barra trascinandolo.</string>
     <string name="pref_title_enable_fade_out_while_idle">Dissolvenza quando inattiva</string>
     <string name="pref_title_fade_out_after_seconds">Dissolvenza dopo (secondi)</string>
     <string name="pref_title_opaque_percentage">Percentuale di opacità (%)</string>

@@ -16,9 +16,6 @@
     <string name="translation_provider_none">Nur OCR</string>
     <string name="ocr_provider_google_ml_kit">Google MLKit (empfohlen)</string>
     <string name="ocr_provider_tesseract">Tesseract</string>
-
-    <string name="pref_title_use_simple_style">Einfachen Stil verwenden</string>
-    <string name="pref_summary_use_simple_style">Einfacher Stil:\nVerwendet nur eine Schaltfläche zum Minimieren der schwebenden Leiste, tippen Sie darauf, um Texte zu suchen, halten Sie sie gedrückt, um das Menü anzuzeigen, und ziehen Sie sie, um die Leiste zu verschieben.\n\nVollständiger Stil:\nZeigt zwei Schaltflächen an, eine zum Suchen von Texten und eine weitere zum Anzeigen des Menüs und zum Verschieben durch Ziehen.</string>
     <string name="pref_title_enable_fade_out_while_idle">Bei Inaktivität ausblenden</string>
     <string name="pref_title_fade_out_after_seconds">Ausblenden nach (Sekunden)</string>
     <string name="pref_title_opaque_percentage">Deckkraft in Prozent (%)</string>
