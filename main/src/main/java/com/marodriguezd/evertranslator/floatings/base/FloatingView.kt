@@ -24,8 +24,8 @@ import com.marodriguezd.evertranslator.utils.Logger
 import com.marodriguezd.evertranslator.utils.PermissionUtil
 import com.marodriguezd.evertranslator.utils.UIUtils
 import com.marodriguezd.evertranslator.utils.getThemedLayoutInflater
-import com.marodriguezd.evertranslator.wigets.BackButtonTrackerView
-import com.marodriguezd.evertranslator.wigets.HomeButtonWatcher
+import com.marodriguezd.evertranslator.widgets.BackButtonTrackerView
+import com.marodriguezd.evertranslator.widgets.HomeButtonWatcher
 import java.io.Closeable
 import kotlin.coroutines.CoroutineContext
 

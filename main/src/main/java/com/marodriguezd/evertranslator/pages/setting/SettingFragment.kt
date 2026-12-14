@@ -29,7 +29,7 @@ class SettingFragment : PreferenceFragmentCompat() {
         get() = findPreference(SettingManager.PREF_CONTINUOUS_TRANSLATION_INTERVAL)
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
-        setPreferencesFromResource(R.xml.perference, rootKey)
+        setPreferencesFromResource(R.xml.preference, rootKey)
 
         bypassBatteryOptimization?.setOnPreferenceClickListener {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {

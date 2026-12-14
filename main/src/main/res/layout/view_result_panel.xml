@@ -99,7 +99,7 @@
             android:fadeScrollbars="false"
             android:scrollbars="vertical">
 
-            <com.marodriguezd.evertranslator.wigets.WordBreakTextView
+            <com.marodriguezd.evertranslator.widgets.WordBreakTextView
                 android:id="@+id/tv_wordBreakOcrText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

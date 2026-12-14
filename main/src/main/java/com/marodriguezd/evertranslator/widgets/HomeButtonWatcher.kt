@@ -1,4 +1,4 @@
-package com.marodriguezd.evertranslator.wigets
+package com.marodriguezd.evertranslator.widgets
 
 import android.content.BroadcastReceiver
 import android.content.Context
