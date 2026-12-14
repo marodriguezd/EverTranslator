@@ -407,35 +407,35 @@
     </file>
     <file name="src/main/java/com/marodriguezd/evertranslator/screenshot/ScreenExtractor.kt">
         <error line="3" column="1" source="standard:import-ordering" />
-        <error line="107" column="44" source="standard:trailing-comma-on-call-site" />
-        <error line="158" column="32" source="standard:argument-list-wrapping" />
-        <error line="158" column="40" source="standard:argument-list-wrapping" />
-        <error line="159" column="101" source="standard:max-line-length" />
-        <error line="160" column="46" source="standard:argument-list-wrapping" />
-        <error line="160" column="52" source="standard:argument-list-wrapping" />
-        <error line="182" column="30" source="standard:argument-list-wrapping" />
-        <error line="182" column="100" source="standard:max-line-length" />
-        <error line="182" column="108" source="standard:argument-list-wrapping" />
-        <error line="197" column="41" source="standard:argument-list-wrapping" />
-        <error line="197" column="59" source="standard:argument-list-wrapping" />
-        <error line="197" column="100" source="standard:max-line-length" />
-        <error line="197" column="101" source="standard:argument-list-wrapping" />
-        <error line="197" column="102" source="standard:argument-list-wrapping" />
-        <error line="240" column="1" source="standard:indent" />
-        <error line="241" column="1" source="standard:indent" />
-        <error line="258" column="1" source="standard:indent" />
-        <error line="259" column="1" source="standard:indent" />
-        <error line="260" column="1" source="standard:indent" />
-        <error line="301" column="30" source="standard:argument-list-wrapping" />
-        <error line="301" column="101" source="standard:max-line-length" />
-        <error line="301" column="119" source="standard:argument-list-wrapping" />
-        <error line="320" column="29" source="standard:multiline-if-else" />
-        <error line="331" column="33" source="standard:multiline-if-else" />
-        <error line="341" column="25" source="standard:multiline-if-else" />
-        <error line="360" column="64" source="standard:function-signature" />
-        <error line="368" column="33" source="standard:trailing-comma-on-call-site" />
-        <error line="384" column="1" source="standard:indent" />
-        <error line="385" column="1" source="standard:indent" />
+        <error line="129" column="44" source="standard:trailing-comma-on-call-site" />
+        <error line="181" column="32" source="standard:argument-list-wrapping" />
+        <error line="181" column="40" source="standard:argument-list-wrapping" />
+        <error line="182" column="101" source="standard:max-line-length" />
+        <error line="183" column="46" source="standard:argument-list-wrapping" />
+        <error line="183" column="52" source="standard:argument-list-wrapping" />
+        <error line="205" column="30" source="standard:argument-list-wrapping" />
+        <error line="205" column="100" source="standard:max-line-length" />
+        <error line="205" column="108" source="standard:argument-list-wrapping" />
+        <error line="220" column="41" source="standard:argument-list-wrapping" />
+        <error line="220" column="59" source="standard:argument-list-wrapping" />
+        <error line="220" column="100" source="standard:max-line-length" />
+        <error line="220" column="101" source="standard:argument-list-wrapping" />
+        <error line="220" column="102" source="standard:argument-list-wrapping" />
+        <error line="267" column="1" source="standard:indent" />
+        <error line="268" column="1" source="standard:indent" />
+        <error line="285" column="1" source="standard:indent" />
+        <error line="286" column="1" source="standard:indent" />
+        <error line="287" column="1" source="standard:indent" />
+        <error line="329" column="30" source="standard:argument-list-wrapping" />
+        <error line="329" column="101" source="standard:max-line-length" />
+        <error line="329" column="119" source="standard:argument-list-wrapping" />
+        <error line="348" column="29" source="standard:multiline-if-else" />
+        <error line="359" column="33" source="standard:multiline-if-else" />
+        <error line="369" column="25" source="standard:multiline-if-else" />
+        <error line="388" column="64" source="standard:function-signature" />
+        <error line="396" column="33" source="standard:trailing-comma-on-call-site" />
+        <error line="412" column="1" source="standard:indent" />
+        <error line="413" column="1" source="standard:indent" />
     </file>
     <file name="src/main/java/com/marodriguezd/evertranslator/translator/BaseAppTranslator.kt">
         <error line="3" column="1" source="standard:import-ordering" />
