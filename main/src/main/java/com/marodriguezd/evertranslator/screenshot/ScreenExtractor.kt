@@ -18,6 +18,8 @@ import android.os.HandlerThread
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import com.marodriguezd.evertranslator.R
@@ -38,8 +40,14 @@ object ScreenExtractor {
     private val context: Context by lazy { Utils.context }
     private val logger: Logger by lazy { Logger(ScreenExtractor::class) }
 
+    // Serializes every use of the projection/reader/display below: a
+    // capture and a release must never interleave on the shared resources.
+    private val resourceMutex = Mutex()
+
+    @Volatile
     private var keepMediaProjection: Boolean = true
 
+    @Volatile
     private var mediaProjectionIntent: Intent? = null
 
     val isGranted: Boolean
@@ -59,16 +67,20 @@ object ScreenExtractor {
     private val screenDensityDpi: Int
         get() = UIUtils.displayMetrics.densityDpi
 
-    fun onMediaProjectionGranted(intent: Intent, keepMediaProjection: Boolean) {
-        releaseAllResources()
-        mediaProjectionIntent = intent.clone() as Intent
-        this.keepMediaProjection = keepMediaProjection
+    suspend fun onMediaProjectionGranted(intent: Intent, keepMediaProjection: Boolean) {
+        resourceMutex.withLock {
+            releaseAllResources()
+            mediaProjectionIntent = intent.clone() as Intent
+            this.keepMediaProjection = keepMediaProjection
+        }
     }
 
-    fun release() {
-        releaseAllResources()
-        virtualDisplay?.release()
-        mediaProjectionIntent = null
+    suspend fun release() {
+        resourceMutex.withLock {
+            releaseAllResources()
+            virtualDisplay?.release()
+            mediaProjectionIntent = null
+        }
     }
 
     @Throws(
@@ -79,7 +91,7 @@ object ScreenExtractor {
     suspend fun extractBitmapFromScreen(parentRect: Rect, cropRect: Rect): Bitmap {
         logger.debug("extractBitmapFromScreen(), parentRect: $parentRect, cropRect: $cropRect")
 
-        val fullBitmap = doCaptureScreen()
+        val fullBitmap = resourceMutex.withLock { doCaptureScreen() }
 
         return try {
             cropBitmap(fullBitmap, parentRect, cropRect)
@@ -197,6 +209,7 @@ object ScreenExtractor {
         return bitmap
     }
 
+    // Callers must hold resourceMutex.
     private fun releaseAllResources() {
         logger.debug("releaseAllResources()")
         try {

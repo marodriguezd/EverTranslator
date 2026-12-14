@@ -33,8 +33,54 @@ object GoogleMLKitTranslator : Translator {
     override val type: TranslationProviderType
         get() = TranslationProviderType.GoogleMLKit
 
-    private var lastTranslatorLangKey: String? = null
-    private var lastTranslator: com.google.mlkit.nl.translate.Translator? = null
+    private val clientLock = Any()
+    private var currentClient: ClientHolder? = null
+
+    // A client is closed only once it has been replaced AND its last
+    // in-flight translation has finished: never closed under an active
+    // call, and never leaked by being overwritten while still current.
+    private class ClientHolder(
+        val langKey: String,
+        val client: com.google.mlkit.nl.translate.Translator
+    ) {
+        var users = 0
+        var retired = false
+    }
+
+    private fun acquireClient(
+        langKey: String,
+        sourceLang: String,
+        targetLang: String
+    ): ClientHolder = synchronized(clientLock) {
+        val current = currentClient
+        if (current != null && current.langKey == langKey) {
+            current.users++
+            return@synchronized current
+        }
+        val created = ClientHolder(
+            langKey,
+            Translation.getClient(
+                TranslatorOptions.Builder()
+                    .setSourceLanguage(sourceLang)
+                    .setTargetLanguage(targetLang)
+                    .build()
+            )
+        )
+        created.users = 1
+        if (current != null) {
+            current.retired = true
+            if (current.users == 0) current.client.close()
+        }
+        currentClient = created
+        created
+    }
+
+    private fun releaseClient(holder: ClientHolder) {
+        synchronized(clientLock) {
+            holder.users--
+            if (holder.retired && holder.users == 0) holder.client.close()
+        }
+    }
 
     override suspend fun supportedLanguages(): List<TranslationLanguage> {
         val langCodeList =
@@ -73,41 +119,29 @@ object GoogleMLKitTranslator : Translator {
 
         val langKey = "${sourceLang}_$targetLang"
 
-        val lastTranslatorLangKey = lastTranslatorLangKey
-        val lastTranslator = lastTranslator
-
-        val client =
-            if (lastTranslatorLangKey == langKey && lastTranslator != null) lastTranslator
-            else {
-                if (lastTranslator != null) {
-                    lastTranslator.close()
-                    GoogleMLKitTranslator.lastTranslator = null
-                }
-
-                Translation.getClient(
-                    TranslatorOptions.Builder()
-                        .setSourceLanguage(sourceLang)
-                        .setTargetLanguage(targetLang)
-                        .build()
-                ).also {
-                    GoogleMLKitTranslator.lastTranslatorLangKey = langKey
-                    GoogleMLKitTranslator.lastTranslator = it
-                }
-            }
-
-        return suspendCoroutine { c ->
-            client.translate(text)
-                .addOnSuccessListener {
-                    c.resume(
-                        TranslationResult.TranslatedResult(
-                            it, type
-                        )
-                    )
-                }
-                .addOnFailureListener {
-                    c.resumeWithException(it)
-                }
+        val holder = acquireClient(langKey, sourceLang, targetLang)
+        return try {
+            translateWith(holder.client, text)
+        } finally {
+            releaseClient(holder)
         }
+    }
+
+    private suspend fun translateWith(
+        client: com.google.mlkit.nl.translate.Translator,
+        text: String
+    ): TranslationResult = suspendCoroutine { c ->
+        client.translate(text)
+            .addOnSuccessListener {
+                c.resume(
+                    TranslationResult.TranslatedResult(
+                        it, type
+                    )
+                )
+            }
+            .addOnFailureListener {
+                c.resumeWithException(it)
+            }
     }
 
     private suspend fun checkTranslationResources(coroutineScope: CoroutineScope): Boolean {
