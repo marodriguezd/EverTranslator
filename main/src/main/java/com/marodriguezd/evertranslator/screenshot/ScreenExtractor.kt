@@ -15,8 +15,11 @@ import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
 import android.os.Handler
 import android.os.HandlerThread
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -43,6 +46,25 @@ object ScreenExtractor {
     // Serializes every use of the projection/reader/display below: a
     // capture and a release must never interleave on the shared resources.
     private val resourceMutex = Mutex()
+
+    private val extractorScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    // If the system stops the projection (e.g. from its notification), the
+    // cached grant is worthless: drop it so the app asks for the permission
+    // again instead of failing every capture with a generic error.
+    private val projectionCallback = object : MediaProjection.Callback() {
+        override fun onStop() {
+            val stopped = projection
+            extractorScope.launch {
+                resourceMutex.withLock {
+                    if (projection === stopped) {
+                        releaseAllResources()
+                        mediaProjectionIntent = null
+                    }
+                }
+            }
+        }
+    }
 
     @Volatile
     private var keepMediaProjection: Boolean = true
@@ -127,6 +149,7 @@ object ScreenExtractor {
                     logger.debug("Create MediaProjection")
                     projection =
                         mpManager.getMediaProjection(Activity.RESULT_OK, mpIntent.clone() as Intent)
+                    projection?.registerCallback(projectionCallback, handler)
                 }
 
                 val projection = projection
@@ -227,6 +250,10 @@ object ScreenExtractor {
         }
         virtualDisplay = null
         try {
+            projection?.unregisterCallback(projectionCallback)
+        } catch (e: Exception) {
+        }
+        try {
             projection?.stop()
         } catch (e: Exception) {
         }
@@ -260,6 +287,7 @@ object ScreenExtractor {
                     "width: $width, height: $height"
             logger.warn(msg)
             EventLog.logException(IllegalStateException(msg))
+            throw IllegalArgumentException(msg)
         }
 
         val cropped = Bitmap.createBitmap(bitmap, rect.left, rect.top, width, height)

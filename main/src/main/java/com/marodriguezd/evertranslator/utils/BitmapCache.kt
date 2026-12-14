@@ -74,7 +74,7 @@ object BitmapCache {
     private fun Bitmap.canUseForInBitmap(
         width: Int, height: Int, config: Config?, fixedSize: Boolean,
     ): Boolean {
-        if (fixedSize && this.width != width && this.height != height) {
+        if (fixedSize && (this.width != width || this.height != height)) {
             return false
         }
 
