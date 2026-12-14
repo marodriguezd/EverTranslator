@@ -202,6 +202,73 @@ class GuardrailsTest {
     }
 
     @Test
+    fun `lang code and name arrays stay aligned in every locale`() {
+        // OCR and translation pickers zip a code array and a name array by
+        // index; a size drift in any locale would crash or mislabel
+        // languages at runtime. Languages disabled upstream are commented
+        // out in the XML, so comments are stripped before counting (a raw
+        // text count would include the disabled items).
+        val pairs = listOf(
+            "google_MLKit_translationLangCode_iso6391" to
+                "google_MLKit_translationLangName",
+            "google_translationLangCode_iso6391" to "google_translationLangName",
+            "microsoft_translationLangCode_iso639_iso3166" to
+                "microsoft_translationLangName",
+            "mymemory_translationLangCode_iso639_iso3166" to
+                "mymemory_translationLangName",
+            "lang_ocr_google_mlkit_code_bcp_47" to "lang_ocr_google_mlkit_name",
+            "google_MLKit_translationScriptCode" to
+                "google_MLKit_translationScriptName",
+            "lang_ocr_tesseract_code_iso6393" to "lang_ocr_tesseract_name",
+            "lang_ocr_tesseract_display_code_iso6391" to "lang_ocr_tesseract_name"
+        )
+
+        fun arraySizes(resDir: File): Map<String, Int> {
+            val sizes = mutableMapOf<String, Int>()
+            val commentPattern = Regex("""<!--.*?-->""", RegexOption.DOT_MATCHES_ALL)
+            val arrayPattern = Regex(
+                """<string-array name="([^"]+)"[^>]*>(.*?)</string-array>""",
+                RegexOption.DOT_MATCHES_ALL
+            )
+            resDir.listFiles().orEmpty()
+                .filter { it.isFile && it.name.startsWith("lang_") }
+                .filter { it.extension == "xml" }
+                .forEach { file ->
+                    val text = file.readText().replace(commentPattern, "")
+                    arrayPattern.findAll(text).forEach { match ->
+                        val items = Regex("""<item>""").findAll(match.groupValues[2])
+                        sizes[match.groupValues[1]] = items.count()
+                    }
+                }
+            return sizes
+        }
+
+        val byDir = File(repoRoot, "main/src").listFiles().orEmpty()
+            .filter { it.isDirectory }
+            .flatMap { File(it, "res").listFiles().orEmpty().toList() }
+            .filter { it.isDirectory && it.name.startsWith("values") }
+            .associate { it.name to arraySizes(it) }
+        val defaultSizes = byDir.getValue("values")
+
+        pairs.forEach { (codeArray, nameArray) ->
+            val codeSize = defaultSizes[codeArray]
+            assertTrue("default values must define $codeArray", codeSize != null)
+            assertTrue(
+                "default $nameArray (${defaultSizes[nameArray]}) " +
+                    "must match $codeArray ($codeSize)",
+                defaultSizes[nameArray] == codeSize
+            )
+            byDir.forEach { (dir, sizes) ->
+                val localized = sizes[nameArray] ?: return@forEach
+                assertTrue(
+                    "$dir $nameArray ($localized) must match $codeArray ($codeSize)",
+                    localized == codeSize
+                )
+            }
+        }
+    }
+
+    @Test
     fun `notice documents the current version`() {
         val gradle = read("main/build.gradle")
         val versionName = Regex("""versionName "([^"]+)"""").find(gradle)?.groupValues?.get(1)

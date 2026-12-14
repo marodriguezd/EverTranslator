@@ -44,7 +44,7 @@ object GoogleMLKitTranslator : Translator {
 
         val selectedLangCode = selectedLangCode(langCodeList)
 
-        return (langCodeList.indices).map { i ->
+        return (0 until minOf(langCodeList.size, langNameList.size)).map { i ->
             val code = langCodeList[i]
             val name = langNameList[i]
 
