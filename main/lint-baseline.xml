@@ -266,220 +266,6 @@
     </issue>
 
     <issue
-        id="MissingTranslation"
-        message="&quot;pref_category_continuous_translation&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;pref_category_continuous_translation&quot;>Continuous translation (subtitles)&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="29"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;pref_title_enable_continuous_translation&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;pref_title_enable_continuous_translation&quot;>Enable continuous translation&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="30"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;pref_summary_enable_continuous_translation&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;pref_summary_enable_continuous_translation&quot;>Keep re-reading the selected area and refresh the translation automatically. Useful for subtitles. Unchanged text is not re-translated.&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="31"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;pref_title_continuous_translation_interval&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;pref_title_continuous_translation_interval&quot;>Refresh interval (seconds)&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="32"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;pref_summary_continuous_translation_interval&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;pref_summary_continuous_translation_interval&quot;>How often the selected area is re-captured.&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="33"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;msg_continuous_translation_running&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;msg_continuous_translation_running&quot;>Live translation ON&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="34"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;pref_title_translation_only_mode&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;pref_title_translation_only_mode&quot;>Translation only (floating text)&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="35"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;pref_summary_translation_only_mode&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;pref_summary_translation_only_mode&quot;>Show just the translated text over the screen: no OCR block, no icon bar and no dimmed background.&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="36"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;pref_title_translation_text_color&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;pref_title_translation_text_color&quot;>Translated text colour&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="37"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;pref_title_translation_text_size&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;pref_title_translation_text_size&quot;>Translated text size (sp)&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="38"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;pref_summary_translation_text_size&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;pref_summary_translation_text_size&quot;>Font size of the translated text.&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="39"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;pref_title_translation_panel_opacity&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;pref_title_translation_panel_opacity&quot;>Panel opacity (%)&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="40"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;pref_summary_translation_panel_opacity&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;pref_summary_translation_panel_opacity&quot;>Transparency of the box behind the text. The text itself always stays fully opaque.&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="41"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;msg_downloading_language_models&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;msg_downloading_language_models&quot;>Downloading language models. Please keep the app open until it finishes.&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="85"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;msg_downloading_current_model&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;msg_downloading_current_model&quot;>Downloading: %1$s&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="86"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;msg_download_progress_count&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;msg_download_progress_count&quot;>Model %1$d of %2$d&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="87"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;msg_download_pending_models&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;msg_download_pending_models&quot;>Pending: %1$s&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="88"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;msg_download_completed_models&quot; is not translated in &quot;ar&quot; (Arabic) or &quot;zh&quot; (Chinese)"
-        errorLine1="    &lt;string name=&quot;msg_download_completed_models&quot;>Completed: %1$s&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="89"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="StringFormatCount"
-        message="Inconsistent number of arguments in formatting string `msg_textHasBeenCopied`; found both 1 here and 0 in values-ar/strings.xml"
-        errorLine1="    &lt;string name=&quot;msg_textHasBeenCopied&quot;>Text [%s] has been copied.&lt;/string>"
-        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="98"
-            column="5"/>
-        <location
-            file="src/main/res/values-ar/strings.xml"
-            line="79"
-            column="5"
-            message="Conflicting number of arguments (0) here"/>
-    </issue>
-
-    <issue
         id="SetJavaScriptEnabled"
         message="Using `setJavaScriptEnabled` can introduce XSS vulnerabilities into your application, review carefully"
         errorLine1="            javaScriptEnabled = true"
@@ -496,7 +282,7 @@
         errorLine1="        context.registerReceiver(receiver, filter)"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/marodriguezd/evertranslator/wigets/HomeButtonWatcher.kt"
+            file="src/main/java/com/marodriguezd/evertranslator/widgets/HomeButtonWatcher.kt"
             line="33"
             column="9"/>
     </issue>
@@ -3553,34 +3339,12 @@
 
     <issue
         id="UnusedResources"
-        message="The resource `R.string.pref_title_use_simple_style` appears to be unused"
-        errorLine1="    &lt;string name=&quot;pref_title_use_simple_style&quot;>Use simple style&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="20"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.string.pref_summary_use_simple_style` appears to be unused"
-        errorLine1="    &lt;string name=&quot;pref_summary_use_simple_style&quot;>Simple style:\nUses only one button to minimize the floating bar, click it for finding texts, long-press it for displaying menu, drag it to move.\n\nFull style:\nDisplays two buttons, one for finding texts, another one for showing menu and moving by dragging it.&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="21"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
         message="The resource `R.string.pref_category_text_blocks_selector` appears to be unused"
         errorLine1="    &lt;string name=&quot;pref_category_text_blocks_selector&quot;>Text blocks selector&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="26"
+            line="23"
             column="13"/>
     </issue>
 
@@ -3591,7 +3355,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="33"
+            line="30"
             column="13"/>
     </issue>
 
@@ -3602,7 +3366,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="34"
+            line="31"
             column="13"/>
     </issue>
 
@@ -3613,7 +3377,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="84"
+            line="81"
             column="13"/>
     </issue>
 
