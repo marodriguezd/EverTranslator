@@ -642,14 +642,14 @@
         <error line="62" column="60" source="standard:function-signature" />
         <error line="82" column="16" source="standard:multiline-if-else" />
     </file>
-    <file name="src/main/java/com/marodriguezd/evertranslator/wigets/BackButtonTrackerView.kt">
+    <file name="src/main/java/com/marodriguezd/evertranslator/widgets/BackButtonTrackerView.kt">
         <error line="9" column="23" source="standard:parameter-list-wrapping" />
         <error line="12" column="53" source="standard:trailing-comma-on-declaration-site" />
     </file>
-    <file name="src/main/java/com/marodriguezd/evertranslator/wigets/HomeButtonWatcher.kt">
+    <file name="src/main/java/com/marodriguezd/evertranslator/widgets/HomeButtonWatcher.kt">
         <error line="24" column="68" source="standard:trailing-comma-on-call-site" />
     </file>
-    <file name="src/main/java/com/marodriguezd/evertranslator/wigets/WordBreakTextView.kt">
+    <file name="src/main/java/com/marodriguezd/evertranslator/widgets/WordBreakTextView.kt">
         <error line="18" column="23" source="standard:parameter-list-wrapping" />
         <error line="18" column="52" source="standard:parameter-list-wrapping" />
         <error line="56" column="33" source="standard:wrapping" />
