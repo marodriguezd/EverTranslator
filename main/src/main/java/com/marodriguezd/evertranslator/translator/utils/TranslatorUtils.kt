@@ -39,12 +39,6 @@ abstract class TranslatorUtils {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK
 
             // Only few apps support Intent.ACTION_TRANSLATE
-//            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-//                action = Intent.ACTION_TRANSLATE
-//                putExtra(Intent.EXTRA_TEXT, text)
-//                if (packageName.isNotBlank())
-//                    setPackage(packageName)
-//            } else
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 action = Intent.ACTION_PROCESS_TEXT
                 putExtra(Intent.EXTRA_PROCESS_TEXT, text)
@@ -109,7 +103,6 @@ abstract class TranslatorUtils {
 
         return false
     }
-
 
     private fun launchInstallPage() {
         val url = "market://details?id=$packageName"

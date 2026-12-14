@@ -10,7 +10,6 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SeekBarPreference
 import androidx.preference.SwitchPreference
-import java.util.Locale
 import com.marodriguezd.evertranslator.R
 import com.marodriguezd.evertranslator.utils.Toaster
 import com.marodriguezd.evertranslator.utils.Utils

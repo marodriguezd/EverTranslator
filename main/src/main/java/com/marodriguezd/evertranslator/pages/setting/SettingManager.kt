@@ -16,7 +16,6 @@ import com.marodriguezd.evertranslator.utils.Utils
 object SettingManager {
     private const val PREF_RESTORE_MAIN_BAR_POSITION = "pref_restore_main_bar_position"
 
-    //    private const val PREF_USE_SIMPLE_STYLE = "pref_use_simple_style"
     private const val PREF_ENABLE_FADING_OUT_WHILE_IDLE = "pref_enable_fading_out_while_idle"
     private const val PREF_FADE_OUT_AFTER_SECONDS = "pref_fade_out_after_seconds"
     private const val PREF_OPAQUE_PERCENTAGE = "pref_opaque_percentage"
@@ -56,9 +55,6 @@ object SettingManager {
 
     val restoreMainBarPosition: Boolean
         get() = preferences.getBoolean(PREF_RESTORE_MAIN_BAR_POSITION, true)
-
-//    val useSimpleStyle: Boolean
-//        get() = preferences.getBoolean(PREF_USE_SIMPLE_STYLE, false)
 
     val enableFadingOutWhileIdle: Boolean
         get() = preferences.getBoolean(PREF_ENABLE_FADING_OUT_WHILE_IDLE, true)

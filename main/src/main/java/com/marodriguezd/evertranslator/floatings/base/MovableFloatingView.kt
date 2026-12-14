@@ -123,7 +123,6 @@ abstract class MovableFloatingView(context: Context) : FloatingView(context) {
         }
     }
 
-    //region Moving to edge
     fun moveToEdgeIfEnabled() {
         rootView.post { if (moveToEdgeAfterMoved) moveToEdge() }
     }
@@ -145,9 +144,7 @@ abstract class MovableFloatingView(context: Context) : FloatingView(context) {
         val margin = moveToEdgeMargin
 
         val edgeX =
-            // near left
             if (viewCenterX < screenWidth / 2) margin
-            // near right
             else screenWidth - viewWidth - margin
 
         return intArrayOf(edgeX, currentY)
@@ -190,13 +187,10 @@ abstract class MovableFloatingView(context: Context) : FloatingView(context) {
             }
         }
     }
-    //endregion
 
-    //region Fade-out
     private var fadeOutAnimator: ValueAnimator? = null
 
     private fun fadeOut() {
-//        logger.debug("fadeOut()")
         cancelFadeOut()
 
         fadeOutAnimator = ValueAnimator.ofFloat(fromAlpha, fadeOutDestinationAlpha).apply {
@@ -211,16 +205,13 @@ abstract class MovableFloatingView(context: Context) : FloatingView(context) {
     }
 
     private fun cancelFadeOut() {
-//        logger.debug("cancelFadeOut(): fadeOutAnimator: $fadeOutAnimator")
         fadeOutAnimator?.cancel()
 
         rootView.alpha = fromAlpha
     }
 
     protected fun rescheduleFadeOut() {
-//        logger.debug("rescheduleFadeOut()")
         cancelFadeOut()
         if (fadeOutAfterMoved) fadeOut()
     }
-    //endregion
 }

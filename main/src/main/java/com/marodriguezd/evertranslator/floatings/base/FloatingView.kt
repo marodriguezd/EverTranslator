@@ -224,7 +224,6 @@ abstract class FloatingView(protected val context: Context) {
         try {
             windowManager.updateViewLayout(rootView, params)
         } catch (e: Exception) {
-//            logger.warn(t = e)
         }
     }
 
@@ -240,11 +239,8 @@ abstract class FloatingView(protected val context: Context) {
 
     protected val lifecycleOwner: FloatingViewLifecycleOwner = FloatingViewLifecycleOwner()
 
-//    private val tasks = mutableListOf<WeakReference<Closeable>>()
-
     protected val viewScope: CoroutineScope by lazy {
         FloatingViewCoroutineScope(SupervisorJob() + Dispatchers.Main.immediate).apply {
-//            tasks.add(WeakReference(this))
         }
     }
 

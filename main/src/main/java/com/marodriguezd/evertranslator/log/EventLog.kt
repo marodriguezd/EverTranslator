@@ -85,9 +85,6 @@ object EventLog {
         logger.debug("start_ocr: $engine")
     }
 
-    fun logOCRFallback(from: String, to: String) =
-        logger.debug("ocr_fallback: $from -> $to")
-
     fun logOCRFailed(engine: String, throwable: Throwable) {
         PerformanceTracer.stopTracing(TRACE_OCR_PROCESS)
         logger.warn("ocr_failed: $engine", throwable)

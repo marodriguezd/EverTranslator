@@ -198,7 +198,6 @@ class ResultView(context: Context) : FloatingView(context) {
         viewModel.fontSize.observe(lifecycleOwner) {
             tvOcrText.setTextSize(TypedValue.COMPLEX_UNIT_SP, it)
             tvWordBreakOcrText.setTextSize(TypedValue.COMPLEX_UNIT_SP, it)
-            // The translated text has its own dedicated size setting.
             tvTranslatedText.setTextSize(
                 TypedValue.COMPLEX_UNIT_SP, SettingManager.translationTextSize
             )

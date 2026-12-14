@@ -86,19 +86,15 @@ class HelperTextView @JvmOverloads constructor(
             override fun onTick(millisUntilFinished: Long) {
                 val alpha: Int = if (millisUntilFinished < TIME_TEXT_HIDDEN_ANIM) {
                     (millisUntilFinished.toFloat() / TIME_TEXT_HIDDEN_ANIM.toFloat() * MAX_ALPHA.toFloat()).toInt()
-                    //                    logger.info("Alpha: " + alpha);
                 } else {
                     MAX_ALPHA
-                    //                    logger.info("Alpha: fixed " + alpha);
                 }
                 textPaint.alpha = alpha
-                //                logger.info("borderAnimationProgress: " + borderAnimationProgress);
                 invalidate()
             }
 
             override fun onFinish() {
                 textPaint.alpha = 0
-                //                logger.info("borderAnimationProgress: finished");
                 invalidate()
             }
         }.start()

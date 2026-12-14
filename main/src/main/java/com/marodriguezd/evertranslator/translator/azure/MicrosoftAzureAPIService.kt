@@ -19,15 +19,6 @@ interface MicrosoftAzureAPIService {
         @Query("to") to: String,
         @Body request: List<TranslateRequest>,
     ): Response<List<TranslateResponse>>
-
-    @Headers(
-        "Content-Type: application/x-www-form-urlencoded; charset=UTF-8",
-        "Accept-Charset: UTF-8",
-    )
-    @POST("https://api.cognitive.microsoft.com/sts/v1.0/issueToken")
-    suspend fun issueToken(
-        @Header("Ocp-Apim-Subscription-Key") subscriptionKey: String,
-    ): Response<String>
 }
 
 @Keep

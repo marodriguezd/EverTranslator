@@ -142,59 +142,6 @@ class GoogleMLKitTextRecognizer : TextRecognizer {
 
     override suspend fun parseToDisplayLangCode(langCode: String): String = langCode.toISO639()
 
-//    override suspend fun supportedLanguages(): List<RecognitionLanguage> {
-//        return getSupportedLanguageList()
-//    }
-//
-//    private fun getSupportedLanguageList(): List<RecognitionLanguage> {
-//        val res = context.resources
-//        val langCodes = res.getStringArray(R.array.lang_ocr_google_mlkit_code_bcp_47)
-//        val langNames = res.getStringArray(R.array.lang_ocr_google_mlkit_name)
-//        val selected = AppPref.selectedOCRLang.let {
-//            if (langCodes.contains(it)) it else Constants.DEFAULT_OCR_LANG
-//        }
-//
-//        return langCodes.indices
-//            .map { i ->
-//                val code = langCodes[i]
-//                RecognitionLanguage(
-//                    code = code,
-//                    displayName = langNames[i],
-//                    selected = code == selected,
-//                    downloaded = true,
-//                    recognizer = Recognizer.GoogleMLKit,
-//                    innerCode = code,
-//                )
-//            }
-//            .sortedBy { it.displayName }
-//            .distinctBy { it.displayName }
-//            .filterNot {
-//                it.displayName.startsWith("old ", ignoreCase = true) ||
-//                        it.displayName.startsWith("middle ", ignoreCase = true)
-//            }
-//    }
-
-//    private fun getSupportedScriptList(): List<RecognitionLanguage> {
-//        val res = context.resources
-//        val scriptCodes = res.getStringArray(R.array.google_MLKit_translationScriptCode)
-//        val scriptNames = res.getStringArray(R.array.google_MLKit_translationScriptName)
-//        val selected = AppPref.selectedOCRLang.let {
-//            if (scriptCodes.contains(it)) it else scriptCodes[0]
-//        }
-//
-//        return scriptCodes.indices.map { i ->
-//            val code = scriptCodes[i]
-//            RecognitionLanguage(
-//                code = code,
-//                displayName = scriptNames[i],
-//                selected = code == selected,
-//                downloaded = true,
-//                recognizer = Recognizer.GoogleMLKit,
-//                innerCode = code,
-//            )
-//        }
-//    }
-
     private fun getScriptType(lang: String): ScriptType =
         when {
             ScriptType.Japanese.isJapanese(lang) -> ScriptType.Japanese

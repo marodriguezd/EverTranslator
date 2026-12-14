@@ -192,7 +192,6 @@ object FloatingStateManager {
             showError(t.message ?: context.getString(R.string.error_unknown_error_capturing_screen))
             EventLog.logCaptureScreenFailed(t)
         }
-//        screenCirclingView.detachFromScreen() // To test circled area
     }
 
     private fun startRecognition(croppedBitmap: Bitmap, parent: Rect, selected: Rect) =
@@ -209,7 +208,6 @@ object FloatingStateManager {
                     )
                 }
                 logger.debug("On text recognized: $result")
-//                croppedBitmap.recycle() // to be used in the text editor view
                 if (SettingManager.removeSpacesInCJK) {
                     val cjkLang = arrayOf("zh", "ja", "ko")
                     if (cjkLang.contains(selectedOCRLang.split("-").getOrNull(0))) {
@@ -375,7 +373,6 @@ object FloatingStateManager {
                     }
                 }
             } catch (e: CancellationException) {
-                // Normal stop
             } catch (e: Exception) {
                 logger.warn(t = e)
             } finally {
