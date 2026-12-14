@@ -20,15 +20,12 @@
     <string name="pref_title_fade_out_after_seconds">Fade out after (seconds)</string>
     <string name="pref_title_opaque_percentage">Opaque percentage (%)</string>
     <string name="pref_category_floating_bar">Floating bar</string>
-    <string name="pref_category_text_blocks_selector">Text blocks selector</string>
     <string name="pref_joiner_between_text_blocks">Joiner between text blocks</string>
     <string name="pref_other_settings">Other settings</string>
     <string name="pref_category_continuous_translation">Continuous translation (subtitles)</string>
     <string name="pref_title_enable_continuous_translation">Enable continuous translation</string>
     <string name="pref_summary_enable_continuous_translation">Keep re-reading the selected area and refresh the translation automatically. Useful for subtitles. Unchanged text is not re-translated.</string>
     <string name="pref_title_continuous_translation_interval">Refresh interval (seconds)</string>
-    <string name="pref_summary_continuous_translation_interval">How often the selected area is re-captured.</string>
-    <string name="msg_continuous_translation_running">Live translation ON</string>
     <string name="pref_title_translation_only_mode">Translation only (floating text)</string>
     <string name="pref_summary_translation_only_mode">Show just the translated text over the screen: no OCR block, no icon bar and no dimmed background.</string>
     <string name="pref_title_translation_text_color">Translated text colour</string>
@@ -78,7 +75,6 @@
     <string name="text_translated_text">Translated Text</string>
     <string name="text_translated_by">translated by</string>
     <string name="msg_models_to_download">These language models are not downloaded yet. Do you want to download them now?</string>
-    <string name="msg_wait_for_resources_downloading">The following resources is downloading, please wait.</string>
     <string name="msg_downloading_language_models">Downloading language models. Please keep the app open until it finishes.</string>
     <string name="msg_downloading_current_model">Downloading: %1$s</string>
     <string name="msg_download_progress_count">Model %1$d of %2$d</string>
