@@ -112,45 +112,45 @@
         <error line="136" column="26" source="standard:argument-list-wrapping" />
         <error line="136" column="101" source="standard:max-line-length" />
         <error line="136" column="154" source="standard:argument-list-wrapping" />
-        <error line="229" column="25" source="standard:multiline-if-else" />
-        <error line="230" column="50" source="standard:argument-list-wrapping" />
-        <error line="230" column="101" source="standard:max-line-length" />
-        <error line="230" column="110" source="standard:argument-list-wrapping" />
-        <error line="235" column="77" source="standard:argument-list-wrapping" />
-        <error line="266" column="41" source="standard:argument-list-wrapping" />
-        <error line="266" column="67" source="standard:trailing-comma-on-call-site" />
-        <error line="272" column="70" source="standard:trailing-comma-on-call-site" />
-        <error line="282" column="80" source="standard:trailing-comma-on-call-site" />
-        <error line="294" column="70" source="standard:trailing-comma-on-call-site" />
-        <error line="308" column="41" source="standard:argument-list-wrapping" />
-        <error line="308" column="101" source="standard:max-line-length" />
-        <error line="308" column="120" source="standard:argument-list-wrapping" />
-        <error line="308" column="129" source="standard:argument-list-wrapping" />
-        <error line="312" column="43" source="standard:argument-list-wrapping" />
-        <error line="312" column="61" source="standard:argument-list-wrapping" />
-        <error line="312" column="101" source="standard:max-line-length" />
-        <error line="312" column="113" source="standard:argument-list-wrapping" />
-        <error line="312" column="114" source="standard:argument-list-wrapping" />
-        <error line="334" column="45" source="standard:function-signature" />
-        <error line="410" column="27" source="standard:trailing-comma-on-call-site" />
-        <error line="458" column="58" source="standard:function-signature" />
-        <error line="477" column="31" source="standard:function-signature" />
-        <error line="503" column="20" source="standard:multiline-if-else" />
-        <error line="503" column="33" source="standard:argument-list-wrapping" />
-        <error line="503" column="59" source="standard:argument-list-wrapping" />
-        <error line="503" column="101" source="standard:max-line-length" />
-        <error line="503" column="128" source="standard:argument-list-wrapping" />
-        <error line="503" column="129" source="standard:argument-list-wrapping" />
-        <error line="514" column="40" source="standard:argument-list-wrapping" />
-        <error line="514" column="70" source="standard:argument-list-wrapping" />
-        <error line="519" column="40" source="standard:argument-list-wrapping" />
-        <error line="519" column="70" source="standard:argument-list-wrapping" />
-        <error line="524" column="52" source="standard:argument-list-wrapping" />
-        <error line="524" column="82" source="standard:argument-list-wrapping" />
-        <error line="563" column="39" source="standard:trailing-comma-on-declaration-site" />
-        <error line="569" column="50" source="standard:trailing-comma-on-declaration-site" />
-        <error line="575" column="50" source="standard:trailing-comma-on-declaration-site" />
-        <error line="580" column="47" source="standard:trailing-comma-on-declaration-site" />
+        <error line="237" column="25" source="standard:multiline-if-else" />
+        <error line="238" column="50" source="standard:argument-list-wrapping" />
+        <error line="238" column="101" source="standard:max-line-length" />
+        <error line="238" column="110" source="standard:argument-list-wrapping" />
+        <error line="243" column="77" source="standard:argument-list-wrapping" />
+        <error line="274" column="41" source="standard:argument-list-wrapping" />
+        <error line="274" column="67" source="standard:trailing-comma-on-call-site" />
+        <error line="280" column="70" source="standard:trailing-comma-on-call-site" />
+        <error line="290" column="80" source="standard:trailing-comma-on-call-site" />
+        <error line="302" column="70" source="standard:trailing-comma-on-call-site" />
+        <error line="316" column="41" source="standard:argument-list-wrapping" />
+        <error line="316" column="101" source="standard:max-line-length" />
+        <error line="316" column="120" source="standard:argument-list-wrapping" />
+        <error line="316" column="129" source="standard:argument-list-wrapping" />
+        <error line="320" column="43" source="standard:argument-list-wrapping" />
+        <error line="320" column="61" source="standard:argument-list-wrapping" />
+        <error line="320" column="101" source="standard:max-line-length" />
+        <error line="320" column="113" source="standard:argument-list-wrapping" />
+        <error line="320" column="114" source="standard:argument-list-wrapping" />
+        <error line="344" column="45" source="standard:function-signature" />
+        <error line="426" column="27" source="standard:trailing-comma-on-call-site" />
+        <error line="476" column="58" source="standard:function-signature" />
+        <error line="495" column="31" source="standard:function-signature" />
+        <error line="521" column="20" source="standard:multiline-if-else" />
+        <error line="521" column="33" source="standard:argument-list-wrapping" />
+        <error line="521" column="59" source="standard:argument-list-wrapping" />
+        <error line="521" column="101" source="standard:max-line-length" />
+        <error line="521" column="128" source="standard:argument-list-wrapping" />
+        <error line="521" column="129" source="standard:argument-list-wrapping" />
+        <error line="532" column="40" source="standard:argument-list-wrapping" />
+        <error line="532" column="70" source="standard:argument-list-wrapping" />
+        <error line="537" column="40" source="standard:argument-list-wrapping" />
+        <error line="537" column="70" source="standard:argument-list-wrapping" />
+        <error line="542" column="52" source="standard:argument-list-wrapping" />
+        <error line="542" column="82" source="standard:argument-list-wrapping" />
+        <error line="581" column="39" source="standard:trailing-comma-on-declaration-site" />
+        <error line="587" column="50" source="standard:trailing-comma-on-declaration-site" />
+        <error line="593" column="50" source="standard:trailing-comma-on-declaration-site" />
+        <error line="598" column="47" source="standard:trailing-comma-on-declaration-site" />
     </file>
     <file name="src/main/java/com/marodriguezd/evertranslator/floatings/menu/MenuView.kt">
         <error line="46" column="81" source="standard:function-signature" />
@@ -367,12 +367,12 @@
         <error line="34" column="19" source="standard:multiline-if-else" />
         <error line="43" column="37" source="standard:trailing-comma-on-call-site" />
         <error line="49" column="65" source="standard:trailing-comma-on-call-site" />
-        <error line="130" column="44" source="standard:multiline-if-else" />
-        <error line="136" column="44" source="standard:multiline-if-else" />
-        <error line="144" column="91" source="standard:wrapping" />
-        <error line="144" column="92" source="standard:argument-list-wrapping" />
-        <error line="144" column="93" source="standard:trailing-comma-on-call-site" />
-        <error line="164" column="58" source="standard:function-signature" />
+        <error line="131" column="44" source="standard:multiline-if-else" />
+        <error line="137" column="44" source="standard:multiline-if-else" />
+        <error line="145" column="91" source="standard:wrapping" />
+        <error line="145" column="92" source="standard:argument-list-wrapping" />
+        <error line="145" column="93" source="standard:trailing-comma-on-call-site" />
+        <error line="165" column="58" source="standard:function-signature" />
     </file>
     <file name="src/main/java/com/marodriguezd/evertranslator/recognition/TesseractTextRecognizer.kt">
         <error line="57" column="43" source="standard:comment-spacing" />
@@ -407,35 +407,35 @@
     </file>
     <file name="src/main/java/com/marodriguezd/evertranslator/screenshot/ScreenExtractor.kt">
         <error line="3" column="1" source="standard:import-ordering" />
-        <error line="129" column="44" source="standard:trailing-comma-on-call-site" />
-        <error line="181" column="32" source="standard:argument-list-wrapping" />
-        <error line="181" column="40" source="standard:argument-list-wrapping" />
-        <error line="182" column="101" source="standard:max-line-length" />
-        <error line="183" column="46" source="standard:argument-list-wrapping" />
-        <error line="183" column="52" source="standard:argument-list-wrapping" />
-        <error line="205" column="30" source="standard:argument-list-wrapping" />
-        <error line="205" column="100" source="standard:max-line-length" />
-        <error line="205" column="108" source="standard:argument-list-wrapping" />
-        <error line="220" column="41" source="standard:argument-list-wrapping" />
-        <error line="220" column="59" source="standard:argument-list-wrapping" />
-        <error line="220" column="100" source="standard:max-line-length" />
-        <error line="220" column="101" source="standard:argument-list-wrapping" />
-        <error line="220" column="102" source="standard:argument-list-wrapping" />
-        <error line="267" column="1" source="standard:indent" />
-        <error line="268" column="1" source="standard:indent" />
-        <error line="285" column="1" source="standard:indent" />
-        <error line="286" column="1" source="standard:indent" />
-        <error line="287" column="1" source="standard:indent" />
-        <error line="329" column="30" source="standard:argument-list-wrapping" />
-        <error line="329" column="101" source="standard:max-line-length" />
-        <error line="329" column="119" source="standard:argument-list-wrapping" />
-        <error line="348" column="29" source="standard:multiline-if-else" />
-        <error line="359" column="33" source="standard:multiline-if-else" />
-        <error line="369" column="25" source="standard:multiline-if-else" />
-        <error line="388" column="64" source="standard:function-signature" />
-        <error line="396" column="33" source="standard:trailing-comma-on-call-site" />
-        <error line="412" column="1" source="standard:indent" />
-        <error line="413" column="1" source="standard:indent" />
+        <error line="138" column="44" source="standard:trailing-comma-on-call-site" />
+        <error line="190" column="32" source="standard:argument-list-wrapping" />
+        <error line="190" column="40" source="standard:argument-list-wrapping" />
+        <error line="191" column="101" source="standard:max-line-length" />
+        <error line="192" column="46" source="standard:argument-list-wrapping" />
+        <error line="192" column="52" source="standard:argument-list-wrapping" />
+        <error line="214" column="30" source="standard:argument-list-wrapping" />
+        <error line="214" column="100" source="standard:max-line-length" />
+        <error line="214" column="108" source="standard:argument-list-wrapping" />
+        <error line="231" column="41" source="standard:argument-list-wrapping" />
+        <error line="231" column="59" source="standard:argument-list-wrapping" />
+        <error line="231" column="100" source="standard:max-line-length" />
+        <error line="231" column="101" source="standard:argument-list-wrapping" />
+        <error line="231" column="102" source="standard:argument-list-wrapping" />
+        <error line="278" column="1" source="standard:indent" />
+        <error line="279" column="1" source="standard:indent" />
+        <error line="296" column="1" source="standard:indent" />
+        <error line="297" column="1" source="standard:indent" />
+        <error line="298" column="1" source="standard:indent" />
+        <error line="340" column="30" source="standard:argument-list-wrapping" />
+        <error line="340" column="101" source="standard:max-line-length" />
+        <error line="340" column="119" source="standard:argument-list-wrapping" />
+        <error line="367" column="25" source="standard:multiline-if-else" />
+        <error line="394" column="37" source="standard:multiline-if-else" />
+        <error line="404" column="29" source="standard:multiline-if-else" />
+        <error line="425" column="64" source="standard:function-signature" />
+        <error line="433" column="33" source="standard:trailing-comma-on-call-site" />
+        <error line="449" column="1" source="standard:indent" />
+        <error line="450" column="1" source="standard:indent" />
     </file>
     <file name="src/main/java/com/marodriguezd/evertranslator/translator/BaseAppTranslator.kt">
         <error line="3" column="1" source="standard:import-ordering" />
@@ -485,51 +485,50 @@
     </file>
     <file name="src/main/java/com/marodriguezd/evertranslator/translator/azure/MicrosoftAzureTranslator.kt">
         <error line="3" column="1" source="standard:import-ordering" />
-        <error line="17" column="23" source="standard:property-naming" />
-        <error line="51" column="59" source="standard:argument-list-wrapping" />
-        <error line="51" column="84" source="standard:argument-list-wrapping" />
-        <error line="51" column="101" source="standard:max-line-length" />
-        <error line="51" column="132" source="standard:argument-list-wrapping" />
-        <error line="51" column="133" source="standard:argument-list-wrapping" />
-        <error line="69" column="31" source="standard:wrapping" />
-        <error line="70" column="86" source="standard:wrapping" />
-        <error line="79" column="38" source="standard:trailing-comma-on-call-site" />
-        <error line="90" column="19" source="standard:trailing-comma-on-declaration-site" />
+        <error line="18" column="23" source="standard:property-naming" />
+        <error line="52" column="59" source="standard:argument-list-wrapping" />
+        <error line="52" column="84" source="standard:argument-list-wrapping" />
+        <error line="52" column="101" source="standard:max-line-length" />
+        <error line="52" column="132" source="standard:argument-list-wrapping" />
+        <error line="52" column="133" source="standard:argument-list-wrapping" />
+        <error line="72" column="31" source="standard:wrapping" />
+        <error line="73" column="86" source="standard:wrapping" />
+        <error line="82" column="38" source="standard:trailing-comma-on-call-site" />
+        <error line="93" column="19" source="standard:trailing-comma-on-declaration-site" />
     </file>
     <file name="src/main/java/com/marodriguezd/evertranslator/translator/azure/MicrosoftAzureTranslatorAPI.kt">
         <error line="20" column="52" source="standard:trailing-comma-on-call-site" />
     </file>
     <file name="src/main/java/com/marodriguezd/evertranslator/translator/googlemlkit/GoogleMLKitTranslator.kt">
         <error line="3" column="1" source="standard:import-ordering" />
-        <error line="114" column="59" source="standard:argument-list-wrapping" />
-        <error line="114" column="84" source="standard:argument-list-wrapping" />
-        <error line="114" column="101" source="standard:max-line-length" />
-        <error line="114" column="121" source="standard:argument-list-wrapping" />
-        <error line="114" column="122" source="standard:argument-list-wrapping" />
-        <error line="116" column="59" source="standard:argument-list-wrapping" />
-        <error line="116" column="84" source="standard:argument-list-wrapping" />
-        <error line="116" column="101" source="standard:max-line-length" />
-        <error line="116" column="146" source="standard:argument-list-wrapping" />
-        <error line="116" column="147" source="standard:argument-list-wrapping" />
-        <error line="118" column="59" source="standard:argument-list-wrapping" />
-        <error line="118" column="84" source="standard:argument-list-wrapping" />
-        <error line="118" column="101" source="standard:max-line-length" />
-        <error line="118" column="146" source="standard:argument-list-wrapping" />
-        <error line="118" column="147" source="standard:argument-list-wrapping" />
-        <error line="138" column="29" source="standard:argument-list-wrapping" />
-        <error line="150" column="1" source="standard:indent" />
-        <error line="150" column="21" source="standard:chain-wrapping" />
-        <error line="171" column="1" source="standard:indent" />
-        <error line="189" column="79" source="standard:function-signature" />
-        <error line="223" column="57" source="standard:trailing-comma-on-declaration-site" />
-        <error line="245" column="26" source="standard:trailing-comma-on-declaration-site" />
-        <error line="255" column="22" source="standard:trailing-comma-on-call-site" />
-        <error line="268" column="61" source="standard:trailing-comma-on-call-site" />
-        <error line="304" column="52" source="standard:trailing-comma-on-call-site" />
-        <error line="306" column="18" source="standard:trailing-comma-on-call-site" />
-        <error line="312" column="73" source="standard:trailing-comma-on-call-site" />
-        <error line="314" column="44" source="standard:trailing-comma-on-call-site" />
-        <error line="339" column="45" source="standard:argument-list-wrapping" />
+        <error line="113" column="59" source="standard:argument-list-wrapping" />
+        <error line="113" column="84" source="standard:argument-list-wrapping" />
+        <error line="113" column="101" source="standard:max-line-length" />
+        <error line="113" column="121" source="standard:argument-list-wrapping" />
+        <error line="113" column="122" source="standard:argument-list-wrapping" />
+        <error line="115" column="59" source="standard:argument-list-wrapping" />
+        <error line="115" column="84" source="standard:argument-list-wrapping" />
+        <error line="115" column="101" source="standard:max-line-length" />
+        <error line="115" column="146" source="standard:argument-list-wrapping" />
+        <error line="115" column="147" source="standard:argument-list-wrapping" />
+        <error line="117" column="59" source="standard:argument-list-wrapping" />
+        <error line="117" column="84" source="standard:argument-list-wrapping" />
+        <error line="117" column="101" source="standard:max-line-length" />
+        <error line="117" column="146" source="standard:argument-list-wrapping" />
+        <error line="117" column="147" source="standard:argument-list-wrapping" />
+        <error line="138" column="33" source="standard:argument-list-wrapping" />
+        <error line="151" column="1" source="standard:indent" />
+        <error line="151" column="21" source="standard:chain-wrapping" />
+        <error line="174" column="1" source="standard:indent" />
+        <error line="226" column="57" source="standard:trailing-comma-on-declaration-site" />
+        <error line="248" column="26" source="standard:trailing-comma-on-declaration-site" />
+        <error line="258" column="22" source="standard:trailing-comma-on-call-site" />
+        <error line="271" column="61" source="standard:trailing-comma-on-call-site" />
+        <error line="307" column="52" source="standard:trailing-comma-on-call-site" />
+        <error line="309" column="18" source="standard:trailing-comma-on-call-site" />
+        <error line="315" column="73" source="standard:trailing-comma-on-call-site" />
+        <error line="317" column="44" source="standard:trailing-comma-on-call-site" />
+        <error line="343" column="45" source="standard:argument-list-wrapping" />
     </file>
     <file name="src/main/java/com/marodriguezd/evertranslator/translator/mymemory/MyMemoryAPIService.kt">
         <error line="14" column="33" source="standard:trailing-comma-on-declaration-site" />
@@ -645,10 +644,10 @@
     <file name="src/main/java/com/marodriguezd/evertranslator/utils/Utils.kt">
         <error line="3" column="1" source="standard:import-ordering" />
         <error line="37" column="36" source="standard:wrapping" />
-        <error line="41" column="21" source="standard:wrapping" />
-        <error line="55" column="59" source="standard:function-signature" />
-        <error line="59" column="60" source="standard:function-signature" />
-        <error line="79" column="16" source="standard:multiline-if-else" />
+        <error line="44" column="21" source="standard:wrapping" />
+        <error line="58" column="59" source="standard:function-signature" />
+        <error line="62" column="60" source="standard:function-signature" />
+        <error line="82" column="16" source="standard:multiline-if-else" />
     </file>
     <file name="src/main/java/com/marodriguezd/evertranslator/wigets/BackButtonTrackerView.kt">
         <error line="9" column="23" source="standard:parameter-list-wrapping" />

@@ -187,6 +187,8 @@ object FloatingStateManager {
             logger.debug(t = t)
             showError(context.getString(R.string.error_capture_screen_timeout))
             EventLog.logCaptureScreenFailed(t)
+        } catch (t: CancellationException) {
+            throw t
         } catch (t: Throwable) {
             logger.debug(t = t)
             showError(t.message ?: context.getString(R.string.error_unknown_error_capturing_screen))
@@ -203,7 +205,11 @@ object FloatingStateManager {
                 EventLog.logStartOCR(recognizer.name)
                 var result = withContext(Dispatchers.Default) {
                     recognizer.recognize(
-                        TextRecognizer.getLanguage(selectedOCRLang, selectedOCRProvider)!!,
+                        TextRecognizer.getLanguage(selectedOCRLang, selectedOCRProvider)
+                            ?: throw IllegalStateException(
+                                "OCR language $selectedOCRLang is not available for " +
+                                    "provider $selectedOCRProvider"
+                            ),
                         croppedBitmap
                     )
                 }
@@ -221,6 +227,8 @@ object FloatingStateManager {
                 lastRecognizedText = result.result.normalizeForComparison()
                 resultView.textRecognized(result, parent, selected, croppedBitmap)
                 startTranslation(result)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 val error =
                     if (e.message?.contains(Constants.errorInputImageIsTooSmall) == true) {
@@ -320,6 +328,8 @@ object FloatingStateManager {
                         }
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 logger.warn(t = e)
                 EventLog.logException(e)
@@ -393,6 +403,8 @@ object FloatingStateManager {
 
         val bitmap = try {
             ScreenExtractor.extractBitmapFromScreen(parentRect = parent, cropRect = selected)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             // A transient capture failure should not kill the loop.
             logger.warn(t = e)
@@ -406,7 +418,11 @@ object FloatingStateManager {
             val recognizer = TextRecognizer.getRecognizer(selectedOCRProvider)
             var recognized = withContext(Dispatchers.Default) {
                 recognizer.recognize(
-                    TextRecognizer.getLanguage(selectedOCRLang, selectedOCRProvider)!!,
+                    TextRecognizer.getLanguage(selectedOCRLang, selectedOCRProvider)
+                        ?: throw IllegalStateException(
+                            "OCR language $selectedOCRLang is not available for " +
+                                "provider $selectedOCRProvider"
+                        ),
                     bitmap,
                 )
             }
@@ -417,6 +433,8 @@ object FloatingStateManager {
                 }
             }
             recognized
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             logger.warn(t = e)
             bitmap.setReusable()

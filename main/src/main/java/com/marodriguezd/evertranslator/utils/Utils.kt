@@ -37,7 +37,10 @@ object Utils {
                     addInterceptor(HttpLoggingInterceptor { msg ->
                         logger.debug(msg)
                     }.apply {
-                        setLevel(HttpLoggingInterceptor.Level.BODY)
+                        // Headers only, never bodies, and the Azure
+                        // subscription key header is always redacted.
+                        setLevel(HttpLoggingInterceptor.Level.HEADERS)
+                        redactHeader("Ocp-Apim-Subscription-Key")
                     })
                 }
             }.build()

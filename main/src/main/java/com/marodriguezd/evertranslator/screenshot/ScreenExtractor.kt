@@ -15,6 +15,7 @@ import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
 import android.os.Handler
 import android.os.HandlerThread
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -115,11 +116,19 @@ object ScreenExtractor {
 
         val fullBitmap = resourceMutex.withLock { doCaptureScreen() }
 
-        return try {
+        val cropped = try {
             cropBitmap(fullBitmap, parentRect, cropRect)
-        } finally {
+        } catch (e: Throwable) {
+            fullBitmap.setReusable()
+            throw e
+        }
+        // A full-frame crop returns the source bitmap itself: recycling it
+        // here would hand a bitmap that may still be on screen back to the
+        // reuse pool. Only a distinct crop leaves the source free to reuse.
+        if (cropped !== fullBitmap) {
             fullBitmap.setReusable()
         }
+        return cropped
     }
 
     @SuppressLint("WrongConstant")
@@ -203,6 +212,8 @@ object ScreenExtractor {
                 bitmap = captured
 
                 logger.debug("Bitmap size: ${bitmap.width}x${bitmap.height}, screen size: ${width}x$height")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Throwable) {
                 logger.warn(t = e)
 
@@ -332,48 +343,74 @@ object ScreenExtractor {
             logger.debug("suspendCancellableCoroutine: Started")
             var counter = 0
             val resumed = AtomicBoolean(false)
+            val processing = AtomicBoolean(false)
             setOnImageAvailableListener({ reader ->
                 logger.info("onImageAvailable()")
                 if (resumed.get()) {
                     reader.setOnImageAvailableListener(null, null)
                     return@setOnImageAvailableListener
                 }
-                var image: Image? = null
-                try {
-                    image = reader.acquireLatestImage()
-                    val bitmap = image.decodeBitmap(screenSize)
-                    if (!bitmap.isWholeBlack()) {
-                        reader.setOnImageAvailableListener(null, null)
-                        if (resumed.getAndSet(true))
-                            return@setOnImageAvailableListener
-                        if (keepMediaProjection) {
-                            imageReaderReady = true
-                        }
-                        it.resume(bitmap)
-                    } else {
-                        logger.info("Image is whole black, increase counter: $counter")
-                        bitmap.setReusable()
-                        if (counter >= Constants.EXTRACT_SCREEN_MAX_RETRY) {
-                            reader.setOnImageAvailableListener(null, null)
-                            if (resumed.getAndSet(true))
-                                return@setOnImageAvailableListener
-                            it.resume(null)
-                        } else {
-                            counter++
-                        }
-                    }
+                // Decoding and the black-frame scan are comparatively slow:
+                // they run on a background dispatcher, never on this reader
+                // thread, and frames arriving meanwhile are skipped (the
+                // next callback picks up the latest one).
+                if (!processing.compareAndSet(false, true)) {
+                    return@setOnImageAvailableListener
+                }
+                val image = try {
+                    reader.acquireLatestImage()
                 } catch (@Suppress("TooGenericExceptionCaught") e: Throwable) {
                     logger.warn("Error when acquire image", t = e)
                     reader.setOnImageAvailableListener(null, null)
+                    processing.set(false)
                     if (resumed.getAndSet(true))
                         return@setOnImageAvailableListener
                     it.resumeWithException(e)
-                } finally {
+                    return@setOnImageAvailableListener
+                }
+                if (image == null) {
+                    processing.set(false)
+                    return@setOnImageAvailableListener
+                }
+                extractorScope.launch {
                     try {
-                        image?.close()
+                        val bitmap = image.decodeBitmap(screenSize)
+                        if (!bitmap.isWholeBlack()) {
+                            reader.setOnImageAvailableListener(null, null)
+                            if (resumed.getAndSet(true)) {
+                                bitmap.setReusable()
+                                return@launch
+                            }
+                            if (keepMediaProjection) {
+                                imageReaderReady = true
+                            }
+                            it.resume(bitmap)
+                        } else {
+                            logger.info("Image is whole black, increase counter: $counter")
+                            bitmap.setReusable()
+                            if (counter >= Constants.EXTRACT_SCREEN_MAX_RETRY) {
+                                reader.setOnImageAvailableListener(null, null)
+                                if (resumed.getAndSet(true))
+                                    return@launch
+                                it.resume(null)
+                            } else {
+                                counter++
+                            }
+                        }
                     } catch (@Suppress("TooGenericExceptionCaught") e: Throwable) {
-                        logger.warn("Error while closing image", e)
-                        EventLog.logException(e)
+                        logger.warn("Error when acquire image", t = e)
+                        reader.setOnImageAvailableListener(null, null)
+                        if (resumed.getAndSet(true))
+                            return@launch
+                        it.resumeWithException(e)
+                    } finally {
+                        try {
+                            image.close()
+                        } catch (@Suppress("TooGenericExceptionCaught") e: Throwable) {
+                            logger.warn("Error while closing image", e)
+                            EventLog.logException(e)
+                        }
+                        processing.set(false)
                     }
                 }
             }, handler)

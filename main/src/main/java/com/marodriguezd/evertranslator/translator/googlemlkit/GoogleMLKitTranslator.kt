@@ -8,7 +8,6 @@ import com.google.mlkit.nl.translate.Translation
 import com.google.mlkit.nl.translate.TranslatorOptions
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
-import kotlin.coroutines.suspendCoroutine
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -130,17 +129,19 @@ object GoogleMLKitTranslator : Translator {
     private suspend fun translateWith(
         client: com.google.mlkit.nl.translate.Translator,
         text: String
-    ): TranslationResult = suspendCoroutine { c ->
+    ): TranslationResult = suspendCancellableCoroutine { c ->
         client.translate(text)
             .addOnSuccessListener {
-                c.resume(
-                    TranslationResult.TranslatedResult(
-                        it, type
+                if (c.isActive) {
+                    c.resume(
+                        TranslationResult.TranslatedResult(
+                            it, type
+                        )
                     )
-                )
+                }
             }
             .addOnFailureListener {
-                c.resumeWithException(it)
+                if (c.isActive) c.resumeWithException(it)
             }
     }
 
@@ -152,6 +153,8 @@ object GoogleMLKitTranslator : Translator {
 
         val langToDownload = try {
             checkResources(langList)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             EventLog.logException(e)
 
@@ -187,13 +190,13 @@ object GoogleMLKitTranslator : Translator {
     }
 
     private suspend fun checkResources(langList: List<String>): List<String> =
-        suspendCoroutine {
+        suspendCancellableCoroutine {
             remoteModelManager.getDownloadedModels(TranslateRemoteModel::class.java)
                 .addOnSuccessListener { modelList ->
-                    it.resume(langList - modelList.map { it.language }.toSet())
+                    if (it.isActive) it.resume(langList - modelList.map { it.language }.toSet())
                 }
                 .addOnFailureListener { e ->
-                    it.resumeWithException(e)
+                    if (it.isActive) it.resumeWithException(e)
                 }
         }
 
@@ -325,6 +328,7 @@ object GoogleMLKitTranslator : Translator {
             EventLog.logOCRFileDownloadFinished()
         } catch (e: CancellationException) {
             dialog.detachFromScreen()
+            throw e
         } catch (e: Exception) {
             EventLog.logException(e)
 
