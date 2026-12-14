@@ -16,9 +16,6 @@
     <string name="translation_provider_none">仅 OCR</string>
     <string name="ocr_provider_google_ml_kit">Google MLKit（推荐）</string>
     <string name="ocr_provider_tesseract">Tesseract</string>
-
-    <string name="pref_title_use_simple_style">使用简洁样式</string>
-    <string name="pref_summary_use_simple_style">简洁样式：\n只用一个按钮收起悬浮条，点击它查找文字，长按显示菜单，拖动可移动。\n\n完整样式：\n显示两个按钮，一个用于查找文字，另一个用于显示菜单并可拖动移动。</string>
     <string name="pref_title_enable_fade_out_while_idle">闲置时淡出</string>
     <string name="pref_title_fade_out_after_seconds">淡出时间（秒）</string>
     <string name="pref_title_opaque_percentage">不透明度百分比（%）</string>
