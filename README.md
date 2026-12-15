@@ -2,71 +2,52 @@
 
 <div align="center">
 
-<img src="materials/mipmap-xxhdpi/icon.png" alt="EverTranslator Icon" width="128" height="128" />
+<img src="materials/mipmap-xxhdpi/icon.png" alt="EverTranslator icon" width="128" height="128" />
 
-### On-Screen OCR & Real-Time Translation for Android
-
-*An independent, actively maintained open-source fork bringing screen text recognition and instant translation to modern Android devices.*
+### On-screen OCR and translation for Android
 
 [![Latest Release](https://img.shields.io/github/v/release/marodriguezd/EverTranslator?style=for-the-badge&color=007ACC&logo=github)](https://github.com/marodriguezd/EverTranslator/releases/latest)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/marodriguezd/EverTranslator/ci.yml?branch=master&style=for-the-badge&logo=github-actions&logoColor=white)](https://github.com/marodriguezd/EverTranslator/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL_v3-blue.svg?style=for-the-badge)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Android%205.0%2B-green.svg?style=for-the-badge&logo=android)](https://developer.android.com)
 
----
-
-### 📥 [Download Latest Release](https://github.com/marodriguezd/EverTranslator/releases/latest)
-
 </div>
 
----
+**English** · [Español](README_ES.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [Italiano](README_IT.md) · [简体中文](README_ZH.md)
 
-## 📖 Overview
+EverTranslator translates text shown on the screen of other Android apps. A floating toolbar captures a region of the screen, recognizes the text on the device, and shows the translation in a panel over the current app. It is a fork of [FireMaples/EverTranslator](https://github.com/firemaples/EverTranslator), maintained by [@marodriguezd](https://github.com/marodriguezd); [NOTICE.md](NOTICE.md) lists the changes made in this fork. Releases are published only through GitHub Releases.
 
-**EverTranslator** is a lightweight, floating screen translator for Android. It allows you to select any region of your screen, perform Optical Character Recognition (OCR), and translate text instantly—without switching apps. 
+**Contents**: [Download and install](#download-and-install) · [Features](#features) · [Requirements and permissions](#requirements-and-permissions) · [Gallery](#gallery) · [Building from source](#building-from-source) · [CI and releases](#ci-and-releases) · [Support](#support) · [License and attribution](#license-and-attribution)
 
-Whether you are playing imported games, reading webtoons, browsing foreign social media, or working with non-selectable text, EverTranslator provides immediate translations right over your active app.
+## Download and install
 
-> **Note on Fork & Distribution**:  
-> This repository is an independent open-source fork maintained by [@marodriguezd](https://github.com/marodriguezd). It incorporates ongoing enhancements, performance optimizations, and updates to the original codebase. **Releases are distributed exclusively via GitHub Releases**.
+Get the current version from the [latest release](https://github.com/marodriguezd/EverTranslator/releases/latest). Each release attaches two APKs:
 
----
+- `EverTranslator-vX.Y.Z-dev-release.apk`: the normal build. Install this one.
+- `EverTranslator-vX.Y.Z-dev-debug.apk`: debug build, useful for testing or troubleshooting.
 
-## ⚡ Features
+Android asks for the "install unknown apps" permission for the browser or file manager you open the APK with.
 
-- 🎯 **On-Screen Area Selection**: Drag and crop any area of your screen for instant OCR extraction.
-- 🌐 **Instant Text Translation**: Fast translation powered by reliable OCR engines and translation services.
-- 🎈 **Floating Overlay Bubble**: Single-tap floating control for effortless activation across any app.
-- 📋 **Clipboard Integration**: Easily copy recognized source text or translated output with a single tap.
-- 🎨 **Modern Android UI**: Designed for clean usability, low memory overhead, and smooth gesture controls.
-- 🔓 **Fully Open Source & Privacy-Focused**: No ads, no telemetry, and no third-party app store requirements.
+Installing over older builds: release 3.1.28 changed the application id from the upstream `tw.firemaples.onscreenocr` to `com.marodriguezd.evertranslator` (the GitHub release builds use `com.marodriguezd.evertranslator_debug`). Android treats the new id as a different app, so the fork installs alongside an upstream build instead of updating it. Uninstall the old build once you have switched.
 
----
+## Features
 
-## 📥 Getting the App
+- Screen region capture: drag a rectangle over any app and the text inside it is recognized and translated, without switching apps. Capture uses MediaProjection; the app has no accessibility service.
+- On-device OCR: ML Kit Text Recognition covers Latin, Chinese, Japanese, Korean, and Devanagari scripts. Other scripts use Tesseract, which downloads a data file per language (about 2 to 60 MB) on first use from this project's own mirror, [evertranslator-tessdata](https://github.com/marodriguezd/evertranslator-tessdata).
+- Translation providers: Google ML Kit runs on the device and downloads a model per language pair. Microsoft Azure and MyMemory work online. Installed translator apps (Google Translate, Microsoft Translator, Papago, Yandex) can also be used, and an OCR-only mode shows the recognized text without translating it.
+- Floating toolbar: stays over other apps, with configurable position behavior, transparency, and auto-dim in Settings.
+- 16 KB page sizes: the native libraries are aligned for Android devices that use 16 KB memory pages.
 
-All official builds are generated and published directly via GitHub Actions CI/CD.
+No ads and no telemetry: this fork removed the AdMob and Firebase integrations of the upstream project, and OCR and ML Kit translation run on the device. When an online provider (Azure or MyMemory) is selected, the recognized text is sent to that provider's service for translation.
 
-### 👉 [Click Here to Access the Latest Release](https://github.com/marodriguezd/EverTranslator/releases/latest)
+## Requirements and permissions
 
-#### Package Options:
-- **`EverTranslator-vX.Y.Z-dev-release.apk`**: Recommended production release build.
-- **`EverTranslator-vX.Y.Z-dev-debug.apk`**: Debug build useful for testing or troubleshooting.
+- Android 5.0 (API level 21) or higher.
+- "Display over other apps" permission, for the floating toolbar.
+- Screen capture (MediaProjection), requested when the toolbar starts.
+- Network access, only for the online providers and for downloading translation models and Tesseract data files.
 
-> **Installation Tip**: Ensure your Android device allows installing APKs from your browser or file manager ("Install unknown apps" permission).
-
----
-
-## 📱 System Requirements
-
-- **Operating System**: Android 5.0 (API level 21) or higher.
-- **Permissions Required**:
-  - `Display over other apps` (`SYSTEM_ALERT_WINDOW`) – Enables the floating overlay interface.
-  - `Screen Capture` – Granted on-demand when capturing selected screen regions.
-
----
-
-## 🖼️ Gallery
+## Gallery
 
 <div align="center">
 
@@ -76,87 +57,51 @@ All official builds are generated and published directly via GitHub Actions CI/C
 
 </div>
 
----
+## Building from source
 
-## 🛠️ Building from Source
+Prerequisites: JDK 17 and the Android SDK with platform 34. Gradle 8.3 comes through the included `./gradlew` wrapper.
 
-### Prerequisites
-- Java Development Kit (JDK 17)
-- Android SDK (API Level 34 / compileSdk 34)
-- Gradle 8.x+ (handled via included `./gradlew` wrapper)
+1. Clone the repository:
 
-### Build Steps (Command Line)
-
-1. **Clone the repository**:
    ```bash
    git clone https://github.com/marodriguezd/EverTranslator.git
    cd EverTranslator
    ```
 
-2. **Configure SDK Path**:
-   Create a `local.properties` file in the root directory (or open in Android Studio to auto-generate):
+2. Point the build at your SDK. Create `local.properties` in the project root (opening the project in Android Studio creates it for you):
+
    ```properties
    sdk.dir=/path/to/your/android-sdk
    ```
 
-3. **Build Debug APK**:
+3. Build a debug APK:
+
    ```bash
    ./gradlew clean assembleDevDebug
    ```
-   *Output APK location*: `main/build/outputs/apk/dev/debug/main-dev-debug.apk`
 
-4. **Build Release APK**:
+   Output: `main/build/outputs/apk/dev/debug/main-dev-debug.apk`
+
+4. Build a release APK:
+
    ```bash
    ./gradlew assembleDevRelease
    ```
-   *Output APK location*: `main/build/outputs/apk/dev/release/main-dev-release.apk`
 
----
+   Output: `main/build/outputs/apk/dev/release/main-dev-release.apk`
 
-## 🤖 CI/CD Pipeline & Automated Releases
+## CI and releases
 
-This project utilizes GitHub Actions for continuous integration and automated releases:
+- Continuous integration (`.github/workflows/ci.yml`) runs `./gauntlet.sh` on pushes to `master` and on pull requests: format check (ktlint), Android lint with warnings as errors, the unit test suite, and the project guardrail tests.
+- Releases (`.github/workflows/release.yml`) are triggered by version tags (`v*`) or manually through workflow dispatch. The workflow builds the dev debug and release APKs and attaches them to the GitHub Release. Every release starts as a pre-release; it becomes a full release only after the maintainer has tested it on a device.
+- Signing: the release key comes from the repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD`. If those secrets are missing, the workflow generates a one-off keystore for that run. Builds signed with different keys cannot update each other, so real releases require the configured secrets.
 
-- **Continuous Integration (`.github/workflows/ci.yml`)**:  
-  Automatically builds and tests every push or pull request to `master`. Debug APKs are preserved as workflow artifacts.
+## Support
 
-- **Automated Releases (`.github/workflows/release.yml`)**:  
-  Triggered automatically on new version tags (`v*`) or manually via **Workflow Dispatch**. Generates signed, installable APKs directly attached to the corresponding [GitHub Release](https://github.com/marodriguezd/EverTranslator/releases). Every release is published as a **pre-release** until the maintainer has tested it thoroughly and promotes it manually.
+Bug reports and suggestions go to the [GitHub issue tracker](https://github.com/marodriguezd/EverTranslator/issues).
 
-> **Identity change (3.1.28)**: the application id / namespace moved from the
-> original upstream `tw.firemaples.onscreenocr` to the maintainer standard
-> `com.marodriguezd.evertranslator` (dev builds: `com.marodriguezd.evertranslator_debug`).
-> Because Android treats this as a different app, 3.1.28 installs alongside
-> older versions instead of updating them; uninstall the old build once you
-> have switched. This is also the first release with **no ads and no
-> telemetry at all**: the AdMob and Firebase (Analytics, Crashlytics,
-> Performance, Remote Config) integrations were removed, so the statement
-> above is now literally true. Configuration that used to come from Firebase
-> Remote Config is bundled in the APK (`AppConfig`); the Microsoft Azure
-> provider reads its subscription key from the bundled string resource
-> `microsoftSubscriptionKey` (empty by default — the on-device ML Kit
-> providers need no key).
+## License and attribution
 
-- **Custom Release Keystore (GitHub Secrets)**:  
-  Configure `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` in repository secrets for custom signing. If unconfigured, GitHub Actions generates a valid self-signed release keystore automatically.
+EverTranslator is licensed under the [GNU General Public License v3.0](LICENSE).
 
----
-
-## 🤝 Support & Issues
-
-If you encounter bugs, have suggestions, or want to contribute:
-- Check existing issues or submit a new report on the [GitHub Issue Tracker](https://github.com/marodriguezd/EverTranslator/issues).
-
----
-
-## 📜 License & Legal Notice
-
-### License
-EverTranslator is open-source software licensed under the **[GNU General Public License v3.0 (GPL-3.0)](LICENSE)**.
-
-### Copyright & Original Work
-- **Original Creator**: FireMaples ([firemaples/EverTranslator](https://github.com/firemaples/EverTranslator))
-- **Fork Maintainer**: [@marodriguezd](https://github.com/marodriguezd)
-- **Fork Notice**: This repository is an independent open-source fork. It incorporates ongoing refactoring, Material Design 3 enhancements, performance fixes, and custom automated release workflows maintained by @marodriguezd.
-- For complete legal notice and statement of modifications, see **[NOTICE.md](NOTICE.md)**.
-
+The original project is EverTranslator by FireMaples ([firemaples/EverTranslator](https://github.com/firemaples/EverTranslator)). This fork is maintained by [@marodriguezd](https://github.com/marodriguezd). [NOTICE.md](NOTICE.md) carries the full legal notice and the statement of modifications.
