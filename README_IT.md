@@ -55,6 +55,9 @@ Nessuna pubblicità e nessuna telemetria: questo fork ha rimosso le integrazioni
 <img src="materials/PlayStore/device-2016-12-08-205120.jpg" width="240px" alt="Schermata 2" />
 <img src="materials/PlayStore/device-2016-12-08-205741.jpg" width="240px" alt="Schermata 3" />
 <img src="materials/PlayStore/screenshot_launch.png" width="240px" alt="Schermata 4" />
+<img src="materials/PlayStore/screenshot_floating_bar.png" width="240px" alt="Schermata 5" />
+<img src="materials/PlayStore/screenshot_ocr_region.png" width="240px" alt="Schermata 6" />
+<img src="materials/PlayStore/screenshot_settings.png" width="240px" alt="Schermata 7" />
 
 </div>
 

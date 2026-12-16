@@ -55,6 +55,9 @@ Android 会要求为打开 APK 的浏览器或文件管理器授予“安装未�
 <img src="materials/PlayStore/device-2016-12-08-205120.jpg" width="240px" alt="截图 2" />
 <img src="materials/PlayStore/device-2016-12-08-205741.jpg" width="240px" alt="截图 3" />
 <img src="materials/PlayStore/screenshot_launch.png" width="240px" alt="截图 4" />
+<img src="materials/PlayStore/screenshot_floating_bar.png" width="240px" alt="截图 5" />
+<img src="materials/PlayStore/screenshot_ocr_region.png" width="240px" alt="截图 6" />
+<img src="materials/PlayStore/screenshot_settings.png" width="240px" alt="截图 7" />
 
 </div>
 
