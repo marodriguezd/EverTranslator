@@ -54,6 +54,7 @@ Ni publicité ni télémétrie : ce fork a retiré les intégrations AdMob et Fi
 <img src="materials/PlayStore/device-2016-12-08-204259.jpg" width="240px" alt="Capture d'écran 1" />
 <img src="materials/PlayStore/device-2016-12-08-205120.jpg" width="240px" alt="Capture d'écran 2" />
 <img src="materials/PlayStore/device-2016-12-08-205741.jpg" width="240px" alt="Capture d'écran 3" />
+<img src="materials/PlayStore/screenshot_launch.png" width="240px" alt="Capture d'écran 4" />
 
 </div>
 
