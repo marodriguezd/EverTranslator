@@ -55,6 +55,9 @@ Keine Werbung und keine Telemetrie: Dieser Fork hat die AdMob- und Firebase-Inte
 <img src="materials/PlayStore/device-2016-12-08-205120.jpg" width="240px" alt="Screenshot 2" />
 <img src="materials/PlayStore/device-2016-12-08-205741.jpg" width="240px" alt="Screenshot 3" />
 <img src="materials/PlayStore/screenshot_launch.png" width="240px" alt="Screenshot 4" />
+<img src="materials/PlayStore/screenshot_floating_bar.png" width="240px" alt="Screenshot 5" />
+<img src="materials/PlayStore/screenshot_ocr_region.png" width="240px" alt="Screenshot 6" />
+<img src="materials/PlayStore/screenshot_settings.png" width="240px" alt="Screenshot 7" />
 
 </div>
 

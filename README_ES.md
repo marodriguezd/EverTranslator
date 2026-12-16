@@ -55,6 +55,9 @@ Sin anuncios y sin telemetría: este fork eliminó las integraciones de AdMob y 
 <img src="materials/PlayStore/device-2016-12-08-205120.jpg" width="240px" alt="Captura 2" />
 <img src="materials/PlayStore/device-2016-12-08-205741.jpg" width="240px" alt="Captura 3" />
 <img src="materials/PlayStore/screenshot_launch.png" width="240px" alt="Captura 4" />
+<img src="materials/PlayStore/screenshot_floating_bar.png" width="240px" alt="Captura 5" />
+<img src="materials/PlayStore/screenshot_ocr_region.png" width="240px" alt="Captura 6" />
+<img src="materials/PlayStore/screenshot_settings.png" width="240px" alt="Captura 7" />
 
 </div>
 
