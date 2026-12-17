@@ -31,6 +31,17 @@
     <color name="m3_surface_variant">#444652</color>
     <color name="m3_on_surface_variant">#C4C5D6</color>
     <color name="m3_outline">#545560</color>
+    <color name="m3_surface_container_lowest">#0C0E15</color>
+    <color name="m3_surface_container_low">#1A1B23</color>
+    <color name="m3_surface_container">#1D1F27</color>
+    <color name="m3_surface_container_high">#24282B</color>
+    <color name="m3_surface_container_highest">#33343C</color>
+    <color name="m3_surface_dim">#11131A</color>
+    <color name="m3_surface_bright">#373941</color>
+    <color name="m3_outline_variant">#444652</color>
+    <color name="m3_inverse_surface">#E2E2EC</color>
+    <color name="m3_inverse_on_surface">#2E3038</color>
+    <color name="m3_inverse_primary">#40682C</color>
 
     <color name="background">@color/m3_background</color>
     <color name="foreground">@color/m3_on_background</color>
