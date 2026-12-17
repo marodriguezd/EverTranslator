@@ -1,7 +1,6 @@
 package com.marodriguezd.evertranslator
 
 import android.app.Application
-import com.google.android.material.color.DynamicColors
 
 class CoreApplication : Application() {
     companion object {
@@ -12,8 +11,5 @@ class CoreApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         instance = this
-
-        // Apply Material 3 Dynamic Colors across the application where supported (Android 12+)
-        DynamicColors.applyToActivitiesIfAvailable(this)
     }
 }
