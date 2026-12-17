@@ -1,33 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Material Design 3 (2026) Dark Color Tokens -->
-    <color name="m3_primary">#C6C0FF</color>
-    <color name="m3_on_primary">#2D2373</color>
-    <color name="m3_primary_container">#443B8A</color>
-    <color name="m3_on_primary_container">#E3DFFF</color>
+    <!-- Material Design 3 Dark Color Tokens — Verdigrís, the fleet house theme.
+         Sampled from Project Mountain's rendered UI (pixel sampling, 2026-12-17);
+         the few roles with no rendered sample are derived from the same HCT tonal
+         palettes with material-color-utilities. -->
+    <color name="m3_primary">#A5D48B</color>
+    <color name="m3_on_primary">#123802</color>
+    <color name="m3_primary_container">#295017</color>
+    <color name="m3_on_primary_container">#C0F0A5</color>
 
-    <color name="m3_secondary">#B1CBDC</color>
-    <color name="m3_on_secondary">#1B3347</color>
-    <color name="m3_secondary_container">#334A5F</color>
-    <color name="m3_on_secondary_container">#CDE7FF</color>
+    <color name="m3_secondary">#85D7AE</color>
+    <color name="m3_on_secondary">#003824</color>
+    <color name="m3_secondary_container">#404E40</color>
+    <color name="m3_on_secondary_container">#D7E7D4</color>
 
-    <color name="m3_tertiary">#DCBCE0</color>
-    <color name="m3_on_tertiary">#3E2745</color>
-    <color name="m3_tertiary_container">#573D5C</color>
-    <color name="m3_on_tertiary_container">#FAD8FD</color>
+    <color name="m3_tertiary">#FFB86A</color>
+    <color name="m3_on_tertiary">#492900</color>
+    <color name="m3_tertiary_container">#503227</color>
+    <color name="m3_on_tertiary_container">#FFB86A</color>
 
     <color name="m3_error">#FFB4AB</color>
     <color name="m3_on_error">#690005</color>
-    <color name="m3_error_container">#93000A</color>
+    <color name="m3_error_container">#560D16</color>
     <color name="m3_on_error_container">#FFDAD6</color>
 
-    <color name="m3_background">#141218</color>
-    <color name="m3_on_background">#E6E0E9</color>
-    <color name="m3_surface">#141218</color>
-    <color name="m3_on_surface">#E6E0E9</color>
-    <color name="m3_surface_variant">#49454F</color>
-    <color name="m3_on_surface_variant">#CAC4D0</color>
-    <color name="m3_outline">#938F99</color>
+    <color name="m3_background">#11131A</color>
+    <color name="m3_on_background">#FFFFFF</color>
+    <color name="m3_surface">#11131A</color>
+    <color name="m3_on_surface">#FFFFFF</color>
+    <color name="m3_surface_variant">#444652</color>
+    <color name="m3_on_surface_variant">#C4C5D6</color>
+    <color name="m3_outline">#545560</color>
 
     <color name="background">@color/m3_background</color>
     <color name="foreground">@color/m3_on_background</color>
