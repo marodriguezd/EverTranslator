@@ -27,6 +27,17 @@ CI (`.github/workflows/ci.yml`) ejecuta el mismo `./gauntlet.sh` en cada PR y pu
 - **Idiomas de la UI, conjunto cerrado:** exactamente ES, EN (por defecto), DE, FR, IT y ZH simplificado (`values-zh-rCN`), con paridad total de claves y de especificadores de formato en `strings.xml` + `strings_guide.xml`; ninguna locale fuera del conjunto. Las listas `lang_*_name.xml` son nombres de idiomas destino de OCR/traducción, no UI: quedan en inglés por defecto. Los arrays `lang_*` de código y nombre se recorren por índice: sus tamaños deben coincidir en la locale por defecto y en toda locale que redefina el array de nombres (los ítems desactivados en upstream van comentados en el XML y no cuentan). → guardarraíles «ui locales are exactly the closed standard set», «every ui locale has full key parity with the default» y «lang code and name arrays stay aligned in every locale».
 - Si un cambio altera un hecho fijado por un guardarraíl, el guardarraíl se actualiza en la misma tarea y el motivo va en el commit. → solo disciplina.
 
+## Set de skills del proyecto
+
+El set vendored en `skills/` es parte del proyecto, no un extra externo (procedencia y revisiones fijadas: `skills/PROVENANCE.md`). Se aplica como práctica permanente:
+
+- **Kotlin, diseño de APIs:** `kotlin-api-design` al diseñar o revisar funciones, tipos de dominio, clases de valor y fronteras con la plataforma (proveedores de traducción, registro de traductores, repositorios).
+- **Kotlin, concurrencia:** `kotlin-concurrency-and-flow` al tocar corrutinas, ámbitos y su propiedad, `StateFlow`/`SharedFlow`, canales y eventos de un solo uso (pipeline de captura, `FloatingStateManager`, view models).
+- **Kotlin, flujo de control:** `kotlin-control-flow` al escribir o revisar ramificaciones, `when`, tipos sellados, nulos y salidas tempranas.
+- **Cada cambio:** `simplify-changes`, el playbook de la regla de la casa — las menos líneas, sin comentarios innecesarios, sin relleno.
+
+Ninguna skill vendored se edita en su sitio: se actualiza re-vendorizando desde upstream y subiendo la revisión en `skills/PROVENANCE.md`; las adaptaciones locales viven en este AGENTS.md o en una skill propia con otro nombre. Una revisión de aplicación del set sobre el proyecto completo es una etapa permanente del proceso: corre sobre el resultado combinado de una pasada y sus hallazgos se convierten en piezas nuevas con su rama y su PR, nunca en parches en caliente.
+
 ## Flujo y releases
 
 - Todo cambio entra por rama y PR; subir la rama y abrir la PR no requiere permiso. **Fusionar y borrar la rama se acuerda con Miguel en cada caso**, aunque la CI esté en verde. → solo disciplina.
