@@ -12,8 +12,8 @@ import com.marodriguezd.evertranslator.translator.googlemlkit.GoogleMLKitTransla
 import com.marodriguezd.evertranslator.translator.mymemory.MyMemoryTranslator
 import com.marodriguezd.evertranslator.translator.ocronly.OCROnlyTranslator
 import com.marodriguezd.evertranslator.utils.Constants
+import com.marodriguezd.evertranslator.utils.LangCode
 import com.marodriguezd.evertranslator.utils.Utils
-import com.marodriguezd.evertranslator.utils.firstPart
 
 interface Translator {
     companion object {
@@ -38,22 +38,22 @@ interface Translator {
         get() = Utils.context
     val translationHint: String?
         get() = null
-    val defaultLanguage: String
-        get() = Constants.DEFAULT_TRANSLATION_LANG
+    val defaultLanguage: LangCode
+        get() = LangCode(Constants.DEFAULT_TRANSLATION_LANG)
 
     suspend fun checkEnvironment(coroutineScope: CoroutineScope): Boolean = true
 
     suspend fun isLangSupport(): Boolean =
-        supportedLanguages().any { it.code.firstPart() == AppPref.selectedOCRLang.firstPart() }
+        supportedLanguages().any { it.code.firstPart() == AppPref.selectedOCRLangCode.firstPart() }
 
     suspend fun supportedLanguages(): List<TranslationLanguage> = emptyList()
-    suspend fun translate(text: String, sourceLangCode: String): TranslationResult
-    suspend fun selectedLangCode(supportedLangList: Array<String>): String {
-        val selectedLangCode = AppPref.selectedTranslationLang
+    suspend fun translate(text: String, sourceLangCode: LangCode): TranslationResult
+    suspend fun selectedLangCode(supportedLangList: Array<String>): LangCode {
+        val selectedLangCode = AppPref.selectedTranslationLangCode
 
-        return if (supportedLangList.any { it == selectedLangCode }) selectedLangCode
+        return if (supportedLangList.any { it == selectedLangCode.value }) selectedLangCode
         else {
-            defaultLanguage.also { AppPref.selectedTranslationLang = it }
+            defaultLanguage.also { AppPref.selectedTranslationLangCode = it }
         }
     }
 }
@@ -122,7 +122,7 @@ data class TranslationProvider(
 }
 
 data class TranslationLanguage(
-    val code: String, /*val langCode: String,*/
+    val code: LangCode,
     val displayName: String,
     val selected: Boolean
 )

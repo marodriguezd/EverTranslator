@@ -19,6 +19,7 @@ import com.marodriguezd.evertranslator.repo.OCRRepository
 import com.marodriguezd.evertranslator.repo.TranslationRepository
 import com.marodriguezd.evertranslator.translator.TranslationProviderType
 import com.marodriguezd.evertranslator.utils.Constants
+import com.marodriguezd.evertranslator.utils.LangCode
 import com.marodriguezd.evertranslator.utils.Logger
 import com.marodriguezd.evertranslator.utils.SingleLiveEvent
 import com.marodriguezd.evertranslator.utils.Utils
@@ -84,12 +85,12 @@ class MainBarViewModel(viewScope: CoroutineScope) : FloatingViewModel(viewScope)
     private val ocrRepo by lazy { OCRRepository() }
     private val translateRepo by lazy { TranslationRepository() }
 
-    private var _selectedOCRLang: String = Constants.DEFAULT_OCR_LANG
-    val selectedOCRLang: String get() = _selectedOCRLang
+    private var _selectedOCRLang: LangCode = LangCode(Constants.DEFAULT_OCR_LANG)
+    val selectedOCRLang: LangCode get() = _selectedOCRLang
 
     private var selectedTranslationProviderType: TranslationProviderType =
         Constants.DEFAULT_TRANSLATION_PROVIDER
-    private var selectedTranslationLang: String = Constants.DEFAULT_TRANSLATION_LANG
+    private var selectedTranslationLang: LangCode = LangCode(Constants.DEFAULT_TRANSLATION_LANG)
 
     fun onAttachedToScreen() {
         logger.debug("onAttachedToScreen()")
@@ -136,9 +137,9 @@ class MainBarViewModel(viewScope: CoroutineScope) : FloatingViewModel(viewScope)
 
     @Suppress("RedundantSuspendModifier")
     private suspend fun onSelectedLangChanged(
-        _ocrLang: String = _selectedOCRLang,
+        _ocrLang: LangCode = _selectedOCRLang,
         translationProviderType: TranslationProviderType = selectedTranslationProviderType,
-        translationLang: String = selectedTranslationLang,
+        translationLang: LangCode = selectedTranslationLang,
     ) {
         this._selectedOCRLang = _ocrLang
         this.selectedTranslationProviderType = translationProviderType

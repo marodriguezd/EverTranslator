@@ -7,8 +7,8 @@ import com.marodriguezd.evertranslator.translator.TranslationLanguage
 import com.marodriguezd.evertranslator.translator.TranslationProviderType
 import com.marodriguezd.evertranslator.translator.TranslationResult
 import com.marodriguezd.evertranslator.translator.Translator
+import com.marodriguezd.evertranslator.utils.LangCode
 import com.marodriguezd.evertranslator.utils.Logger
-import com.marodriguezd.evertranslator.utils.firstPart
 import kotlinx.coroutines.CancellationException
 
 object MicrosoftAzureTranslator : Translator {
@@ -32,14 +32,14 @@ object MicrosoftAzureTranslator : Translator {
             val name = langNameList[i]
 
             TranslationLanguage(
-                code = code,
+                code = LangCode(code),
                 displayName = name,
-                selected = code == selectedLangCode
+                selected = LangCode(code) == selectedLangCode
             )
         }
     }
 
-    override suspend fun translate(text: String, sourceLangCode: String): TranslationResult {
+    override suspend fun translate(text: String, sourceLangCode: LangCode): TranslationResult {
         if (!isLangSupport()) {
             return TranslationResult.SourceLangNotSupport(type)
         }
@@ -51,16 +51,16 @@ object MicrosoftAzureTranslator : Translator {
         val targetLangCode = supportedLanguages().firstOrNull { it.selected }?.code
             ?: return TranslationResult.TranslationFailed(IllegalArgumentException("The selected translation language is not found"))
 
-        if (AppPref.selectedOCRLang.firstPart() == targetLangCode) {
+        if (AppPref.selectedOCRLangCode.firstPart() == targetLangCode.value) {
             return TranslationResult.TranslatedResult(result = text, type)
         }
 
         return doTranslate(text, targetLangCode)
     }
 
-    private suspend fun doTranslate(text: String, lang: String): TranslationResult {
+    private suspend fun doTranslate(text: String, lang: LangCode): TranslationResult {
         return try {
-            val result = MicrosoftAzureTranslatorAPI.translate(text = text, targetLang = lang)
+            val result = MicrosoftAzureTranslatorAPI.translate(text = text, targetLang = lang.value)
             TranslationResult.TranslatedResult(result, type)
         } catch (e: CancellationException) {
             throw e

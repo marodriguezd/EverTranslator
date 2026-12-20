@@ -7,8 +7,8 @@ import com.marodriguezd.evertranslator.translator.TranslationLanguage
 import com.marodriguezd.evertranslator.translator.TranslationProviderType
 import com.marodriguezd.evertranslator.translator.TranslationResult
 import com.marodriguezd.evertranslator.translator.Translator
+import com.marodriguezd.evertranslator.utils.LangCode
 import com.marodriguezd.evertranslator.utils.Logger
-import com.marodriguezd.evertranslator.utils.firstPart
 
 object MyMemoryTranslator : Translator {
     private val logger: Logger by lazy { Logger(this::class) }
@@ -16,8 +16,8 @@ object MyMemoryTranslator : Translator {
     override val type: TranslationProviderType
         get() = TranslationProviderType.MyMemory
 
-    override val defaultLanguage: String
-        get() = "en-GB"
+    override val defaultLanguage: LangCode
+        get() = LangCode("en-GB")
 
     override suspend fun supportedLanguages(): List<TranslationLanguage> {
         val langCodeList =
@@ -31,14 +31,14 @@ object MyMemoryTranslator : Translator {
             val name = langNameList[i]
 
             TranslationLanguage(
-                code = code,
+                code = LangCode(code),
                 displayName = name,
-                selected = code == selectedLangCode
+                selected = LangCode(code) == selectedLangCode
             )
         }
     }
 
-    override suspend fun translate(text: String, sourceLangCode: String): TranslationResult {
+    override suspend fun translate(text: String, sourceLangCode: LangCode): TranslationResult {
         if (!isLangSupport()) {
             return TranslationResult.SourceLangNotSupport(type)
         }
@@ -50,7 +50,7 @@ object MyMemoryTranslator : Translator {
         val targetLangCode = supportedLanguages().firstOrNull { it.selected }?.code
             ?: return TranslationResult.TranslationFailed(IllegalArgumentException("The selected translation language is not found"))
 
-        if (AppPref.selectedOCRLang.firstPart() == targetLangCode) {
+        if (AppPref.selectedOCRLangCode.firstPart() == targetLangCode.value) {
             return TranslationResult.TranslatedResult(result = text, type)
         }
 
@@ -64,14 +64,14 @@ object MyMemoryTranslator : Translator {
 
     private suspend fun doTranslate(
         text: String,
-        sourceLangCode: String,
-        targetLangCode: String,
+        sourceLangCode: LangCode,
+        targetLangCode: LangCode,
         email: String?,
     ): TranslationResult {
         MyMemoryTranslatorAPI.translate(
             text = text,
-            from = sourceLangCode,
-            to = targetLangCode,
+            from = sourceLangCode.value,
+            to = targetLangCode.value,
             email = email,
         ).onSuccess {
             return TranslationResult.TranslatedResult(it, type)

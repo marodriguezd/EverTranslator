@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import com.googlecode.tesseract.android.TessBaseAPI
 import com.marodriguezd.evertranslator.R
+import com.marodriguezd.evertranslator.utils.LangCode
 import com.marodriguezd.evertranslator.utils.Logger
 import com.marodriguezd.evertranslator.utils.Utils
 import java.io.File
@@ -52,7 +53,7 @@ class TesseractTextRecognizer : TextRecognizer {
                     val innerCode = innerCodes[i]
 
                     RecognitionLanguage(
-                        code = displayCode,
+                        code = LangCode(displayCode),
                         displayName = name,
                         selected = false, //displayCode == selected,
                         downloaded = downloadedCodes.contains(innerCode),
@@ -87,7 +88,7 @@ class TesseractTextRecognizer : TextRecognizer {
         }
     }
 
-    override suspend fun parseToDisplayLangCode(langCode: String): String {
+    override suspend fun parseToDisplayLangCode(langCode: LangCode): LangCode {
         return langCode
     }
 }

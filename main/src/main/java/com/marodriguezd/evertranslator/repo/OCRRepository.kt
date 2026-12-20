@@ -13,6 +13,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import okhttp3.ResponseBody
@@ -25,6 +26,7 @@ import com.marodriguezd.evertranslator.recognition.RecognitionLanguage
 import com.marodriguezd.evertranslator.recognition.TesseractTextRecognizer
 import com.marodriguezd.evertranslator.recognition.TextRecognitionProviderType
 import com.marodriguezd.evertranslator.recognition.TextRecognizer
+import com.marodriguezd.evertranslator.utils.LangCode
 import com.marodriguezd.evertranslator.utils.Logger
 import com.marodriguezd.evertranslator.utils.Utils
 
@@ -39,13 +41,14 @@ class OCRRepository {
     private val activeDownloadCalls: MutableSet<Call<ResponseBody>> =
         Collections.newSetFromMap(ConcurrentHashMap())
 
-    val selectedOCRLangFlow: Flow<String>
+    val selectedOCRLangFlow: Flow<LangCode>
         get() = AppPref.asLiveData(AppPref::selectedOCRLang).asFlow()
+            .map { LangCode(it) }
             .flowOn(Dispatchers.Default)
 
     fun getAllOCRLanguages(): Flow<List<RecognitionLanguage>> = flow {
         val supportedLangList = TextRecognizer.allSupportedLanguages(
-            AppPref.selectedOCRLang,
+            AppPref.selectedOCRLangCode,
             AppPref.selectedOCRProvider
         )
 
@@ -53,11 +56,11 @@ class OCRRepository {
     }.flowOn(Dispatchers.Default)
 
     suspend fun setSelectedOCRLanguage(
-        langCode: String,
+        langCode: LangCode,
         ocrProviderType: TextRecognitionProviderType,
     ) {
         withContext(Dispatchers.Default) {
-            AppPref.selectedOCRLang = langCode
+            AppPref.selectedOCRLangCode = langCode
             AppPref.selectedOCRProvider = ocrProviderType
         }
     }
