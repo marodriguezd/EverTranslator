@@ -1,6 +1,5 @@
 package com.marodriguezd.evertranslator.translator
 
-import kotlinx.coroutines.CoroutineScope
 import com.marodriguezd.evertranslator.R
 import com.marodriguezd.evertranslator.translator.utils.TranslatorUtils
 import com.marodriguezd.evertranslator.utils.LangCode
@@ -17,9 +16,7 @@ abstract class BaseAppTranslator : Translator {
             context.getString(type.nameRes)
         )
 
-    override suspend fun checkEnvironment(
-        coroutineScope: CoroutineScope
-    ): Boolean = translatorUtils.checkIsInstalled()
+    override suspend fun checkEnvironment(): Boolean = translatorUtils.checkIsInstalled()
 
     override suspend fun translate(text: String, sourceLangCode: LangCode): TranslationResult {
         translatorUtils.launchTranslator(text)

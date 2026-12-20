@@ -11,7 +11,9 @@ import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import com.marodriguezd.evertranslator.R
@@ -27,6 +29,14 @@ import com.marodriguezd.evertranslator.utils.firstPart
 
 object GoogleMLKitTranslator : Translator {
     private const val DOWNLOAD_SITE = "GoogleMLKit"
+
+    // Explicit owner of the model downloads. The download dialog's OK button
+    // launches the download here and it must run to completion after
+    // checkEnvironment has returned, so the scope shares this translator
+    // object's process lifetime and is never cancelled — the same lifetime
+    // and dispatcher (Main, under a SupervisorJob) the launch had when
+    // checkEnvironment borrowed the caller's scope for it.
+    private val downloadScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
     private val remoteModelManager: RemoteModelManager by lazy { RemoteModelManager.getInstance() }
 
@@ -102,8 +112,7 @@ object GoogleMLKitTranslator : Translator {
         }
     }
 
-    override suspend fun checkEnvironment(coroutineScope: CoroutineScope): Boolean =
-        checkTranslationResources(coroutineScope)
+    override suspend fun checkEnvironment(): Boolean = checkTranslationResources()
 
     override suspend fun translate(text: String, sourceLangCode: LangCode): TranslationResult {
         if (!isLangSupport()) {
@@ -146,7 +155,7 @@ object GoogleMLKitTranslator : Translator {
             }
     }
 
-    private suspend fun checkTranslationResources(coroutineScope: CoroutineScope): Boolean {
+    private suspend fun checkTranslationResources(): Boolean {
         val langList = supportedLanguages().filter {
             it.code.firstPart() == AppPref.selectedOCRLangCode.firstPart()
                     || it.code.firstPart() == AppPref.selectedTranslationLangCode.firstPart()
@@ -177,7 +186,7 @@ object GoogleMLKitTranslator : Translator {
                 setDialogType(DialogView.DialogType.CONFIRM_CANCEL)
 
                 onButtonOkClicked = {
-                    coroutineScope.launch {
+                    downloadScope.launch {
                         downloadTranslationResources(langToDownload)
                     }
                 }
