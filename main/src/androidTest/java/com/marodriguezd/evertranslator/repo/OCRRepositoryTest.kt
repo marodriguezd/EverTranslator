@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import com.marodriguezd.evertranslator.pref.AppPref
 import com.marodriguezd.evertranslator.recognition.TextRecognitionProviderType
+import com.marodriguezd.evertranslator.utils.LangCode
 
 class OCRRepositoryTest : TestCase() {
 
@@ -16,7 +17,7 @@ class OCRRepositoryTest : TestCase() {
 
     fun testSetSelectedOCRLanguage() = runBlocking {
         val lang = "zh"
-        repo.setSelectedOCRLanguage(lang, TextRecognitionProviderType.GoogleMLKit)
+        repo.setSelectedOCRLanguage(LangCode(lang), TextRecognitionProviderType.GoogleMLKit)
 
         assertEquals(lang, AppPref.selectedOCRLang)
     }

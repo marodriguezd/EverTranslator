@@ -116,7 +116,7 @@ class ResultViewModel(viewScope: CoroutineScope) : FloatingViewModel(viewScope) 
             this@ResultViewModel.lastLangCode = result.langCode
 
             _displayOCROperationProgress.value = false
-            _ocrText.value = result.result to result.langCode
+            _ocrText.value = result.result to result.langCode.value
 
             val topOffset = parent.top + selected.top - viewRect.top
             val leftOffset = parent.left + selected.left - viewRect.left

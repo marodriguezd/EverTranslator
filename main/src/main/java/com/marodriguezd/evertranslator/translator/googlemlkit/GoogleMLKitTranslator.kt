@@ -150,7 +150,7 @@ object GoogleMLKitTranslator : Translator {
         val langList = supportedLanguages().filter {
             it.code.firstPart() == AppPref.selectedOCRLangCode.firstPart()
                     || it.code.firstPart() == AppPref.selectedTranslationLangCode.firstPart()
-        }.map { it.code }.toList()
+        }.map { it.code.value }.toList()
 
         val langToDownload = try {
             checkResources(langList)
