@@ -34,6 +34,7 @@ import com.marodriguezd.evertranslator.translator.TranslationProviderType
 import com.marodriguezd.evertranslator.translator.TranslationResult
 import com.marodriguezd.evertranslator.translator.Translator
 import com.marodriguezd.evertranslator.utils.Constants
+import com.marodriguezd.evertranslator.utils.LangCode
 import com.marodriguezd.evertranslator.utils.Logger
 import com.marodriguezd.evertranslator.utils.Utils
 import com.marodriguezd.evertranslator.utils.setReusable
@@ -76,7 +77,7 @@ object FloatingStateManager {
     val isMainBarAttached: Boolean
         get() = mainBar.attached
 
-    private var selectedOCRLang: String = Constants.DEFAULT_OCR_LANG
+    private var selectedOCRLang: LangCode = LangCode(Constants.DEFAULT_OCR_LANG)
     private val selectedOCRProvider: TextRecognitionProviderType get() = AppPref.selectedOCRProvider
     private var parentRect: Rect? = null
     private var selectedRect: Rect? = null
@@ -153,7 +154,7 @@ object FloatingStateManager {
         backToIdle()
     }
 
-    fun startScreenCapturing(selectedOCRLang: String) = stateIn(State.ScreenCircled::class) {
+    fun startScreenCapturing(selectedOCRLang: LangCode) = stateIn(State.ScreenCircled::class) {
         if (!Translator.getTranslator().checkEnvironment(scope)) {
             return@stateIn
         }
@@ -219,7 +220,7 @@ object FloatingStateManager {
                 logger.debug("On text recognized: $result")
                 if (SettingManager.removeSpacesInCJK) {
                     val cjkLang = arrayOf("zh", "ja", "ko")
-                    if (cjkLang.contains(selectedOCRLang.split("-").getOrNull(0))) {
+                    if (cjkLang.contains(selectedOCRLang.value.split("-").getOrNull(0))) {
                         result = result.copy(
                             result = result.result.replace(" ", "")
                         )
@@ -431,7 +432,7 @@ object FloatingStateManager {
             }
             if (SettingManager.removeSpacesInCJK) {
                 val cjkLang = arrayOf("zh", "ja", "ko")
-                if (cjkLang.contains(selectedOCRLang.split("-").getOrNull(0))) {
+                if (cjkLang.contains(selectedOCRLang.value.split("-").getOrNull(0))) {
                     recognized = recognized.copy(result = recognized.result.replace(" ", ""))
                 }
             }

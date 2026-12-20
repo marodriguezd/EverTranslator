@@ -11,6 +11,7 @@ import com.chibatching.kotpref.gsonpref.gsonPref
 import com.google.gson.Gson
 import com.marodriguezd.evertranslator.recognition.TextRecognitionProviderType
 import com.marodriguezd.evertranslator.utils.Constants
+import com.marodriguezd.evertranslator.utils.LangCode
 
 object AppPref : KotprefModel() {
     init {
@@ -32,6 +33,20 @@ object AppPref : KotprefModel() {
         default = Constants.DEFAULT_TRANSLATION_PROVIDER.key
     )
     var selectedTranslationLang by stringPref(default = Constants.DEFAULT_TRANSLATION_LANG)
+
+    // The language selections as domain codes. The stringPref properties
+    // above remain the raw storage — their stored texts are unchanged —
+    // and the repositories observe them; everything else uses these.
+    var selectedOCRLangCode: LangCode
+        get() = LangCode(selectedOCRLang)
+        set(value) {
+            selectedOCRLang = value.value
+        }
+    var selectedTranslationLangCode: LangCode
+        get() = LangCode(selectedTranslationLang)
+        set(value) {
+            selectedTranslationLang = value.value
+        }
 
     var lastSelectionArea: Rect? by gsonNullablePref()
 

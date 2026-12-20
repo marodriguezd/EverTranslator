@@ -15,6 +15,7 @@ import com.marodriguezd.evertranslator.translator.TranslationLanguage
 import com.marodriguezd.evertranslator.translator.TranslationProvider
 import com.marodriguezd.evertranslator.translator.TranslationProviderType
 import com.marodriguezd.evertranslator.translator.Translator
+import com.marodriguezd.evertranslator.utils.LangCode
 import com.marodriguezd.evertranslator.utils.Utils
 
 class TranslationRepository {
@@ -24,8 +25,9 @@ class TranslationRepository {
         get() = AppPref.asLiveData(AppPref::selectedTranslationProvider).asFlow()
             .map { TranslationProviderType.fromKey(it) }
             .flowOn(Dispatchers.Default)
-    val selectedTranslationLangFlow: Flow<String>
+    val selectedTranslationLangFlow: Flow<LangCode>
         get() = AppPref.asLiveData(AppPref::selectedTranslationLang).asFlow()
+            .map { LangCode(it) }
             .flowOn(Dispatchers.Default)
 
     fun getAllProviders(): Flow<List<TranslationProvider>> = flow {
@@ -63,9 +65,9 @@ class TranslationRepository {
         emit(Translator.getTranslator(type).supportedLanguages())
     }.flowOn(Dispatchers.Default)
 
-    suspend fun setSelectedTranslationLang(langCode: String) {
+    suspend fun setSelectedTranslationLang(langCode: LangCode) {
         withContext(Dispatchers.Default) {
-            AppPref.selectedTranslationLang = langCode
+            AppPref.selectedTranslationLangCode = langCode
         }
     }
 

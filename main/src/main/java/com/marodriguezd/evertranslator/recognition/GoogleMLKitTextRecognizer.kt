@@ -13,6 +13,7 @@ import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.marodriguezd.evertranslator.R
 import com.marodriguezd.evertranslator.log.EventLog
 import com.marodriguezd.evertranslator.pages.setting.SettingManager
+import com.marodriguezd.evertranslator.utils.LangCode
 import com.marodriguezd.evertranslator.utils.Utils
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -35,7 +36,7 @@ class GoogleMLKitTextRecognizer : TextRecognizer {
 
                 val code = langCodes[i]
                 val item = RecognitionLanguage(
-                    code = code,
+                    code = LangCode(code),
                     displayName = name,
                     selected = false,
                     downloaded = true,
@@ -45,7 +46,7 @@ class GoogleMLKitTextRecognizer : TextRecognizer {
                 result.add(item)
                 if (code == "ja" || code.startsWith("zh")) {
                     val itemRTL = item.copy(
-                        code = item.code + ":RTL",
+                        code = LangCode(item.code.value + ":RTL"),
                         displayName = item.displayName + "(RTL)",
                     )
                     result.add(itemRTL)
@@ -103,7 +104,7 @@ class GoogleMLKitTextRecognizer : TextRecognizer {
         get() = type.name
 
     override suspend fun recognize(lang: RecognitionLanguage, bitmap: Bitmap): RecognitionResult {
-        val langInfo = lang.code.split(":")
+        val langInfo = lang.code.value.split(":")
         val targetLang = langInfo[0]
         val rtl = langInfo.getOrNull(1) == "RTL"
         return doRecognize(bitmap, targetLang, rtl)
@@ -140,7 +141,7 @@ class GoogleMLKitTextRecognizer : TextRecognizer {
 
                     it.resume(
                         RecognitionResult(
-                            langCode = lang.toISO639(),
+                            langCode = LangCode(lang.toISO639()),
                             result = text,
                             boundingBoxes = result.textBlocks.mapNotNull { it.boundingBox }),
                     )
@@ -160,7 +161,8 @@ class GoogleMLKitTextRecognizer : TextRecognizer {
         }
     }
 
-    override suspend fun parseToDisplayLangCode(langCode: String): String = langCode.toISO639()
+    override suspend fun parseToDisplayLangCode(langCode: LangCode): LangCode =
+        LangCode(langCode.value.toISO639())
 
     private fun getScriptType(lang: String): ScriptType =
         when {

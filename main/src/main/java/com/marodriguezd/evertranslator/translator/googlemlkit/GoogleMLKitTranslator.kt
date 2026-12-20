@@ -22,6 +22,7 @@ import com.marodriguezd.evertranslator.translator.TranslationLanguage
 import com.marodriguezd.evertranslator.translator.TranslationProviderType
 import com.marodriguezd.evertranslator.translator.TranslationResult
 import com.marodriguezd.evertranslator.translator.Translator
+import com.marodriguezd.evertranslator.utils.LangCode
 import com.marodriguezd.evertranslator.utils.firstPart
 
 object GoogleMLKitTranslator : Translator {
@@ -94,9 +95,9 @@ object GoogleMLKitTranslator : Translator {
             val name = langNameList[i]
 
             TranslationLanguage(
-                code = code,
+                code = LangCode(code),
                 displayName = name,
-                selected = code == selectedLangCode
+                selected = LangCode(code) == selectedLangCode
             )
         }
     }
@@ -104,7 +105,7 @@ object GoogleMLKitTranslator : Translator {
     override suspend fun checkEnvironment(coroutineScope: CoroutineScope): Boolean =
         checkTranslationResources(coroutineScope)
 
-    override suspend fun translate(text: String, sourceLangCode: String): TranslationResult {
+    override suspend fun translate(text: String, sourceLangCode: LangCode): TranslationResult {
         if (!isLangSupport()) {
             return TranslationResult.SourceLangNotSupport(type)
         }
@@ -113,7 +114,7 @@ object GoogleMLKitTranslator : Translator {
             ?: return TranslationResult.TranslationFailed(IllegalArgumentException("Selected language code is not found"))
         val sourceLang = TranslateLanguage.fromLanguageTag(sourceLangCode.firstPart())
             ?: return TranslationResult.TranslationFailed(IllegalArgumentException("Parsing language tag failed, sourceLangCode: $sourceLangCode"))
-        val targetLang = TranslateLanguage.fromLanguageTag(targetLangCode)
+        val targetLang = TranslateLanguage.fromLanguageTag(targetLangCode.value)
             ?: return TranslationResult.TranslationFailed(IllegalArgumentException("Parsing language tag failed, targetLangCode: $targetLangCode"))
 
         val langKey = "${sourceLang}_$targetLang"
@@ -147,9 +148,9 @@ object GoogleMLKitTranslator : Translator {
 
     private suspend fun checkTranslationResources(coroutineScope: CoroutineScope): Boolean {
         val langList = supportedLanguages().filter {
-            it.code.firstPart() == AppPref.selectedOCRLang.firstPart()
-                    || it.code.firstPart() == AppPref.selectedTranslationLang.firstPart()
-        }.map { it.code }.toList()
+            it.code.firstPart() == AppPref.selectedOCRLangCode.firstPart()
+                    || it.code.firstPart() == AppPref.selectedTranslationLangCode.firstPart()
+        }.map { it.code.value }.toList()
 
         val langToDownload = try {
             checkResources(langList)

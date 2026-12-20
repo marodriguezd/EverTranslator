@@ -17,6 +17,7 @@ import com.marodriguezd.evertranslator.recognition.RecognitionResult
 import com.marodriguezd.evertranslator.repo.GeneralRepository
 import com.marodriguezd.evertranslator.translator.TranslationProviderType
 import com.marodriguezd.evertranslator.utils.Constants
+import com.marodriguezd.evertranslator.utils.LangCode
 import com.marodriguezd.evertranslator.utils.Logger
 import com.marodriguezd.evertranslator.utils.SingleLiveEvent
 import com.marodriguezd.evertranslator.utils.Utils
@@ -26,7 +27,7 @@ typealias OCRText = Pair<String, String>
 
 fun OCRText.text(): String = this.first
 fun OCRText.locale(): Locale = Locale.forLanguageTag(this.second)
-fun OCRText.langCode(): String = this.second
+fun OCRText.langCode(): LangCode = LangCode(this.second)
 
 class ResultViewModel(viewScope: CoroutineScope) : FloatingViewModel(viewScope) {
     private val _displayOCROperationProgress = MutableLiveData<Boolean>()
@@ -73,7 +74,7 @@ class ResultViewModel(viewScope: CoroutineScope) : FloatingViewModel(viewScope) 
 
     private val repo: GeneralRepository by lazy { GeneralRepository() }
 
-    private var lastLangCode: String = Constants.DEFAULT_OCR_LANG
+    private var lastLangCode: LangCode = LangCode(Constants.DEFAULT_OCR_LANG)
     private var lastTextBoundingBoxes: List<Rect> = listOf()
 
     fun startRecognition() {
@@ -115,7 +116,7 @@ class ResultViewModel(viewScope: CoroutineScope) : FloatingViewModel(viewScope) 
             this@ResultViewModel.lastLangCode = result.langCode
 
             _displayOCROperationProgress.value = false
-            _ocrText.value = result.result to result.langCode
+            _ocrText.value = result.result to result.langCode.value
 
             val topOffset = parent.top + selected.top - viewRect.top
             val leftOffset = parent.left + selected.left - viewRect.left
@@ -195,7 +196,7 @@ class ResultViewModel(viewScope: CoroutineScope) : FloatingViewModel(viewScope) 
     fun onOCRTextEdited(text: String) {
         viewScope.launch {
             val langCode = _ocrText.value!!.langCode()
-            _ocrText.value = text to langCode
+            _ocrText.value = text to langCode.value
 
             FloatingStateManager.startTranslation(
                 RecognitionResult(
@@ -217,15 +218,15 @@ class ResultViewModel(viewScope: CoroutineScope) : FloatingViewModel(viewScope) 
         viewScope.launch {
             _displayTextInfoSearchView.value = TextInfoSearchViewData(
                 text = word,
-                sourceLang = AppPref.selectedOCRLang,
-                targetLang = AppPref.selectedTranslationLang,
+                sourceLang = AppPref.selectedOCRLangCode,
+                targetLang = AppPref.selectedTranslationLangCode,
             )
         }
     }
 
     data class TextInfoSearchViewData(
         val text: String,
-        val sourceLang: String,
-        val targetLang: String,
+        val sourceLang: LangCode,
+        val targetLang: LangCode,
     )
 }

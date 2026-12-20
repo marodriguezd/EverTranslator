@@ -20,9 +20,9 @@ import com.marodriguezd.evertranslator.recognition.TextRecognizer
 import com.marodriguezd.evertranslator.repo.OCRRepository
 import com.marodriguezd.evertranslator.repo.TranslationRepository
 import com.marodriguezd.evertranslator.translator.TranslationProvider
+import com.marodriguezd.evertranslator.utils.LangCode
 import com.marodriguezd.evertranslator.utils.Logger
 import com.marodriguezd.evertranslator.utils.Utils
-import com.marodriguezd.evertranslator.utils.firstPart
 
 class TranslationSelectPanelViewModel(viewScope: CoroutineScope) :
     FloatingViewModel(viewScope) {
@@ -75,7 +75,7 @@ class TranslationSelectPanelViewModel(viewScope: CoroutineScope) :
                     selected = it.selected,
                     showDownloadIcon = !it.downloaded,
                     unrecommended = it.unrecommended,
-                    favorite = favorites.contains(it.code),
+                    favorite = favorites.contains(it.code.value),
                     ocrLang = it,
                 )
             }
@@ -107,7 +107,7 @@ class TranslationSelectPanelViewModel(viewScope: CoroutineScope) :
                             code = it.code,
                             displayName = it.displayName,
                             selected = it.selected,
-                            favorite = favorites.contains(it.code),
+                            favorite = favorites.contains(it.code.value),
                         )
                     }
                 val favoriteList = list.filter { it.favorite }
@@ -151,13 +151,13 @@ class TranslationSelectPanelViewModel(viewScope: CoroutineScope) :
         }
     }
 
-    fun onOCRLangLongClicked(langCode: String) {
+    fun onOCRLangLongClicked(langCode: LangCode) {
         viewScope.launch {
             val favorites = AppPref.favoriteOCRLang
-            if (favorites.contains(langCode)) {
-                favorites.remove(langCode)
+            if (favorites.contains(langCode.value)) {
+                favorites.remove(langCode.value)
             } else {
-                favorites.add(langCode)
+                favorites.add(langCode.value)
             }
             loadOCRLanguageList(false)
         }
@@ -244,7 +244,7 @@ class TranslationSelectPanelViewModel(viewScope: CoroutineScope) :
         }
     }
 
-    fun onTranslationLangChecked(langCode: String) {
+    fun onTranslationLangChecked(langCode: LangCode) {
         viewScope.launch {
             translationRepo.setSelectedTranslationLang(langCode)
             val translationLangList = _translationLangList.value ?: return@launch
@@ -254,13 +254,13 @@ class TranslationSelectPanelViewModel(viewScope: CoroutineScope) :
         }
     }
 
-    fun onTranslationLangLongClicked(langCode: String) {
+    fun onTranslationLangLongClicked(langCode: LangCode) {
         viewScope.launch {
             val favorites = AppPref.favoriteTranslationLang
-            if (favorites.contains(langCode)) {
-                favorites.remove(langCode)
+            if (favorites.contains(langCode.value)) {
+                favorites.remove(langCode.value)
             } else {
-                favorites.add(langCode)
+                favorites.add(langCode.value)
             }
 
             val selectedTranslationProvider =
@@ -275,7 +275,7 @@ class TranslationSelectPanelViewModel(viewScope: CoroutineScope) :
 }
 
 sealed class LangItem(
-    open val code: String,
+    open val code: LangCode,
     open val displayName: String,
     open val selected: Boolean,
     open val showDownloadIcon: Boolean = false,
@@ -284,7 +284,7 @@ sealed class LangItem(
 )
 
 data class OCRLangItem(
-    override val code: String,
+    override val code: LangCode,
     override val displayName: String,
     override val selected: Boolean,
     override val showDownloadIcon: Boolean = false,
@@ -303,7 +303,7 @@ data class OCRLangItem(
 }
 
 data class TranslateLangItem(
-    override val code: String,
+    override val code: LangCode,
     override val displayName: String,
     override val selected: Boolean,
     override val favorite: Boolean,

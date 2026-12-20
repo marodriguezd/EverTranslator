@@ -5,6 +5,7 @@ import com.marodriguezd.evertranslator.config.AppConfig
 import com.marodriguezd.evertranslator.pref.AppPref
 import com.marodriguezd.evertranslator.translator.Translator
 import com.marodriguezd.evertranslator.translator.azure.MicrosoftAzureTranslator
+import com.marodriguezd.evertranslator.utils.LangCode
 import com.marodriguezd.evertranslator.utils.Logger
 import com.marodriguezd.evertranslator.utils.Utils
 import java.io.FileNotFoundException
@@ -97,14 +98,14 @@ object EventLog {
 
     fun logStartTranslationText(
         text: String,
-        fromLang: String,
+        fromLang: LangCode,
         translator: Translator
     ) {
         PerformanceTracer.startTracing(TRACE_TRANSLATE_TEXT)
         PerformanceTracer.putAttr(TRACE_TRANSLATE_TEXT, "service_name", translator.type.name)
         logger.debug(
             "start_translation_text: ${text.length} chars, $fromLang -> " +
-                "${AppPref.selectedTranslationLang}, via ${translator.type.name}"
+                "${AppPref.selectedTranslationLangCode}, via ${translator.type.name}"
         )
     }
 
@@ -113,7 +114,7 @@ object EventLog {
         logger.debug("translation_text_finished: ${translator.type.name}")
     }
 
-    fun logTranslationSourceLangNotSupport(translator: Translator, fromLang: String) {
+    fun logTranslationSourceLangNotSupport(translator: Translator, fromLang: LangCode) {
         PerformanceTracer.stopTracing(TRACE_TRANSLATE_TEXT, false)
         logger.debug("translation_source_lang_not_support: ${translator.type.name}, $fromLang")
     }

@@ -10,6 +10,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.marodriguezd.evertranslator.R
 import com.marodriguezd.evertranslator.databinding.FloatingTextInfoSearchBinding
 import com.marodriguezd.evertranslator.floatings.base.FloatingView
+import com.marodriguezd.evertranslator.utils.LangCode
 import com.marodriguezd.evertranslator.utils.Logger
 import com.marodriguezd.evertranslator.utils.clickOnce
 import com.marodriguezd.evertranslator.utils.setAutoDarkMode
@@ -17,8 +18,8 @@ import com.marodriguezd.evertranslator.utils.setAutoDarkMode
 class TextInfoSearchView(
     context: Context,
     private val text: String,
-    private val sourceLang: String,
-    private val targetLang: String,
+    private val sourceLang: LangCode,
+    private val targetLang: LangCode,
 ) : FloatingView(context) {
     private val logger: Logger by lazy { Logger(this::class) }
 

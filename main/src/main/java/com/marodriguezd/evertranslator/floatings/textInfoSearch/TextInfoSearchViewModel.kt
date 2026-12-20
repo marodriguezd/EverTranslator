@@ -7,12 +7,13 @@ import kotlinx.coroutines.launch
 import com.marodriguezd.evertranslator.floatings.base.FloatingViewModel
 import com.marodriguezd.evertranslator.pref.AppPref
 import com.marodriguezd.evertranslator.utils.Constants
+import com.marodriguezd.evertranslator.utils.LangCode
 import java.net.URLEncoder
 
 class TextInfoSearchViewModel(
     viewScope: CoroutineScope,
     private val text: String,
-    private val sourceLang: String
+    private val sourceLang: LangCode
 ) : FloatingViewModel(viewScope) {
     private val _loadUrl = MutableLiveData<Page>()
     val loadUrl: LiveData<Page> = _loadUrl
@@ -86,9 +87,9 @@ class TextInfoSearchViewModel(
         Wikipedia(5),
     }
 
-    sealed class Page(val text: String, val sourceLang: String, val pageType: PageType) {
+    sealed class Page(val text: String, val sourceLang: LangCode, val pageType: PageType) {
         companion object {
-            fun default(text: String, sourceLang: String): Page {
+            fun default(text: String, sourceLang: LangCode): Page {
                 return GoogleTranslate(text, sourceLang)
             }
         }
@@ -96,31 +97,31 @@ class TextInfoSearchViewModel(
         abstract val url: String
         val encodedText: String get() = URLEncoder.encode(text, "utf-8")
 
-        class GoogleTranslate(text: String, sourceLang: String) :
+        class GoogleTranslate(text: String, sourceLang: LangCode) :
             Page(text, sourceLang, PageType.GoogleTranslate) {
             override val url: String
                 get() = "https://translate.google.com/?sl=$sourceLang&text=$encodedText&op=translate"
         }
 
-        class Wikipedia(text: String, sourceLang: String) :
+        class Wikipedia(text: String, sourceLang: LangCode) :
             Page(text, sourceLang, PageType.Wikipedia) {
             override val url: String
                 get() = "https://www.wikipedia.org/w/index.php?search=$encodedText"
         }
 
-        class GoogleSearch(text: String, sourceLang: String) :
+        class GoogleSearch(text: String, sourceLang: LangCode) :
             Page(text, sourceLang, PageType.GoogleSearch) {
             override val url: String
                 get() = "https://www.google.com/search?q=$encodedText"
         }
 
-        class GoogleDefinition(text: String, sourceLang: String) :
+        class GoogleDefinition(text: String, sourceLang: LangCode) :
             Page(text, sourceLang, PageType.GoogleDefinition) {
             override val url: String
                 get() = "https://www.google.com/search?q=define:$encodedText"
         }
 
-        class GoogleImageSearch(text: String, sourceLang: String) :
+        class GoogleImageSearch(text: String, sourceLang: LangCode) :
             Page(text, sourceLang, PageType.GoogleImageSearch) {
             override val url: String
                 get() = "https://www.google.com/search?tbm=isch&q=$encodedText"

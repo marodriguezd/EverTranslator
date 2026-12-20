@@ -7,6 +7,7 @@ import androidx.annotation.StringRes
 import com.marodriguezd.evertranslator.R
 import com.marodriguezd.evertranslator.pages.setting.SettingManager
 import com.marodriguezd.evertranslator.utils.Constants
+import com.marodriguezd.evertranslator.utils.LangCode
 import com.marodriguezd.evertranslator.utils.Utils
 
 interface TextRecognizer {
@@ -50,7 +51,7 @@ interface TextRecognizer {
         }
 
         fun allSupportedLanguages(
-            selectedLang: String,
+            selectedLang: LangCode,
             providerType: TextRecognitionProviderType,
         ): List<RecognitionLanguage> {
             val selected = fixSelectLang(selectedLang)
@@ -70,21 +71,21 @@ interface TextRecognizer {
         }
 
         fun getLanguage(
-            lang: String,
+            lang: LangCode,
             recognizer: TextRecognitionProviderType
         ): RecognitionLanguage? =
             supportedLanguages.firstOrNull { it.code == lang && it.recognizer == recognizer }
 
-        private fun fixSelectLang(selectedLang: String): String =
+        private fun fixSelectLang(selectedLang: LangCode): LangCode =
             if (supportedLanguages.any { it.code == selectedLang }) selectedLang
-            else Constants.DEFAULT_OCR_LANG
+            else LangCode(Constants.DEFAULT_OCR_LANG)
     }
 
     val type: TextRecognitionProviderType
     val name: String
     suspend fun recognize(lang: RecognitionLanguage, bitmap: Bitmap): RecognitionResult
 
-    suspend fun parseToDisplayLangCode(langCode: String): String
+    suspend fun parseToDisplayLangCode(langCode: LangCode): LangCode
 }
 
 enum class TextRecognitionProviderType(
@@ -98,7 +99,7 @@ enum class TextRecognitionProviderType(
 }
 
 data class RecognitionLanguage(
-    val code: String,
+    val code: LangCode,
     val displayName: String,
     val selected: Boolean,
     val downloaded: Boolean,
@@ -108,7 +109,7 @@ data class RecognitionLanguage(
 )
 
 data class RecognitionResult(
-    val langCode: String,
+    val langCode: LangCode,
     val result: String,
     val boundingBoxes: List<Rect>
 )

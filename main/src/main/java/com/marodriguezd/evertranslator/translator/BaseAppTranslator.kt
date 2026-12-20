@@ -3,6 +3,7 @@ package com.marodriguezd.evertranslator.translator
 import kotlinx.coroutines.CoroutineScope
 import com.marodriguezd.evertranslator.R
 import com.marodriguezd.evertranslator.translator.utils.TranslatorUtils
+import com.marodriguezd.evertranslator.utils.LangCode
 import com.marodriguezd.evertranslator.utils.Logger
 
 abstract class BaseAppTranslator : Translator {
@@ -20,7 +21,7 @@ abstract class BaseAppTranslator : Translator {
         coroutineScope: CoroutineScope
     ): Boolean = translatorUtils.checkIsInstalled()
 
-    override suspend fun translate(text: String, sourceLangCode: String): TranslationResult {
+    override suspend fun translate(text: String, sourceLangCode: LangCode): TranslationResult {
         translatorUtils.launchTranslator(text)
         return TranslationResult.OuterTranslatorLaunched
     }
