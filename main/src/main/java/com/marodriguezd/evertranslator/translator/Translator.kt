@@ -3,7 +3,6 @@ package com.marodriguezd.evertranslator.translator
 import android.content.Context
 import android.os.Build
 import androidx.annotation.StringRes
-import kotlinx.coroutines.CoroutineScope
 import com.marodriguezd.evertranslator.R
 import com.marodriguezd.evertranslator.pref.AppPref
 import com.marodriguezd.evertranslator.translator.app.AppTranslators
@@ -41,7 +40,7 @@ interface Translator {
     val defaultLanguage: LangCode
         get() = LangCode(Constants.DEFAULT_TRANSLATION_LANG)
 
-    suspend fun checkEnvironment(coroutineScope: CoroutineScope): Boolean = true
+    suspend fun checkEnvironment(): Boolean = true
 
     suspend fun isLangSupport(): Boolean =
         supportedLanguages().any { it.code.firstPart() == AppPref.selectedOCRLangCode.firstPart() }

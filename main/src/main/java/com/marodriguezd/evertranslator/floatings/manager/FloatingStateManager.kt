@@ -122,7 +122,7 @@ object FloatingStateManager {
     }
 
     fun startScreenCircling() = stateIn(State.Idle::class, State.ResultDisplaying::class) {
-        if (!Translator.getTranslator().checkEnvironment(scope)) {
+        if (!Translator.getTranslator().checkEnvironment()) {
             return@stateIn
         }
 
@@ -155,7 +155,7 @@ object FloatingStateManager {
     }
 
     fun startScreenCapturing(selectedOCRLang: LangCode) = stateIn(State.ScreenCircled::class) {
-        if (!Translator.getTranslator().checkEnvironment(scope)) {
+        if (!Translator.getTranslator().checkEnvironment()) {
             return@stateIn
         }
 
