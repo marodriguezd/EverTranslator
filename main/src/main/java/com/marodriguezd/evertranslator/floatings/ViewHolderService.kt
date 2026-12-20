@@ -11,7 +11,8 @@ import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import com.marodriguezd.evertranslator.R
 import com.marodriguezd.evertranslator.floatings.manager.FloatingStateManager
@@ -33,6 +34,12 @@ class ViewHolderService : Service() {
         private const val ACTION_EXIT = "ACTION_EXIT"
 
         private val logger: Logger = Logger(ViewHolderService::class)
+
+        // Owns the media-projection teardown launched by exit(). It
+        // deliberately outlives the service instance: stopSelf() follows
+        // immediately, and the release must still run to completion, so
+        // nothing cancels this scope.
+        private val teardownScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
         fun showViews(context: Context) {
             startAction(context, ACTION_SHOW_VIEWS)
@@ -67,12 +74,14 @@ class ViewHolderService : Service() {
         getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
     }
 
-    private var floatingStateListenerJob: Job? = null
+    // Owned by the service: cancelled in onDestroy, which stops the
+    // floating-state listener collected on it.
+    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
     override fun onCreate() {
         super.onCreate()
         startForeground()
-        floatingStateListenerJob = CoroutineScope(Dispatchers.Main).launch {
+        serviceScope.launch {
             FloatingStateManager.showingStateChangedFlow.collect { startForeground() }
         }
         if (SettingManager.exitAppWhileSPenInserted) {
@@ -123,7 +132,7 @@ class ViewHolderService : Service() {
 
     private fun exit() {
         hideViews()
-        CoroutineScope(Dispatchers.Main).launch { ScreenExtractor.release() }
+        teardownScope.launch { ScreenExtractor.release() }
         stopSelf()
     }
 
@@ -131,7 +140,7 @@ class ViewHolderService : Service() {
         super.onDestroy()
         GoogleMLKitTextRecognizer.closeRecognizers()
         SamsungSpenInsertedReceiver.stop()
-        floatingStateListenerJob?.cancel()
+        serviceScope.cancel()
     }
 
     private fun startForeground() {
