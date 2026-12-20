@@ -6,6 +6,7 @@ import androidx.core.util.PatternsCompat
 import androidx.preference.PreferenceManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import com.marodriguezd.evertranslator.recognition.TextRecognizer
 import com.marodriguezd.evertranslator.utils.Constants
@@ -14,6 +15,10 @@ import com.marodriguezd.evertranslator.utils.SamsungSpenInsertedReceiver
 import com.marodriguezd.evertranslator.utils.Utils
 
 object SettingManager {
+    // Owned by this singleton: lives for the process, like the preference
+    // listener registered in init that launches on it.
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+
     private const val PREF_RESTORE_MAIN_BAR_POSITION = "pref_restore_main_bar_position"
 
     private const val PREF_ENABLE_FADING_OUT_WHILE_IDLE = "pref_enable_fading_out_while_idle"
@@ -187,7 +192,7 @@ object SettingManager {
         preferences.registerOnSharedPreferenceChangeListener { _, key ->
             when (key) {
                 PREF_EXIT_APP_WHILE_SPEN_INSERTED -> {
-                    CoroutineScope(Dispatchers.Main).launch {
+                    scope.launch {
                         if (exitAppWhileSPenInserted) {
                             SamsungSpenInsertedReceiver.start()
                         } else {
