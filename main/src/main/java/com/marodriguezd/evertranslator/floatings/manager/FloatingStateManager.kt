@@ -47,6 +47,9 @@ object FloatingStateManager {
 
     private val logger: Logger by lazy { Logger(FloatingStateManager::class) }
     private val context: Context by lazy { Utils.context }
+
+    // Owned by this singleton: the single scope every state-machine
+    // launch runs on; it lives for the process, like the manager itself.
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
     val currentStateFlow = MutableStateFlow<State>(State.Idle)
