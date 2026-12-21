@@ -38,6 +38,18 @@ El set vendored en `skills/` es parte del proyecto, no un extra externo (procede
 
 Ninguna skill vendored se edita en su sitio: se actualiza re-vendorizando desde upstream y subiendo la revisión en `skills/PROVENANCE.md`; las adaptaciones locales viven en este AGENTS.md o en una skill propia con otro nombre. Una revisión de aplicación del set sobre el proyecto completo es una etapa permanente del proceso: corre sobre el resultado combinado de una pasada y sus hallazgos se convierten en piezas nuevas con su rama y su PR, nunca en parches en caliente.
 
+## Previews: renders dorados de todas las pantallas
+
+El estándar de la casa (prototipos = renders reales del código, nunca imágenes generadas) se cumple en este proyecto Views/XML con **Roborazzi 1.82.0 + Robolectric 4.18.1** (solo test; nada entra en el APK): `main/src/test/java/com/marodriguezd/evertranslator/previews/AppScreensScreenshotTest.kt` renderiza **las 19 pantallas** (los 19 layouts de `res/layout`; la de ajustes ejecuta la `SettingActivity` real, cuyo fragmento aloja la pantalla de preferencias) en modo noche, locale por defecto y tamaño/densidad Pixel 5, y las imágenes doradas viven en `main/src/test/snapshots`. La puerta 3 del Gauntlet las **verifica** en cada corrida (propiedades `roborazzi.test.verify`/`roborazzi.output.dir` fijadas en `main/build.gradle`); tras un cambio visual intencionado se re-graban con `./gradlew :main:recordRoborazziDevDebug` y el diff se revisa como cualquier cambio. Toda pantalla nueva entra en el catálogo en el mismo cambio que la crea. → solo disciplina.
+
+Decisiones fijadas de la pieza (21 dic 2026):
+
+- **Roborazzi y no Paparazzi**: el plugin de Paparazzi 1.3.5 exige AGP 8.4.2/Gradle 8.6 contra el toolchain fijado del proyecto (AGP 8.1.3/Gradle 8.3); el de Roborazzi es agnóstico de AGP. El plugin oficial de screenshot tests de AGP exige AGP 8.2+.
+- **SDK de render 35** aunque compileSdk sea 34: el android-all de la API 34 de Robolectric es internamente inconsistente (su `VirtualDeviceManager` referencia una clase que el propio build no trae y toda Activity muere al crearse); 35 es además el framework del dispositivo del mantenedor.
+- **Dos sustituciones de hoja al inflar**, solo en el test y documentadas en su KDoc: `GifImageView` → `ImageView` (su librería nativa no carga en JVM; se pierde la animación, no el resto de la pantalla) y `WebView` → `View` (Robolectric no tiene superficie de render para él).
+- **Jetifier desactivado** en `gradle.properties`: la app es AndroidX completa y el Jetifier de AGP 8.1 no parsea los class files actuales de las dependencias de test (BouncyCastle de Robolectric).
+- En local, Robolectric necesita sus android-all sembrados en `~/.m2` (su descargador no atraviesa el proxy de esta máquina); en CI descarga normal. → entorno, no proyecto.
+
 ## Flujo y releases
 
 - Todo cambio entra por rama y PR; subir la rama y abrir la PR no requiere permiso. **Fusionar y borrar la rama se acuerda con Miguel en cada caso**, aunque la CI esté en verde. → solo disciplina.
