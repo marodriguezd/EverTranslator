@@ -5,7 +5,10 @@ import android.util.AttributeSet
 import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.Button
+import android.widget.CheckedTextView
 import android.widget.ImageView
+import android.widget.RadioButton
 import androidx.appcompat.app.AppCompatActivity
 import com.chibatching.kotpref.Kotpref
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -81,9 +84,10 @@ class AppScreensScreenshotTest {
         return activity
     }
 
-    private fun render(layoutRes: Int): View {
+    private fun render(layoutRes: Int, bind: (View) -> Unit = {}): View {
         val activity = hostActivity()
         val view = LayoutInflater.from(activity).inflate(layoutRes, null, false)
+        bind(view)
         activity.setContentView(view)
         return view
     }
@@ -197,18 +201,31 @@ class AppScreensScreenshotTest {
         renderSubstituting(R.layout.view_version_history).captureRoboImage()
     }
 
+    // The three list-item layouts carry their content only as
+    // design-time `tools:` attributes; adapters set the real text when
+    // binding. The renders set the same sample values the layout editor
+    // shows, or the rows would render empty.
     @Test
     fun langListItem() {
-        render(R.layout.item_lang_list).captureRoboImage()
+        render(R.layout.item_lang_list) { view ->
+            (view as CheckedTextView).text = "English"
+        }.captureRoboImage()
     }
 
     @Test
     fun menuItem() {
-        render(R.layout.item_menu).captureRoboImage()
+        render(R.layout.item_menu) { view ->
+            (view as Button).text = "Selection"
+        }.captureRoboImage()
     }
 
     @Test
     fun menuCheckableItem() {
-        render(R.layout.item_menu_checkable).captureRoboImage()
+        render(R.layout.item_menu_checkable) { view ->
+            (view as RadioButton).apply {
+                text = "Selection"
+                isChecked = true
+            }
+        }.captureRoboImage()
     }
 }
