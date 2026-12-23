@@ -8,6 +8,7 @@
     android:layoutDirection="ltr">
 
     <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card"
         app:shapeAppearance="@style/ShapeAppearance.EverTranslator.Card"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

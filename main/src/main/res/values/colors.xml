@@ -55,6 +55,11 @@
     <color name="alert">@color/m3_error</color>
 
     <color name="dialogOutside">#88000000</color>
+
+    <!-- Glass tint of the island surfaces (piece 6, decision D2): the
+         surfaceContainer role at 85%, only ever painted over a real
+         window blur (API 31+); below that the cards stay opaque. -->
+    <color name="glass_panel">#D8EDEDF7</color>
     <color name="borderlessButtonText">@color/m3_primary</color>
     <color name="listItemChecked">@color/m3_primary_container</color>
 

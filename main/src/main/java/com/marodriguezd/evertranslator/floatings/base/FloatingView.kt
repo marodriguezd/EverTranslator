@@ -12,6 +12,7 @@ import android.view.ViewGroup
 import android.view.WindowManager
 import androidx.annotation.CallSuper
 import androidx.annotation.MainThread
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
@@ -20,6 +21,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelChildren
+import com.google.android.material.card.MaterialCardView
+import com.marodriguezd.evertranslator.R
 import com.marodriguezd.evertranslator.utils.Logger
 import com.marodriguezd.evertranslator.utils.PermissionUtil
 import com.marodriguezd.evertranslator.utils.UIUtils
@@ -57,6 +60,25 @@ abstract class FloatingView(protected val context: Context) {
     open val passThroughTouches: Boolean = false
     open val layoutGravity: Int = Gravity.TOP or Gravity.LEFT
     open val enableHomeButtonWatcher: Boolean = false
+
+    /**
+     * House glass recipe for the island surfaces (visual finesse piece 6,
+     * decision D2): on API 31+ the window blurs what is behind it and the
+     * card takes the translucent glass tint; below 31 nothing changes —
+     * the card keeps its opaque surface, because a tint without blur is
+     * the defect the house glass law bans. Call before attachToScreen(),
+     * while the lazy [params] can still take the flags.
+     */
+    protected fun applyGlass(card: MaterialCardView) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            params.flags = params.flags or WindowManager.LayoutParams.FLAG_BLUR_BEHIND
+            params.blurBehindRadius =
+                context.resources.getDimensionPixelSize(R.dimen.glass_blur_radius)
+            card.setCardBackgroundColor(
+                ContextCompat.getColor(context, R.color.glass_panel)
+            )
+        }
+    }
 
     protected val params: WindowManager.LayoutParams by lazy {
         val type =

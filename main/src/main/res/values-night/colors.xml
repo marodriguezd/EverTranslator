@@ -48,6 +48,8 @@
     <color name="foregroundSecond">@color/m3_on_surface_variant</color>
     <color name="foregroundDisable">#61ffffff</color>
 
+    <color name="glass_panel">#D81D1F27</color>
+
     <!-- Circling overlay, dark variants of the same roles/alphas (piece 5). -->
     <color name="circlingView_circlingBox">#6685D7AE</color>
     <color name="circlingView_box">#88A5D48B</color>
