@@ -89,7 +89,7 @@ class MainBar(context: Context) : MovableFloatingView(context) {
         }
 
         viewModel.languageText.observe(lifecycleOwner) {
-            tvLang.text = it
+            btLangSelector.text = it
             moveToEdgeIfEnabled()
         }
 

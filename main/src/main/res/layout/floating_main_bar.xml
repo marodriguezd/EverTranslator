@@ -22,36 +22,28 @@
             android:orientation="horizontal"
             android:padding="4dp">
 
-            <LinearLayout
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/bt_langSelector"
+                style="@style/Widget.EverTranslator.Button.Selector"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:paddingHorizontal="8dp"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:icon="@drawable/ic_arrow_drop_down"
+                app:iconGravity="end"
+                app:iconPadding="2dp"
+                app:iconSize="16dp"
+                tools:text="En>" />
+
+            <ImageView
+                android:id="@+id/iv_googleTranslator"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:background="@drawable/bg_spinner"
-                android:foreground="?selectableItemBackgroundBorderless"
-                android:orientation="horizontal"
-                android:paddingHorizontal="4dp"
-                tools:targetApi="m">
-
-                <TextView
-                    android:id="@+id/tv_lang"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:gravity="center_vertical"
-                    android:textColor="@color/foreground"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    tools:text="En>" />
-
-                <ImageView
-                    android:id="@+id/iv_googleTranslator"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:visibility="gone"
-                    tools:src="@drawable/ic_google_translate_dark_grey"
-                    tools:visibility="visible"
-                    android:contentDescription="TODO" />
-
-            </LinearLayout>
+                android:visibility="gone"
+                tools:src="@drawable/ic_google_translate_dark_grey"
+                tools:visibility="visible"
+                android:contentDescription="TODO" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/bt_select"

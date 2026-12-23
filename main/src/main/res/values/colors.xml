@@ -48,8 +48,6 @@
 
     <color name="appIconColor">#00695c</color>
 
-    <color name="spinnerBorderColor">@color/md_grey_700</color>
-
     <color name="background">@color/m3_background</color>
     <color name="foreground">@color/m3_on_background</color>
     <color name="foregroundSecond">@color/m3_on_surface_variant</color>
