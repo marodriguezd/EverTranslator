@@ -90,7 +90,7 @@
 
     <style name="Theme.EverTranslator.Splash" parent="Theme.EverTranslator">
         <item name="android:windowSplashScreenBackground" tools:targetApi="s">
-            @color/appIconColor
+            @color/m3_background
         </item>
         <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">
             @drawable/ic_splash
