@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- Headlines in Syne, body in Inter (visual finesse piece 7,
+         decision D4; both OFL 1.1, licences in assets/licenses). The
+         theme sets Inter as the base family; this appearance is for the
+         real headlines: the settings toolbar title and the floating
+         dialog title. -->
+    <style name="TextAppearance.EverTranslator.Headline" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/syne</item>
+        <item name="fontFamily">@font/syne</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
     <!-- House shape system (visual finesse pass, 23 Dec 2026, decision D1:
          stay on Material Components 1.11 and apply the house corners as
          ShapeAppearance tokens on the native components). The capsule rule:

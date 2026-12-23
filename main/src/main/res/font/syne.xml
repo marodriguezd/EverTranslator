@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Syne, SIL Open Font License 1.1 (assets/licenses/OFL-Syne.txt).
+     Static instances cut from the variable font in google/fonts
+     on 23 Dec 2026. Headlines only (decision D4). -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font
+        android:fontStyle="normal"
+        android:fontWeight="700"
+        android:font="@font/syne_bold" />
+    <font
+        android:fontStyle="normal"
+        android:fontWeight="800"
+        android:font="@font/syne_extrabold" />
+</font-family>
