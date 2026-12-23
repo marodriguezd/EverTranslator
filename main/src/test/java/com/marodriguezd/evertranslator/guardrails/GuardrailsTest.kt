@@ -283,10 +283,7 @@ class GuardrailsTest {
         // the list must shrink with them — no new cornered shape drawable
         // may appear, and stale entries must leave the list.
         val legacyCorneredShapes = setOf(
-            "bg_floating_bar_btn.xml", // piece 2: native buttons
-            "bg_floating_bar_menu.xml", // piece 2: native buttons
-            "bg_text_info_search_btn.xml", // piece 2: native buttons
-            "bg_web_view.xml", // piece 2: frame of the same surface as its button strip
+            "bg_web_view.xml", // piece 3: container frame, radius/stroke move to tokens
             "bg_spinner.xml" // piece 4: native language selector
         )
         val drawableDir = File(repoRoot, "main/src/main/res/drawable")
