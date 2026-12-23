@@ -275,6 +275,34 @@ class GuardrailsTest {
     }
 
     @Test
+    fun `clickable corners come from shape appearances, not hand-drawn shapes`() {
+        // Visual finesse pass, decision D1 (23 Dec 2026): clickable corners
+        // are ShapeAppearance tokens (ShapeAppearance.EverTranslator.*).
+        // Hand-drawn <shape> drawables with corners are legacy; the ones
+        // below are scheduled for removal by the named finesse pieces, and
+        // the list must shrink with them — no new cornered shape drawable
+        // may appear, and stale entries must leave the list.
+        val legacyCorneredShapes = setOf(
+            "bg_floating_bar_btn.xml", // piece 2: native buttons
+            "bg_floating_bar_menu.xml", // piece 2: native buttons
+            "bg_text_info_search_btn.xml", // piece 2: native buttons
+            "bg_web_view.xml", // piece 2: frame of the same surface as its button strip
+            "bg_spinner.xml" // piece 4: native language selector
+        )
+        val drawableDir = File(repoRoot, "main/src/main/res/drawable")
+        val cornered = drawableDir.listFiles().orEmpty()
+            .filter { it.isFile && it.extension == "xml" }
+            .filter { it.readText().contains("<corners") }
+            .map { it.name }
+            .toSet()
+        assertTrue(
+            "cornered shape drawables must be exactly the legacy set; " +
+                "found: $cornered, legacy: $legacyCorneredShapes",
+            cornered == legacyCorneredShapes
+        )
+    }
+
+    @Test
     fun `notice documents the current version`() {
         val gradle = read("main/build.gradle")
         val versionName = Regex("""versionName "([^"]+)"""").find(gradle)?.groupValues?.get(1)

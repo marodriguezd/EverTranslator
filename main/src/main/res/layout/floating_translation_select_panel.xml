@@ -8,6 +8,7 @@
     android:background="@color/dialogOutside">
 
     <com.google.android.material.card.MaterialCardView
+        app:shapeAppearance="@style/ShapeAppearance.EverTranslator.Card"
         android:layout_width="300dp"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
