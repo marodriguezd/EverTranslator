@@ -58,11 +58,18 @@
     <color name="borderlessButtonText">@color/m3_primary</color>
     <color name="listItemChecked">@color/m3_primary_container</color>
 
+    <!-- Screen-circling overlay (visual finesse piece 5, decision D3):
+         the upstream neon (pure green, Material blue 400, pink A200) is
+         retired; the boxes now carry the Verdigris roles at the SAME
+         alphas as before — drawing = secondary at 40%, confirmed and the
+         OCR boxes = primary at 53%, progress border = tertiary. The
+         alpha variants are per-mode hexes of the m3 roles; the scrim
+         (background) is a scrim and stays neutral black. -->
     <color name="circlingView_background">#66000000</color>
-    <color name="circlingView_circlingBox">#6629B6F6</color>
-    <color name="circlingView_box">#8800FF00</color>
+    <color name="circlingView_circlingBox">#660F6C4A</color>
+    <color name="circlingView_box">#8840682C</color>
     <color name="circlingView_helperText">@color/white</color>
-    <color name="circlingView_progressBorder">#FF4081</color>
+    <color name="circlingView_progressBorder">@color/m3_tertiary</color>
 
-    <color name="resultView_recognizedBoundingBoxes">#8800FF00</color>
+    <color name="resultView_recognizedBoundingBoxes">#8840682C</color>
 </resources>
