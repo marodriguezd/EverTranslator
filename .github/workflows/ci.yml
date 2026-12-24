@@ -35,6 +35,18 @@ jobs:
       run: chmod +x gradlew gauntlet.sh
     - name: Gauntlet (format, lint, unit tests, guardrails)
       run: ./gauntlet.sh
+    - name: Upload gauntlet log
+      # The gauntlet's timestamped phase log is evidence on every run,
+      # especially the failed ones: alive while it moves, stalled when
+      # its last mark stops. The gauntlet stays a single step — splitting
+      # it would change what runs (separate invocations), so the phases
+      # are visible in the log instead of in the step list.
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: gauntlet-log
+        path: gauntlet.log
+        if-no-files-found: ignore
     - name: Build with Gradle
       run: ./gradlew assembleDevDebug
     - name: Upload debug APK

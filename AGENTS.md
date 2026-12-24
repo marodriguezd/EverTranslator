@@ -17,6 +17,8 @@ Toda regla mecanizable vive como mecanismo y este manual solo la referencia. Lo 
 
 CI (`.github/workflows/ci.yml`) ejecuta el mismo `./gauntlet.sh` en cada PR y push a `master`; si una puerta falla, no hay build.
 
+El guantelete deja un `gauntlet.log` con marcas de tiempo por fase (inicio y fin de cada puerta) en el worktree, y CI lo sube como artefacto en cada corrida, pase o falle: un proceso largo nunca es una caja negra — vivo si el log se mueve, colgado si su última marca se para (estándar de flota, 24 dic 2026). El comando único, el orden y el veredicto no cambian: es solo visibilidad.
+
 ## Reglas con mecanismo (guardarraíles en `main/src/test/java/com/marodriguezd/evertranslator/guardrails/GuardrailsTest.kt`)
 
 - **Identidad estándar:** `applicationId` y namespace `com.marodriguezd.evertranslator` (dev: `…_debug`); paquetes Kotlin bajo ese prefijo. → guardarraíl «identity is the maintainer standard» y «no source file uses the upstream package».
