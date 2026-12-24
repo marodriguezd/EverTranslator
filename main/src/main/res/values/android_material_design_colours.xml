@@ -15,8 +15,6 @@
     <!-- indigo -->
 
     <!--blue-->
-    <color name="md_blue_400">#42A5F5</color>
-    <color name="md_blue_800">#1565C0</color>
 
     <!-- light blue-->
 
@@ -41,8 +39,6 @@
     <!--brown -->
 
     <!--grey-->
-    <color name="md_grey_400">#bdbdbd</color>
-    <color name="md_grey_500">#9E9E9E</color>
     <color name="md_grey_700">#616161</color>
 
     <!--blue grey-->
