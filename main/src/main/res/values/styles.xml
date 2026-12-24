@@ -14,20 +14,69 @@
         <item name="cornerSize">20dp</item>
     </style>
 
+    <!-- Button is sized under half of the 40dp MaterialButton height;
+         Tile serves the 28-32dp icon tiles. Both land here, with the
+         native-button piece that first consumes them. -->
+    <style name="ShapeAppearance.EverTranslator.Button" parent="ShapeAppearance.MaterialComponents">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="ShapeAppearance.EverTranslator.Tile" parent="ShapeAppearance.MaterialComponents">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
 
 
-    <style name="MainBar_Buttons">
+
+    <!-- Native buttons (visual finesse piece 2): MaterialButton variants
+         carrying the house Tile/Button shapes, replacing the hand-styled
+         ImageButtons and their Material-1 color state lists (md_blue
+         tiles). IconTile is the filled tonal icon tile of the floating
+         bar; IconTileSmall is its 28dp variant for the search strip;
+         IconBare is the result panel's borderless icon row — its icons
+         keep their own state-list fill, so no iconTint is imposed;
+         Button.Text is the borderless text button of the dialogs. -->
+    <style name="Widget.EverTranslator.Button.IconTile" parent="Widget.Material3.Button.IconButton.Filled.Tonal">
+        <item name="shapeAppearance">@style/ShapeAppearance.EverTranslator.Tile</item>
         <item name="android:layout_width">32dp</item>
         <item name="android:layout_height">32dp</item>
         <item name="android:layout_marginStart">4dp</item>
-        <item name="android:background">@drawable/bg_floating_bar_btn</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconSize">20dp</item>
     </style>
 
-    <style name="resultPanel_button">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
+    <style name="Widget.EverTranslator.Button.IconTileSmall" parent="Widget.EverTranslator.Button.IconTile">
+        <item name="android:layout_width">28dp</item>
+        <item name="android:layout_height">28dp</item>
+        <item name="android:layout_marginStart">0dp</item>
+        <item name="iconSize">18dp</item>
+    </style>
+
+    <style name="Widget.EverTranslator.Button.IconBare" parent="Widget.Material3.Button.IconButton">
+        <item name="shapeAppearance">@style/ShapeAppearance.EverTranslator.Tile</item>
+        <item name="android:layout_width">32dp</item>
+        <item name="android:layout_height">32dp</item>
         <item name="android:layout_marginStart">4dp</item>
-        <item name="android:background">@null</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconSize">24dp</item>
+        <item name="iconTint">@null</item>
+    </style>
+
+    <style name="Widget.EverTranslator.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="shapeAppearance">@style/ShapeAppearance.EverTranslator.Button</item>
     </style>
 
     <style name="helpPage" />
@@ -48,11 +97,5 @@
         <item name="android:adjustViewBounds">true</item>
     </style>
 
-    <style name="TextInfoSearch" />
 
-    <style name="TextInfoSearch.Button">
-        <item name="android:layout_width">28dp</item>
-        <item name="android:layout_height">28dp</item>
-        <item name="android:background">@drawable/bg_text_info_search_btn</item>
-    </style>
 </resources>

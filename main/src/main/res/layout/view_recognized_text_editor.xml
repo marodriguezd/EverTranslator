@@ -63,34 +63,24 @@
         tools:text="test\nLine2"
         android:autofillHints="" />
 
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/cancel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="8dp"
-        android:background="@null"
-        android:foreground="?selectableItemBackground"
-        android:minWidth="64dp"
-        android:padding="8dp"
-        android:text="@android:string/cancel"
-        android:textColor="@color/borderlessButtonText"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/ok"
-        tools:targetApi="m" />
+    <com.google.android.material.button.MaterialButton
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/cancel"
+                android:layout_marginEnd="8dp"
+                android:text="@android:string/cancel"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/ok"
+                style="@style/Widget.EverTranslator.Button.Text" />
 
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/ok"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="8dp"
-        android:background="@null"
-        android:foreground="?selectableItemBackground"
-        android:minWidth="64dp"
-        android:padding="8dp"
-        android:text="@android:string/ok"
-        android:textColor="@color/borderlessButtonText"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        tools:targetApi="m" />
+    <com.google.android.material.button.MaterialButton
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/ok"
+                android:layout_marginEnd="8dp"
+                android:text="@android:string/ok"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                style="@style/Widget.EverTranslator.Button.Text" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

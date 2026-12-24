@@ -26,52 +26,49 @@
             android:textAppearance="@style/TextAppearance.AppCompat.Small"
             android:textStyle="bold" />
 
-        <ImageButton
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/bt_readOutOCRText"
-            style="@style/resultPanel_button"
+            style="@style/Widget.EverTranslator.Button.IconBare"
             android:contentDescription="TODO"
-            android:src="@drawable/ic_play"
+            app:icon="@drawable/ic_play"
             android:visibility="gone" />
 
-        <CheckBox
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/textSelectable"
-            style="@style/resultPanel_button"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:background="@drawable/ic_text_search"
-            android:backgroundTint="@color/icon_result_panel_checkable"
-            android:button="@null"
-            android:contentDescription="TODO" />
+            style="@style/Widget.EverTranslator.Button.IconTile"
+            android:checkable="true"
+            android:contentDescription="TODO"
+            app:icon="@drawable/ic_text_search" />
 
-        <ImageButton
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/bt_editOCRText"
-            style="@style/resultPanel_button"
+            style="@style/Widget.EverTranslator.Button.IconBare"
             android:contentDescription="TODO"
-            android:src="@drawable/ic_square_edit_outline" />
+            app:icon="@drawable/ic_square_edit_outline" />
 
-        <ImageButton
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/bt_copyOCRText"
-            style="@style/resultPanel_button"
+            style="@style/Widget.EverTranslator.Button.IconBare"
             android:contentDescription="TODO"
-            android:src="@drawable/ic_copy" />
+            app:icon="@drawable/ic_copy" />
 
-        <ImageButton
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/bt_adjust_font_size"
-            style="@style/resultPanel_button"
+            style="@style/Widget.EverTranslator.Button.IconBare"
             android:contentDescription="TODO"
-            android:src="@drawable/ic_font_size" />
+            app:icon="@drawable/ic_font_size" />
 
-        <ImageButton
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/bt_translateOCRTextWithGoogleTranslate"
-            style="@style/resultPanel_button"
+            style="@style/Widget.EverTranslator.Button.IconBare"
             android:contentDescription="TODO"
-            android:src="@drawable/ic_google_translate" />
+            app:icon="@drawable/ic_google_translate" />
 
-        <ImageButton
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/bt_shareOCRText"
-            style="@style/resultPanel_button"
+            style="@style/Widget.EverTranslator.Button.IconBare"
             android:contentDescription="TODO"
-            android:src="@drawable/ic_export" />
+            app:icon="@drawable/ic_export" />
 
     </LinearLayout>
 
@@ -138,24 +135,24 @@
             android:textAppearance="@style/TextAppearance.AppCompat.Small"
             android:textStyle="bold" />
 
-        <ImageButton
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/bt_readOutTranslatedText"
-            style="@style/resultPanel_button"
+            style="@style/Widget.EverTranslator.Button.IconBare"
             android:contentDescription="TODO"
-            android:src="@drawable/ic_play"
+            app:icon="@drawable/ic_play"
             android:visibility="gone" />
 
-        <ImageButton
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/bt_copyTranslatedText"
-            style="@style/resultPanel_button"
+            style="@style/Widget.EverTranslator.Button.IconBare"
             android:contentDescription="TODO"
-            android:src="@drawable/ic_copy" />
+            app:icon="@drawable/ic_copy" />
 
-        <ImageButton
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/bt_translateTranslatedTextWithGoogleTranslate"
-            style="@style/resultPanel_button"
+            style="@style/Widget.EverTranslator.Button.IconBare"
             android:contentDescription="TODO"
-            android:src="@drawable/ic_google_translate" />
+            app:icon="@drawable/ic_google_translate" />
 
     </LinearLayout>
 

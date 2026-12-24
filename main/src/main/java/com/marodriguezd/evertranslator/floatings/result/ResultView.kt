@@ -208,7 +208,7 @@ class ResultView(context: Context) : FloatingView(context) {
                 .attachToScreen()
         }
 
-        textSelectable.setOnCheckedChangeListener { _, checked ->
+        textSelectable.addOnCheckedChangeListener { _, checked ->
             viewModel.onTextSelectableChecked(checked)
         }
         tvWordBreakOcrText.onWordClicked = { word ->

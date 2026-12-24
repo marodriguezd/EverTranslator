@@ -53,47 +53,35 @@
 
             </LinearLayout>
 
-            <ImageButton
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/bt_select"
-                style="@style/MainBar_Buttons"
-                android:src="@drawable/ic_selection"
+                style="@style/Widget.EverTranslator.Button.IconTile"
                 android:visibility="gone"
+                app:icon="@drawable/ic_selection"
                 tools:visibility="visible"
                 android:contentDescription="TODO" />
 
-            <!--            <ImageButton-->
-            <!--                android:id="@+id/bt_ocrOnly"-->
-            <!--                style="@style/MainBar_Buttons"-->
-            <!--                android:src="@drawable/ic_ocr_only"-->
-            <!--                android:visibility="gone"-->
-            <!--                tools:visibility="visible" />-->
 
-
-            <ImageButton
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/bt_translate"
-                style="@style/MainBar_Buttons"
-                android:src="@drawable/ic_translate"
+                style="@style/Widget.EverTranslator.Button.IconTile"
                 android:visibility="gone"
+                app:icon="@drawable/ic_translate"
                 tools:visibility="visible"
                 android:contentDescription="TODO" />
 
-            <ImageButton
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/bt_close"
-                style="@style/MainBar_Buttons"
-                android:src="@drawable/ic_close"
+                style="@style/Widget.EverTranslator.Button.IconTile"
                 android:visibility="gone"
+                app:icon="@drawable/ic_close"
                 tools:visibility="visible"
                 android:contentDescription="TODO" />
 
-            <androidx.appcompat.widget.AppCompatImageView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/bt_menu"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_marginStart="4dp"
-                android:background="@drawable/bg_floating_bar_menu"
-                android:padding="2dp"
-                android:src="@drawable/ic_menu_move"
-                android:tint="@color/foreground" />
+                style="@style/Widget.EverTranslator.Button.IconTile"
+                app:icon="@drawable/ic_menu_move" />
         </LinearLayout>
 
     </com.google.android.material.card.MaterialCardView>
