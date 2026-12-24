@@ -94,19 +94,21 @@
                 app:layout_constraintStart_toEndOf="@id/line_centerVertical"
                 app:layout_constraintTop_toBottomOf="@id/tv_labelTranslationLangTitle" />
 
-            <TextView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/tv_translationProvider"
+                style="@style/Widget.EverTranslator.Button.Selector"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_spinner"
-                android:foreground="?selectableItemBackgroundBorderless"
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="2dp"
+                app:icon="@drawable/ic_arrow_drop_down"
+                app:iconGravity="end"
+                app:iconPadding="2dp"
+                app:iconSize="16dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/line_centerVertical"
                 app:layout_constraintTop_toBottomOf="@id/tv_labelTranslationProvider"
-                tools:text="@string/translation_provider_google_ml_kit"
-                tools:targetApi="m" />
+                tools:text="@string/translation_provider_google_ml_kit" />
 
             <TextView
                 android:id="@+id/tv_labelTranslationLang"

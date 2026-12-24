@@ -285,8 +285,7 @@ class GuardrailsTest {
             // Container frame of the search WebView: not clickable; its
             // radius and stroke carry the Tile token value and the outline
             // role (piece 3). A frame, not a button background.
-            "bg_web_view.xml",
-            "bg_spinner.xml" // piece 4: native language selector
+            "bg_web_view.xml"
         )
         val drawableDir = File(repoRoot, "main/src/main/res/drawable")
         val cornered = drawableDir.listFiles().orEmpty()

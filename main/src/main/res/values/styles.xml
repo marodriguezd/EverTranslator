@@ -79,6 +79,23 @@
         <item name="shapeAppearance">@style/ShapeAppearance.EverTranslator.Button</item>
     </style>
 
+    <!-- The language/provider selector (visual finesse piece 4, decision
+         D5): an outlined MaterialButton with the Tile shape and a drop-down
+         caret, replacing the hand-drawn fake spinner (bg_spinner.xml). The
+         caret keeps its own fill (iconTint unset); the label keeps the
+         on-surface color instead of the outlined variant's primary. -->
+    <style name="Widget.EverTranslator.Button.Selector" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="shapeAppearance">@style/ShapeAppearance.EverTranslator.Tile</item>
+        <item name="backgroundTint">@color/m3_surface_container_low</item>
+        <item name="android:textColor">@color/m3_on_surface</item>
+        <item name="iconTint">@null</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
     <style name="helpPage" />
 
     <style name="helpPage.stepText">
