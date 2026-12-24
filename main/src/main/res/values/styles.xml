@@ -14,6 +14,19 @@
         <item name="cornerSize">20dp</item>
     </style>
 
+    <!-- Button is sized under half of the 40dp MaterialButton height;
+         Tile serves the 28-32dp icon tiles. Both land here, with the
+         native-button piece that first consumes them. -->
+    <style name="ShapeAppearance.EverTranslator.Button" parent="ShapeAppearance.MaterialComponents">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="ShapeAppearance.EverTranslator.Tile" parent="ShapeAppearance.MaterialComponents">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+
 
 
     <!-- Native buttons (visual finesse piece 2): MaterialButton variants
