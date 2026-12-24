@@ -50,6 +50,16 @@ Decisiones fijadas de la pieza (21 dic 2026):
 - **Jetifier desactivado** en `gradle.properties`: la app es AndroidX completa y el Jetifier de AGP 8.1 no parsea los class files actuales de las dependencias de test (BouncyCastle de Robolectric).
 - En local, Robolectric necesita sus android-all sembrados en `~/.m2` (su descargador no atraviesa el proxy de esta máquina); en CI descarga normal. → entorno, no proyecto.
 
+## Sistema visual de la casa (finura visual, 23 dic 2026)
+
+La app no usa Compose: el sistema visual vive en recursos y temas, y es el de la flota (Verdigrís de Mountain) sobre Material Components 1.11 (decisión D1: no se sube a 1.14; eso sería una decisión de toolchain aparte).
+
+- **Color:** los roles M3 de los `colors.xml` (claro y noche) de la pasada Verdigrís; los alias legados (`background`, `foreground`, `foregroundSecond`) apuntan a roles, nunca a hex nuevos sueltos. El neón de upstream está retirado: la selección de pantalla y las cajas de OCR pintan con los roles (primario/secundario/terciario con los alphas de siempre).
+- **Forma:** tokens `ShapeAppearance.EverTranslator.*` (Card 20dp, Button 16dp, Tile 10dp) sobre los componentes nativos. Regla de la cápsula: un clicable no lleva radio ≥ mitad de su altura salvo elemento visual único. Los `<shape>` con esquinas dibujados a mano están prohibidos para clicables → guardarraíl «clickable corners come from shape appearances, not hand-drawn shapes»; la única excepción viva es `bg_web_view.xml`, marco de contenedor (no clicable) con el radio Tile y el rol outline.
+- **Componentes:** todo botón es un MaterialButton nativo (variantes de la casa en `styles.xml`: `Widget.EverTranslator.Button.*`); indicadores `CircularProgressIndicator`/`LinearProgressIndicator`; interruptores `SwitchPreferenceCompat`; el selector de idioma/proveedor es un botón con caret, no un spinner fingido.
+- **Cristal:** `FloatingView.applyGlass()` — blur real de ventana (API 31+) + tinte `glass_panel` en la barra flotante y el panel de resultado; por debajo de 31, opaco. Tinte sin blur = defecto. → solo disciplina (la verificación es en dispositivo).
+- **Tipografía:** Inter (cuerpo; familia base del tema) y Syne (titulares reales: `TextAppearance.EverTranslator.Headline`), TTF completos empaquetados (instancias estáticas de las fuentes variables de google/fonts), licencias OFL 1.1 en `assets/licenses/`.
+
 ## Flujo y releases
 
 - Todo cambio entra por rama y PR; subir la rama y abrir la PR no requiere permiso. **Fusionar y borrar la rama se acuerda con Miguel en cada caso**, aunque la CI esté en verde. → solo disciplina.

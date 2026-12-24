@@ -1,6 +1,10 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme (Material Design 3). -->
     <style name="Theme.EverTranslator" parent="Theme.Material3.DayNight">
+        <!-- Base typeface: Inter (piece 7, decision D4). -->
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+
         <!-- Primary brand color. -->
         <item name="colorPrimary">@color/m3_primary</item>
         <item name="colorOnPrimary">@color/m3_on_primary</item>
