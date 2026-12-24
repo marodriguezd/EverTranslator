@@ -9,7 +9,7 @@ import androidx.preference.EditTextPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SeekBarPreference
-import androidx.preference.SwitchPreference
+import androidx.preference.SwitchPreferenceCompat
 import com.marodriguezd.evertranslator.R
 import com.marodriguezd.evertranslator.utils.Toaster
 import com.marodriguezd.evertranslator.utils.Utils
@@ -22,7 +22,7 @@ class SettingFragment : PreferenceFragmentCompat() {
     private val myMemoryEmail: EditTextPreference?
         get() = findPreference(SettingManager.PREF_MYMEMORY_EMAIL)
 
-    private val keepMediaProjectionResources: SwitchPreference?
+    private val keepMediaProjectionResources: SwitchPreferenceCompat?
         get() = findPreference(SettingManager.PREF_KEEP_MEDIA_PROJECTION_RESOURCES)
 
     private val continuousIntervalPreference: SeekBarPreference?

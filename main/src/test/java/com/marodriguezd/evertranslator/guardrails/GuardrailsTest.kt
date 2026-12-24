@@ -278,12 +278,14 @@ class GuardrailsTest {
     fun `clickable corners come from shape appearances, not hand-drawn shapes`() {
         // Visual finesse pass, decision D1 (23 Dec 2026): clickable corners
         // are ShapeAppearance tokens (ShapeAppearance.EverTranslator.*).
-        // Hand-drawn <shape> drawables with corners are legacy; the ones
-        // below are scheduled for removal by the named finesse pieces, and
-        // the list must shrink with them — no new cornered shape drawable
-        // may appear, and stale entries must leave the list.
-        val legacyCorneredShapes = setOf(
-            "bg_web_view.xml", // piece 3: container frame, radius/stroke move to tokens
+        // Hand-drawn <shape> drawables with corners survive only as the
+        // named exceptions below — no new cornered shape drawable may
+        // appear, and an exception that disappears must leave the list.
+        val allowedCorneredShapes = setOf(
+            // Container frame of the search WebView: not clickable; its
+            // radius and stroke carry the Tile token value and the outline
+            // role (piece 3). A frame, not a button background.
+            "bg_web_view.xml",
             "bg_spinner.xml" // piece 4: native language selector
         )
         val drawableDir = File(repoRoot, "main/src/main/res/drawable")
@@ -293,9 +295,9 @@ class GuardrailsTest {
             .map { it.name }
             .toSet()
         assertTrue(
-            "cornered shape drawables must be exactly the legacy set; " +
-                "found: $cornered, legacy: $legacyCorneredShapes",
-            cornered == legacyCorneredShapes
+            "cornered shape drawables must be exactly the allowed set; " +
+                "found: $cornered, allowed: $allowedCorneredShapes",
+            cornered == allowedCorneredShapes
         )
     }
 

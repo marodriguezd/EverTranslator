@@ -58,14 +58,12 @@
                 tools:text="Message"
                 tools:visibility="visible" />
 
-            <ProgressBar
+            <com.google.android.material.progressindicator.LinearProgressIndicator
                 android:id="@+id/progress_download"
-                style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="24dp"
                 android:layout_marginTop="16dp"
-                android:max="100"
                 android:visibility="gone"
                 app:layout_constraintBottom_toTopOf="@id/view_contentViewWrapper"
                 app:layout_constraintEnd_toEndOf="parent"

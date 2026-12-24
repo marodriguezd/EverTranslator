@@ -5,9 +5,9 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.Button
 import android.widget.FrameLayout
-import android.widget.ProgressBar
 import android.widget.TextView
 import kotlinx.coroutines.suspendCancellableCoroutine
+import com.google.android.material.progressindicator.LinearProgressIndicator
 import com.marodriguezd.evertranslator.R
 import com.marodriguezd.evertranslator.floatings.base.FloatingView
 import com.marodriguezd.evertranslator.utils.clickOnce
@@ -27,7 +27,8 @@ open class DialogView(context: Context) :
     private val viewRoot: View = rootView.findViewById(R.id.viewRoot)
     private val tvTitle: TextView = rootView.findViewById(R.id.tv_title)
     private val tvMessage: TextView = rootView.findViewById(R.id.tv_message)
-    private val progressDownload: ProgressBar = rootView.findViewById(R.id.progress_download)
+    private val progressDownload: LinearProgressIndicator =
+        rootView.findViewById(R.id.progress_download)
     private val viewContentViewWrapper: FrameLayout =
         rootView.findViewById(R.id.view_contentViewWrapper)
     private val btOk: Button = rootView.findViewById(R.id.bt_ok)

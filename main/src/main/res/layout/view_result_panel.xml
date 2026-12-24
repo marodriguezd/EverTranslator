@@ -82,12 +82,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/wrapper_ocrButtons">
 
-        <ProgressBar
+        <com.google.android.material.progressindicator.CircularProgressIndicator
             android:id="@+id/pb_ocrOperating"
-            style="?android:attr/progressBarStyleSmall"
             android:layout_width="20dp"
             android:layout_height="20dp"
+            android:indeterminate="true"
             android:visibility="gone"
+            app:indicatorSize="20dp"
+            app:trackThickness="2dp"
             tools:visibility="visible" />
 
         <ScrollView
@@ -166,12 +168,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/wrapper_translatedButtons">
 
-        <ProgressBar
+        <com.google.android.material.progressindicator.CircularProgressIndicator
             android:id="@+id/pb_translationOperating"
-            style="?android:attr/progressBarStyleSmall"
             android:layout_width="20dp"
             android:layout_height="20dp"
+            android:indeterminate="true"
             android:visibility="gone"
+            app:indicatorSize="20dp"
+            app:trackThickness="2dp"
             tools:visibility="visible" />
 
         <TextView
