@@ -5,24 +5,16 @@
          stay on Material Components 1.11 and apply the house corners as
          ShapeAppearance tokens on the native components). The capsule rule:
          no clickable may reach a corner radius of half its height or more.
-         Card is the island radius of the floating panels; Button is sized
-         under half of the 40dp MaterialButton height; Tile serves the
-         28-32dp icon tiles. Hand-drawn corner shapes for clickables are
+         Card is the island radius of the floating panels (the Button and
+         Tile tokens arrive with their first consumers, the native-button
+         piece). Hand-drawn corner shapes for clickables are
          being retired piece by piece (guardrail in GuardrailsTest). -->
     <style name="ShapeAppearance.EverTranslator.Card" parent="ShapeAppearance.MaterialComponents">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">20dp</item>
     </style>
 
-    <style name="ShapeAppearance.EverTranslator.Button" parent="ShapeAppearance.MaterialComponents">
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">16dp</item>
-    </style>
 
-    <style name="ShapeAppearance.EverTranslator.Tile" parent="ShapeAppearance.MaterialComponents">
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">10dp</item>
-    </style>
 
     <style name="MainBar_Buttons">
         <item name="android:layout_width">32dp</item>
