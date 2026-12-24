@@ -78,6 +78,7 @@ class ResultView(context: Context) : FloatingView(context) {
 
     init {
         binding.resultPanel.setViews()
+        applyGlass(binding.viewResultWindow)
         applyTranslationOnlyMode()
     }
 

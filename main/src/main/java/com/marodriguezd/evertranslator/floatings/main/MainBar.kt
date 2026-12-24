@@ -62,6 +62,7 @@ class MainBar(context: Context) : MovableFloatingView(context) {
 
     init {
         binding.setViews()
+        applyGlass(binding.card)
         setDragView(binding.btMenu)
     }
 
