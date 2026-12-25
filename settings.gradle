@@ -2,4 +2,3 @@ plugins {
 }
 
 include ':main'
-// include ':deprecated'
