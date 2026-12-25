@@ -267,71 +267,7 @@ object FloatingStateManager {
                 val translationResult = translator
                     .translate(recognitionResult.result, recognitionResult.langCode)
 
-                when (translationResult) {
-                    TranslationResult.OuterTranslatorLaunched -> {
-                        EventLog.logTranslationTextFinished(translator)
-                        backToIdle()
-                    }
-
-                    is TranslationResult.SourceLangNotSupport -> {
-                        EventLog.logTranslationSourceLangNotSupport(
-                            translator, recognitionResult.langCode,
-                        )
-                        showResult(
-                            Result.SourceLangNotSupport(
-                                ocrText = recognitionResult.result,
-                                boundingBoxes = recognitionResult.boundingBoxes,
-                                providerType = translationResult.type,
-                            )
-                        )
-                    }
-
-                    TranslationResult.OCROnlyResult -> {
-                        EventLog.logTranslationTextFinished(translator)
-                        showResult(
-                            Result.OCROnly(
-                                ocrText = recognitionResult.result,
-                                boundingBoxes = recognitionResult.boundingBoxes,
-                            )
-                        )
-                    }
-
-                    is TranslationResult.TranslatedResult -> {
-                        EventLog.logTranslationTextFinished(translator)
-                        showResult(
-                            Result.Translated(
-                                ocrText = recognitionResult.result,
-                                boundingBoxes = recognitionResult.boundingBoxes,
-                                translatedText = translationResult.result,
-                                providerType = translationResult.type,
-                            )
-                        )
-                    }
-
-                    is TranslationResult.TranslationFailed -> {
-                        EventLog.logTranslationTextFailed(translator)
-                        val error = translationResult.error
-
-                        if (error is MicrosoftAzureTranslator.Error) {
-                            EventLog.logMicrosoftTranslationError(error)
-                        }
-
-                        if (isContinuousModeRunning) {
-                            logger.warn("Continuous translation pass failed, retrying on next tick: ${error.message}", t = error)
-                            changeState(State.ResultDisplaying)
-                        } else {
-                            if (error is IOException) {
-                                showError(context.getString(R.string.error_can_not_connect_to_translation_server))
-                            } else {
-                                EventLog.logException(error)
-                                showError(
-                                    error.localizedMessage
-                                        ?: context.getString(R.string.error_unknown)
-                                )
-                            }
-                        }
-                    }
-                }
+                onTranslationResult(translator, recognitionResult, translationResult)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -344,6 +280,78 @@ object FloatingStateManager {
                 }
             }
         }
+
+    private fun onTranslationResult(
+        translator: Translator,
+        recognitionResult: RecognitionResult,
+        translationResult: TranslationResult,
+    ) {
+        when (translationResult) {
+            TranslationResult.OuterTranslatorLaunched -> {
+                EventLog.logTranslationTextFinished(translator)
+                backToIdle()
+            }
+
+            is TranslationResult.SourceLangNotSupport -> {
+                EventLog.logTranslationSourceLangNotSupport(
+                    translator, recognitionResult.langCode,
+                )
+                showResult(
+                    Result.SourceLangNotSupport(
+                        ocrText = recognitionResult.result,
+                        boundingBoxes = recognitionResult.boundingBoxes,
+                        providerType = translationResult.type,
+                    )
+                )
+            }
+
+            TranslationResult.OCROnlyResult -> {
+                EventLog.logTranslationTextFinished(translator)
+                showResult(
+                    Result.OCROnly(
+                        ocrText = recognitionResult.result,
+                        boundingBoxes = recognitionResult.boundingBoxes,
+                    )
+                )
+            }
+
+            is TranslationResult.TranslatedResult -> {
+                EventLog.logTranslationTextFinished(translator)
+                showResult(
+                    Result.Translated(
+                        ocrText = recognitionResult.result,
+                        boundingBoxes = recognitionResult.boundingBoxes,
+                        translatedText = translationResult.result,
+                        providerType = translationResult.type,
+                    )
+                )
+            }
+
+            is TranslationResult.TranslationFailed -> {
+                EventLog.logTranslationTextFailed(translator)
+                val error = translationResult.error
+
+                if (error is MicrosoftAzureTranslator.Error) {
+                    EventLog.logMicrosoftTranslationError(error)
+                }
+
+                if (isContinuousModeRunning) {
+                    logger.warn("Continuous translation pass failed, retrying on next tick: ${error.message}", t = error)
+                    changeState(State.ResultDisplaying)
+                } else {
+                    if (error is IOException) {
+                        showError(context.getString(R.string.error_can_not_connect_to_translation_server))
+                    } else {
+                        EventLog.logException(error)
+                        showError(
+                            error.localizedMessage
+                                ?: context.getString(R.string.error_unknown)
+                        )
+                    }
+                }
+            }
+        }
+    }
 
     private fun showResult(result: Result) =
         stateIn(State.TextTranslating::class) {
@@ -396,54 +404,8 @@ object FloatingStateManager {
     }
 
     private suspend fun runContinuousPass(parent: Rect, selected: Rect) {
-        // The result panel and the main bar float ON TOP of the captured area. If they
-        // stay visible the screenshot contains our own overlay and the OCR feeds on its
-        // own output, producing garbage that compounds on every pass. Hide them first.
-        resultView.setHiddenForCapture(true)
-        mainBar.setHiddenForCapture(true)
-
-        // Give the window manager a frame to actually remove them from the screen.
-        delay(HIDE_OVERLAY_DELAY_MS)
-
-        val bitmap = try {
-            ScreenExtractor.extractBitmapFromScreen(parentRect = parent, cropRect = selected)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            // A transient capture failure should not kill the loop.
-            logger.warn(t = e)
-            return
-        } finally {
-            resultView.setHiddenForCapture(false)
-            mainBar.setHiddenForCapture(false)
-        }
-
-        val result = try {
-            val recognizer = TextRecognizer.getRecognizer(selectedOCRProvider)
-            var recognized = withContext(Dispatchers.Default) {
-                recognizer.recognize(
-                    TextRecognizer.getLanguage(selectedOCRLang, selectedOCRProvider)
-                        ?: throw IllegalStateException(
-                            "OCR language $selectedOCRLang is not available for " +
-                                "provider $selectedOCRProvider"
-                        ),
-                    bitmap,
-                )
-            }
-            if (SettingManager.removeSpacesInCJK) {
-                val cjkLang = arrayOf("zh", "ja", "ko")
-                if (cjkLang.contains(selectedOCRLang.value.split("-").getOrNull(0))) {
-                    recognized = recognized.copy(result = recognized.result.replace(" ", ""))
-                }
-            }
-            recognized
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            logger.warn(t = e)
-            bitmap.setReusable()
-            return
-        }
+        val bitmap = captureForContinuousPass(parent, selected) ?: return
+        val result = recognizeForContinuousPass(bitmap) ?: return
 
         val newText = result.result.normalizeForComparison()
 
@@ -472,6 +434,60 @@ object FloatingStateManager {
         resultView.textRecognized(result, parent, selected, bitmap)
         startTranslation(result)
     }
+
+    // The result panel and the main bar float ON TOP of the captured area. If they
+    // stay visible the screenshot contains our own overlay and the OCR feeds on its
+    // own output, producing garbage that compounds on every pass. Hide them first,
+    // capture, and put them back whatever happens. Null on a transient capture
+    // failure, which must not kill the loop.
+    private suspend fun captureForContinuousPass(parent: Rect, selected: Rect): Bitmap? {
+        resultView.setHiddenForCapture(true)
+        mainBar.setHiddenForCapture(true)
+
+        // Give the window manager a frame to actually remove them from the screen.
+        delay(HIDE_OVERLAY_DELAY_MS)
+
+        return try {
+            ScreenExtractor.extractBitmapFromScreen(parentRect = parent, cropRect = selected)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logger.warn(t = e)
+            null
+        } finally {
+            resultView.setHiddenForCapture(false)
+            mainBar.setHiddenForCapture(false)
+        }
+    }
+
+    // Null when recognition fails; the failed frame goes back to the reuse pool.
+    private suspend fun recognizeForContinuousPass(bitmap: Bitmap): RecognitionResult? =
+        try {
+            val recognizer = TextRecognizer.getRecognizer(selectedOCRProvider)
+            var recognized = withContext(Dispatchers.Default) {
+                recognizer.recognize(
+                    TextRecognizer.getLanguage(selectedOCRLang, selectedOCRProvider)
+                        ?: throw IllegalStateException(
+                            "OCR language $selectedOCRLang is not available for " +
+                                "provider $selectedOCRProvider"
+                        ),
+                    bitmap,
+                )
+            }
+            if (SettingManager.removeSpacesInCJK) {
+                val cjkLang = arrayOf("zh", "ja", "ko")
+                if (cjkLang.contains(selectedOCRLang.value.split("-").getOrNull(0))) {
+                    recognized = recognized.copy(result = recognized.result.replace(" ", ""))
+                }
+            }
+            recognized
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logger.warn(t = e)
+            bitmap.setReusable()
+            null
+        }
 
     /**
      * Normalizes OCR output before comparing two passes: collapses whitespace so that

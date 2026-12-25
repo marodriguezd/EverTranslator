@@ -132,6 +132,11 @@ class ResultView(context: Context) : FloatingView(context) {
     }
 
     private fun ViewResultPanelBinding.setViews() {
+        observeViewModel()
+        wireActions()
+    }
+
+    private fun ViewResultPanelBinding.observeViewModel() {
         viewModel.displayOCROperationProgress.observe(lifecycleOwner) {
             pbOcrOperating.showOrHide(it)
         }
@@ -208,7 +213,9 @@ class ResultView(context: Context) : FloatingView(context) {
             TextInfoSearchView(context, it.text, it.sourceLang, it.targetLang)
                 .attachToScreen()
         }
+    }
 
+    private fun ViewResultPanelBinding.wireActions() {
         textSelectable.addOnCheckedChangeListener { _, checked ->
             viewModel.onTextSelectableChecked(checked)
         }
