@@ -9,7 +9,7 @@ import retrofit2.http.Headers
 import retrofit2.http.POST
 import retrofit2.http.Query
 
-interface MicrosoftAzureAPIService {
+internal interface MicrosoftAzureAPIService {
     @Headers(
         "Content-Type: application/json",
     )
@@ -32,7 +32,7 @@ data class TranslateRequest(
 }
 
 @Keep
-data class TranslateResponse(
+internal data class TranslateResponse(
     @Json(name = "detectedLanguage")
     val detectedLanguage: DetectedLanguage,
     @Json(name = "translations")
@@ -40,7 +40,7 @@ data class TranslateResponse(
 )
 
 @Keep
-data class DetectedLanguage(
+internal data class DetectedLanguage(
     @Json(name = "language")
     val language: String,
     @Json(name = "score")
