@@ -10,7 +10,6 @@ object Constants {
     const val DEFAULT_OCR_LANG = "en"
     const val DEFAULT_TRANSLATION_LANG = "en"
 
-    const val PATH_SCREENSHOT: String = "screenshot"
     const val TIMEOUT_EXTRACT_SCREEN = 5
     const val EXTRACT_SCREEN_MAX_RETRY = 10
 

@@ -74,13 +74,6 @@ object UIUtils {
         ).toInt()
     }
 
-    fun spToPx(sp: Float): Int {
-        return TypedValue.applyDimension(
-            TypedValue.COMPLEX_UNIT_SP,
-            sp,
-            context.resources.displayMetrics
-        ).toInt()
-    }
 
     fun countViewPosition(
         anchorRect: Rect, parentRect: Rect,

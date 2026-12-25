@@ -71,14 +71,6 @@ open class DialogView(context: Context) :
         progressDownload.visibility = View.VISIBLE
     }
 
-    fun hideDownloadProgress() {
-        progressDownload.visibility = View.GONE
-    }
-
-    fun postDownloadProgress(progress: Int) {
-        rootView.post { setDownloadProgress(progress) }
-    }
-
     fun setMessageAndProgress(message: String, progress: Int) {
         rootView.post {
             setMessage(message)
