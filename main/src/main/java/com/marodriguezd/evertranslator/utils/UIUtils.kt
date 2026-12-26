@@ -74,7 +74,6 @@ object UIUtils {
         ).toInt()
     }
 
-
     fun countViewPosition(
         anchorRect: Rect, parentRect: Rect,
         itemWidth: Int, itemHeight: Int,
