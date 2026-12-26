@@ -6,7 +6,7 @@ import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Query
 
-interface MyMemoryAPIService {
+internal interface MyMemoryAPIService {
     @GET("https://api.mymemory.translated.net/get")
     suspend fun translate(
         @Query("langpair") langPair: String,
@@ -16,7 +16,7 @@ interface MyMemoryAPIService {
 }
 
 @Keep
-data class TranslateResponse(
+internal data class TranslateResponse(
     @Json(name = "responseData")
     val responseData: ResponseData,
     @Json(name = "quotaFinished")
@@ -36,7 +36,7 @@ data class TranslateResponse(
 }
 
 @Keep
-data class ResponseData(
+internal data class ResponseData(
     @Json(name = "translatedText")
     val translatedText: String,
     @Json(name = "match")
