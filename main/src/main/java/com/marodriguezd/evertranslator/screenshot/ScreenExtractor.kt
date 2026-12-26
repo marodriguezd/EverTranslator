@@ -178,7 +178,6 @@ object ScreenExtractor {
                     logger.debug("Create ImageReader")
                     imageReader =
                         ImageReader.newInstance(width, height, AppPref.imageReaderFormat, 2)
-                    imageReaderReady = false
                     this@ScreenExtractor.imageReader = imageReader
                 }
 
@@ -307,38 +306,39 @@ object ScreenExtractor {
         return cropped
     }
 
-    private var imageReaderReady = false
+    // The latest queued frame is tried first, unconditionally: on a static
+    // screen the virtual display produces no new frames, so waiting for the
+    // listener alone starves until the caller's timeout expires (verified on
+    // device, 26 Dec 2026: static content timed out 3/3, animated 2/2). The
+    // listener wait below stays as the fallback for an empty or black queue.
     private suspend fun ImageReader.awaitForBitmap(screenSize: Point): Bitmap? =
         suspendCancellableCoroutine {
-            if (imageReaderReady) {
-                logger.debug("reader is ready, acquireLatestImage directly")
-                val image = try {
-                    acquireLatestImage()
+            val image = try {
+                acquireLatestImage()
+            } catch (e: Exception) {
+                logger.warn("acquireLatestImage failed", t = e)
+                null
+            }
+            if (image != null) {
+                try {
+                    val bitmap = image.decodeBitmap(screenSize)
+                    if (!bitmap.isWholeBlack()) {
+                        logger.debug("Latest bitmap: $bitmap")
+                        it.resume(bitmap)
+                        return@suspendCancellableCoroutine
+                    }
+                    bitmap.setReusable()
                 } catch (e: Exception) {
-                    logger.warn("acquireLatestImage failed", t = e)
-                    null
-                }
-                if (image != null) {
+                    logger.warn("Error decoding bitmap from acquired image", t = e)
+                } finally {
                     try {
-                        val bitmap = image.decodeBitmap(screenSize)
-                        if (!bitmap.isWholeBlack()) {
-                            logger.debug("Latest bitmap: $bitmap")
-                            it.resume(bitmap)
-                            return@suspendCancellableCoroutine
-                        }
-                        bitmap.setReusable()
+                        image.close()
                     } catch (e: Exception) {
-                        logger.warn("Error decoding bitmap from acquired image", t = e)
-                    } finally {
-                        try {
-                            image.close()
-                        } catch (e: Exception) {
-                            logger.warn("Error closing image", t = e)
-                        }
+                        logger.warn("Error closing image", t = e)
                     }
                 }
-                logger.debug("acquireLatestImage returned null or wholeBlack, fallback to setOnImageAvailableListener")
             }
+            logger.debug("acquireLatestImage returned null or wholeBlack, fallback to setOnImageAvailableListener")
 
             logger.debug("suspendCancellableCoroutine: Started")
             var counter = 0
@@ -380,9 +380,6 @@ object ScreenExtractor {
                             if (resumed.getAndSet(true)) {
                                 bitmap.setReusable()
                                 return@launch
-                            }
-                            if (keepMediaProjection) {
-                                imageReaderReady = true
                             }
                             it.resume(bitmap)
                         } else {
