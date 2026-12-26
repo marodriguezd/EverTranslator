@@ -284,7 +284,7 @@ object FloatingStateManager {
     private fun onTranslationResult(
         translator: Translator,
         recognitionResult: RecognitionResult,
-        translationResult: TranslationResult,
+        translationResult: TranslationResult
     ) {
         when (translationResult) {
             TranslationResult.OuterTranslatorLaunched -> {
@@ -461,8 +461,8 @@ object FloatingStateManager {
     }
 
     // Null when recognition fails; the failed frame goes back to the reuse pool.
-    private suspend fun recognizeForContinuousPass(bitmap: Bitmap): RecognitionResult? =
-        try {
+    private suspend fun recognizeForContinuousPass(bitmap: Bitmap): RecognitionResult? {
+        return try {
             val recognizer = TextRecognizer.getRecognizer(selectedOCRProvider)
             var recognized = withContext(Dispatchers.Default) {
                 recognizer.recognize(
@@ -488,6 +488,7 @@ object FloatingStateManager {
             bitmap.setReusable()
             null
         }
+    }
 
     /**
      * Normalizes OCR output before comparing two passes: collapses whitespace so that
