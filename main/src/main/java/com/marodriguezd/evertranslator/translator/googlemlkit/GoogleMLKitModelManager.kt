@@ -4,6 +4,11 @@ import android.content.Context
 import com.google.mlkit.common.model.DownloadConditions
 import com.google.mlkit.common.model.RemoteModelManager
 import com.google.mlkit.nl.translate.TranslateRemoteModel
+import com.marodriguezd.evertranslator.R
+import com.marodriguezd.evertranslator.floatings.dialog.DialogView
+import com.marodriguezd.evertranslator.log.EventLog
+import com.marodriguezd.evertranslator.utils.Utils
+import com.marodriguezd.evertranslator.utils.firstPart
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.CancellationException
@@ -14,11 +19,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
-import com.marodriguezd.evertranslator.R
-import com.marodriguezd.evertranslator.floatings.dialog.DialogView
-import com.marodriguezd.evertranslator.log.EventLog
-import com.marodriguezd.evertranslator.utils.Utils
-import com.marodriguezd.evertranslator.utils.firstPart
 
 /**
  * Owns the ML Kit translation models for [GoogleMLKitTranslator]: checking
