@@ -255,9 +255,6 @@ dependencies {
     // Google MLKit - Text translate
     implementation 'com.google.mlkit:translate:17.0.3'
 
-    // Google MLKit - Identify Languages
-    implementation 'com.google.mlkit:language-id:17.0.6'
-
     // Kotpref
     // core
     implementation 'com.chibatching.kotpref:kotpref:2.13.2'
