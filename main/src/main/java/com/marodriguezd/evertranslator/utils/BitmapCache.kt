@@ -2,16 +2,8 @@ package com.marodriguezd.evertranslator.utils
 
 import android.graphics.Bitmap
 import android.graphics.Bitmap.Config
-import android.graphics.BitmapFactory
 import java.lang.ref.SoftReference
 import java.util.Collections
-
-fun BitmapFactory.Options.reuseBitmap() {
-    inMutable = true
-    BitmapCache.getBitmapFromReusableSet(this)?.also { inBitmap ->
-        this.inBitmap = inBitmap
-    }
-}
 
 fun Bitmap.setReusable() = BitmapCache.addToReusableSet(this)
 
@@ -21,17 +13,6 @@ object BitmapCache {
 
     fun addToReusableSet(bitmap: Bitmap) {
         reusableBitmaps.add(SoftReference(bitmap))
-    }
-
-    fun getBitmapFromReusableSet(options: BitmapFactory.Options): Bitmap? {
-        val width = options.outWidth / options.inSampleSize
-        val height = options.outHeight / options.inSampleSize
-        return getBitmapFromReusableSet(
-            width = width,
-            height = height,
-            config = null,
-            fixedSize = false,
-        )
     }
 
     fun getReusableBitmapOrCreate(
