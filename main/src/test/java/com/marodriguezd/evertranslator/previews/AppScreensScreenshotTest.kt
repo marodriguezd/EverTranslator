@@ -29,7 +29,7 @@ import org.robolectric.annotation.GraphicsMode
  * project's preview infrastructure under the fleet standard that
  * prototypes are renders of the code, never mock images, with full
  * coverage, so every screen can be reviewed without building the app.
- * The catalogue is the 19 layouts in `res/layout`, each rendered once;
+ * The catalogue is the 20 layouts in `res/layout`, each rendered once;
  * the settings entry renders the real [SettingActivity], whose fragment
  * hosts the preference screen, so that screen is covered by the same
  * golden. EverTranslator is a Views/XML app, so the Compose route does
@@ -199,6 +199,11 @@ class AppScreensScreenshotTest {
     @Test
     fun versionHistory() {
         renderSubstituting(R.layout.view_version_history).captureRoboImage()
+    }
+
+    @Test
+    fun licenses() {
+        render(R.layout.view_licenses).captureRoboImage()
     }
 
     // The three list-item layouts carry their content only as

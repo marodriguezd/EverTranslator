@@ -6,6 +6,7 @@ import com.marodriguezd.evertranslator.R
 import com.marodriguezd.evertranslator.databinding.FloatingMainBarBinding
 import com.marodriguezd.evertranslator.floatings.base.MovableFloatingView
 import com.marodriguezd.evertranslator.floatings.history.VersionHistoryView
+import com.marodriguezd.evertranslator.floatings.licenses.LicensesView
 import com.marodriguezd.evertranslator.floatings.manager.FloatingStateManager
 import com.marodriguezd.evertranslator.floatings.manager.State
 import com.marodriguezd.evertranslator.floatings.menu.MenuView
@@ -145,6 +146,10 @@ class MainBar(context: Context) : MovableFloatingView(context) {
 
         viewModel.showReadme.observe(lifecycleOwner) {
             ReadmeView(context).attachToScreen()
+        }
+
+        viewModel.showLicenses.observe(lifecycleOwner) {
+            LicensesView(context).attachToScreen()
         }
     }
 

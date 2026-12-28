@@ -29,6 +29,7 @@ class MainBarViewModel(viewScope: CoroutineScope) : FloatingViewModel(viewScope)
         private const val MENU_SETTING = "setting"
         private const val MENU_PRIVACY_POLICY = "privacy_policy"
         private const val MENU_ABOUT = "about"
+        private const val MENU_LICENSES = "licenses"
         private const val MENU_VERSION_HISTORY = "version_history"
         private const val MENU_README = "readme"
         private const val MENU_HIDE = "hide"
@@ -68,6 +69,9 @@ class MainBarViewModel(viewScope: CoroutineScope) : FloatingViewModel(viewScope)
     private val _showReadme = SingleLiveEvent<Boolean>()
     val showReadme: LiveData<Boolean> = _showReadme
 
+    private val _showLicenses = SingleLiveEvent<Boolean>()
+    val showLicenses: LiveData<Boolean> = _showLicenses
+
     private val logger: Logger by lazy { Logger(MainBarViewModel::class) }
     private val context: Context by lazy { Utils.context }
 
@@ -75,6 +79,7 @@ class MainBarViewModel(viewScope: CoroutineScope) : FloatingViewModel(viewScope)
         MENU_SETTING to context.getString(R.string.menu_setting),
         MENU_PRIVACY_POLICY to context.getString(R.string.menu_privacy_policy),
         MENU_ABOUT to context.getString(R.string.menu_about),
+        MENU_LICENSES to context.getString(R.string.menu_licenses),
         MENU_VERSION_HISTORY to context.getString(R.string.menu_version_history),
         MENU_README to context.getString(R.string.menu_readme),
         MENU_HIDE to context.getString(R.string.menu_hide),
@@ -198,6 +203,10 @@ class MainBarViewModel(viewScope: CoroutineScope) : FloatingViewModel(viewScope)
 
             MENU_ABOUT -> {
                 _openBrowser.value = AppConfig.aboutUrl
+            }
+
+            MENU_LICENSES -> {
+                _showLicenses.value = true
             }
 
             MENU_VERSION_HISTORY -> {
