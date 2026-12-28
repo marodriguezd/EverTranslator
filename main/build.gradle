@@ -226,10 +226,10 @@ dependencies {
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
 
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0'
     // For using coroutines in tests
     // For runBlockingTest, CoroutineDispatcher etc.
-    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3'
+    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0'
     // For InstantTaskExecutorRule
     testImplementation "androidx.arch.core:core-testing:2.2.0"
 
@@ -271,7 +271,7 @@ dependencies {
     implementation 'com.chibatching.kotpref:enum-support:2.13.2'
     // optional, support saving json string through Gson
     implementation 'com.chibatching.kotpref:gson-support:2.13.2'
-    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'com.google.code.gson:gson:2.15.0'
     // optional, support LiveData observable preference
     implementation 'com.chibatching.kotpref:livedata-support:2.13.2'
 //    implementation 'androidx.lifecycle:lifecycle-livedata:2.2.0'
