@@ -9,7 +9,7 @@
 [![Latest Release](https://img.shields.io/github/v/release/marodriguezd/EverTranslator?style=for-the-badge&color=007ACC&logo=github)](https://github.com/marodriguezd/EverTranslator/releases/latest)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/marodriguezd/EverTranslator/ci.yml?branch=master&style=for-the-badge&logo=github-actions&logoColor=white)](https://github.com/marodriguezd/EverTranslator/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL_v3-blue.svg?style=for-the-badge)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Android%205.0%2B-green.svg?style=for-the-badge&logo=android)](https://developer.android.com)
+[![Platform](https://img.shields.io/badge/Platform-Android%207.0%2B-green.svg?style=for-the-badge&logo=android)](https://developer.android.com)
 
 </div>
 
@@ -42,7 +42,7 @@ No ads and no telemetry: this fork removed the AdMob and Firebase integrations o
 
 ## Requirements and permissions
 
-- Android 5.0 (API level 21) or higher.
+- Android 7.0 (API level 24) or higher.
 - "Display over other apps" permission, for the floating toolbar.
 - Screen capture (MediaProjection), requested when the toolbar starts.
 - Network access, only for the online providers and for downloading translation models and Tesseract data files.

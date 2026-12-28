@@ -9,7 +9,7 @@
 [![Neueste Version](https://img.shields.io/github/v/release/marodriguezd/EverTranslator?style=for-the-badge&color=007ACC&logo=github)](https://github.com/marodriguezd/EverTranslator/releases/latest)
 [![Build-Status](https://img.shields.io/github/actions/workflow/status/marodriguezd/EverTranslator/ci.yml?branch=master&style=for-the-badge&logo=github-actions&logoColor=white)](https://github.com/marodriguezd/EverTranslator/actions/workflows/ci.yml)
 [![Lizenz: GPL v3](https://img.shields.io/badge/License-GPL_v3-blue.svg?style=for-the-badge)](LICENSE)
-[![Plattform](https://img.shields.io/badge/Platform-Android%205.0%2B-green.svg?style=for-the-badge&logo=android)](https://developer.android.com)
+[![Plattform](https://img.shields.io/badge/Platform-Android%207.0%2B-green.svg?style=for-the-badge&logo=android)](https://developer.android.com)
 
 </div>
 
@@ -42,7 +42,7 @@ Keine Werbung und keine Telemetrie: Dieser Fork hat die AdMob- und Firebase-Inte
 
 ## Anforderungen und Berechtigungen
 
-- Android 5.0 (API-Level 21) oder höher.
+- Android 7.0 (API-Level 24) oder höher.
 - Berechtigung „Über anderen Apps einblenden“, für die schwebende Symbolleiste.
 - Bildschirmaufnahme (MediaProjection), wird beim Start der Symbolleiste angefordert.
 - Netzwerkzugriff, nur für die Online-Anbieter und zum Herunterladen der Übersetzungsmodelle und Tesseract-Datendateien.

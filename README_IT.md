@@ -9,7 +9,7 @@
 [![Ultima versione](https://img.shields.io/github/v/release/marodriguezd/EverTranslator?style=for-the-badge&color=007ACC&logo=github)](https://github.com/marodriguezd/EverTranslator/releases/latest)
 [![Stato della build](https://img.shields.io/github/actions/workflow/status/marodriguezd/EverTranslator/ci.yml?branch=master&style=for-the-badge&logo=github-actions&logoColor=white)](https://github.com/marodriguezd/EverTranslator/actions/workflows/ci.yml)
 [![Licenza: GPL v3](https://img.shields.io/badge/License-GPL_v3-blue.svg?style=for-the-badge)](LICENSE)
-[![Piattaforma](https://img.shields.io/badge/Platform-Android%205.0%2B-green.svg?style=for-the-badge&logo=android)](https://developer.android.com)
+[![Piattaforma](https://img.shields.io/badge/Platform-Android%207.0%2B-green.svg?style=for-the-badge&logo=android)](https://developer.android.com)
 
 </div>
 
@@ -42,7 +42,7 @@ Nessuna pubblicità e nessuna telemetria: questo fork ha rimosso le integrazioni
 
 ## Requisiti e autorizzazioni
 
-- Android 5.0 (API 21) o superiore.
+- Android 7.0 (API 24) o superiore.
 - Autorizzazione «mostra sopra altre app», per la barra degli strumenti mobile.
 - Cattura dello schermo (MediaProjection), richiesta all'avvio della barra.
 - Accesso alla rete, solo per i fornitori online e per scaricare i modelli di traduzione e i file di dati di Tesseract.
