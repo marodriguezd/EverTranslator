@@ -8,13 +8,13 @@
         android:gravity="center"
         android:left="4dp"
         android:top="2dp"
-        tools:targetApi="m" />
+        />
     <item
         android:width="100dp"
         android:height="100dp"
         android:drawable="@drawable/icon_selection_ellipse_arrow_inside"
         android:gravity="center"
-        tools:targetApi="m" />
+        />
 
     <item
         android:width="60dp"
@@ -23,12 +23,12 @@
         android:gravity="center"
         android:left="4dp"
         android:top="4dp"
-        tools:targetApi="m" />
+        />
 
     <item
         android:width="60dp"
         android:height="60dp"
         android:drawable="@drawable/icon_translate"
         android:gravity="center"
-        tools:targetApi="m" />
+        />
 </layer-list>

@@ -3,13 +3,11 @@ package com.marodriguezd.evertranslator.pages.launch.permissions
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.View
 import android.widget.Button
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.RequiresApi
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.marodriguezd.evertranslator.R
@@ -27,9 +25,7 @@ class PermissionFloatWindowFragment : Fragment(R.layout.permission_float_window_
 
     private fun setViews(view: View) {
         view.findViewById<Button>(R.id.bt_requestPermission).clickOnce {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                goPermissionPage()
-            }
+            goPermissionPage()
         }
     }
 
@@ -43,7 +39,6 @@ class PermissionFloatWindowFragment : Fragment(R.layout.permission_float_window_
         }
     }
 
-    @RequiresApi(Build.VERSION_CODES.M)
     private fun goPermissionPage() {
         var intent =
             Intent(

@@ -76,10 +76,8 @@ object Utils {
         }
 
     fun batteryOptimized(context: Context): Boolean {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            context.getSystemService<PowerManager>()
-                ?.isIgnoringBatteryOptimizations(context.packageName)?.not() ?: false
-        } else false
+        return context.getSystemService<PowerManager>()
+            ?.isIgnoringBatteryOptimizations(context.packageName)?.not() ?: false
     }
 
     fun openBrowser(url: String) {

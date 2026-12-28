@@ -16,15 +16,11 @@ object PermissionUtil {
      */
     fun canDrawOverlays(context: Context): Boolean {
         when {
-            Build.VERSION.SDK_INT < Build.VERSION_CODES.M ->
-                return true
-
             // Use > instead of >= since XiaoMi 8 (MIUI 10.0.2.0 Android 8.1) has the same issue
             Build.VERSION.SDK_INT > Build.VERSION_CODES.O_MR1 ->
                 return Settings.canDrawOverlays(context)
 
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
-                    Settings.canDrawOverlays(context) ->
+            Settings.canDrawOverlays(context) ->
                 return true
 
             else -> {
