@@ -1,103 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<issues format="6" by="lint 8.1.3" type="baseline" client="gradle" dependencies="false" name="AGP (8.1.3)" variant="all" version="8.1.3">
+<issues format="6" by="lint 9.5.3" type="baseline" client="gradle" dependencies="false" name="AGP (9.5.3)" variant="all" version="9.5.3">
 
     <issue
         id="NewApi"
-        message="`android:windowLightStatusBar` requires API level 23 (current min is 21)"
-        errorLine1="        &lt;item name=&quot;android:windowLightStatusBar&quot;>false&lt;/item>"
-        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        message="`&lt;com.marodriguezd.evertranslator.utils.QuickTileService>` requires API level 24 (current min is 21)"
+        errorLine1="        &lt;service"
+        errorLine2="        ^">
         <location
-            file="src/main/res/values-night/themes.xml"
-            line="33"
-            column="15"/>
-    </issue>
-
-    <issue
-        id="NewApi"
-        message="`android:windowLightStatusBar` requires API level 23 (current min is 21)"
-        errorLine1="        &lt;item name=&quot;android:windowLightStatusBar&quot;>true&lt;/item>"
-        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/themes.xml"
-            line="33"
-            column="15"/>
-    </issue>
-
-    <issue
-        id="NewApi"
-        message="`android:windowLightStatusBar` requires API level 23 (current min is 21)"
-        errorLine1="        &lt;item name=&quot;android:windowLightStatusBar&quot;>true&lt;/item>"
-        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/themes.xml"
-            line="66"
-            column="15"/>
-    </issue>
-
-    <issue
-        id="NewApi"
-        message="`android:windowLightStatusBar` requires API level 23 (current min is 21)"
-        errorLine1="        &lt;item name=&quot;android:windowLightStatusBar&quot;>false&lt;/item>"
-        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values-night/themes.xml"
-            line="67"
-            column="15"/>
-    </issue>
-
-    <issue
-        id="OldTargetApi"
-        message="Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details."
-        errorLine1="        targetSdkVersion 33"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="build.gradle"
-            line="54"
+            file="src/main/AndroidManifest.xml"
+            line="57"
             column="9"/>
     </issue>
 
     <issue
-        id="UnusedAttribute"
-        message="Attribute `android:foreground` has no effect on API levels lower than 23 (current min is 23)"
-        errorLine1="                android:foreground=&quot;?selectableItemBackground&quot;"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        id="NewApi"
+        message="`android:windowLightStatusBar` requires API level 23 (current min is 21)"
+        errorLine1="        &lt;item name=&quot;android:windowLightStatusBar&quot;>false&lt;/item>"
+        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/res/layout/floating_dialog.xml"
-            line="100"
-            column="17"/>
+            file="src/main/res/values-night/themes.xml"
+            line="48"
+            column="15"/>
     </issue>
 
     <issue
-        id="UnusedAttribute"
-        message="Attribute `android:foreground` has no effect on API levels lower than 23 (current min is 23)"
-        errorLine1="                android:foreground=&quot;?selectableItemBackground&quot;"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        id="NewApi"
+        message="`android:windowLightStatusBar` requires API level 23 (current min is 21)"
+        errorLine1="        &lt;item name=&quot;android:windowLightStatusBar&quot;>true&lt;/item>"
+        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/res/layout/floating_dialog.xml"
-            line="118"
-            column="17"/>
+            file="src/main/res/values/themes.xml"
+            line="48"
+            column="15"/>
     </issue>
 
     <issue
-        id="UnusedAttribute"
-        message="Attribute `android:foreground` has no effect on API levels lower than 23 (current min is 23)"
-        errorLine1="                android:foreground=&quot;?selectableItemBackgroundBorderless&quot;"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        id="NewApi"
+        message="`android:windowLightStatusBar` requires API level 23 (current min is 21)"
+        errorLine1="        &lt;item name=&quot;android:windowLightStatusBar&quot;>true&lt;/item>"
+        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/res/layout/floating_main_bar.xml"
-            line="28"
-            column="17"/>
+            file="src/main/res/values/themes.xml"
+            line="92"
+            column="15"/>
     </issue>
 
     <issue
-        id="UnusedAttribute"
-        message="Attribute `android:foreground` has no effect on API levels lower than 23 (current min is 23)"
-        errorLine1="                android:foreground=&quot;?selectableItemBackgroundBorderless&quot;"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        id="NewApi"
+        message="`android:windowLightStatusBar` requires API level 23 (current min is 21)"
+        errorLine1="        &lt;item name=&quot;android:windowLightStatusBar&quot;>false&lt;/item>"
+        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/res/layout/floating_translation_select_panel.xml"
-            line="101"
-            column="17"/>
+            file="src/main/res/values-night/themes.xml"
+            line="93"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="StartActivityAndCollapseDeprecated"
+        message="TileService#startActivityAndCollapse(Intent) is deprecated. Use TileService#startActivityAndCollapse(PendingIntent) instead."
+        errorLine1="                startActivityAndCollapse(LaunchActivity.getLaunchIntent(this))"
+        errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/marodriguezd/evertranslator/utils/QuickTileService.kt"
+            line="49"
+            column="42"/>
     </issue>
 
     <issue
@@ -233,28 +200,6 @@
     </issue>
 
     <issue
-        id="UnusedAttribute"
-        message="Attribute `android:foreground` has no effect on API levels lower than 23 (current min is 23)"
-        errorLine1="        android:foreground=&quot;?selectableItemBackground&quot;"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/view_recognized_text_editor.xml"
-            line="72"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="UnusedAttribute"
-        message="Attribute `android:foreground` has no effect on API levels lower than 23 (current min is 23)"
-        errorLine1="        android:foreground=&quot;?selectableItemBackground&quot;"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/view_recognized_text_editor.xml"
-            line="87"
-            column="9"/>
-    </issue>
-
-    <issue
         id="CustomSplashScreen"
         message="The application should not provide its own launch screen"
         errorLine1="class LaunchActivity : AppCompatActivity() {"
@@ -266,19 +211,8 @@
     </issue>
 
     <issue
-        id="SetJavaScriptEnabled"
-        message="Using `setJavaScriptEnabled` can introduce XSS vulnerabilities into your application, review carefully"
-        errorLine1="            javaScriptEnabled = true"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/marodriguezd/evertranslator/floatings/textInfoSearch/TextInfoSearchView.kt"
-            line="80"
-            column="13"/>
-    </issue>
-
-    <issue
         id="UnspecifiedRegisterReceiverFlag"
-        message="`receiver` \&#xA;is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected \&#xA;broadcasts registered for an IntentFilter that cannot be inspected by lint"
+        message="`receiver` is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected broadcasts registered for an IntentFilter that cannot be inspected by lint"
         errorLine1="        context.registerReceiver(receiver, filter)"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -289,7 +223,7 @@
 
     <issue
         id="UnspecifiedRegisterReceiverFlag"
-        message="`receiver` \&#xA;is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected \&#xA;broadcasts registered for com.samsung.pen.INSERT"
+        message="`receiver` is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected broadcasts registered for com.samsung.pen.INSERT"
         errorLine1="            context.registerReceiver("
         errorLine2="            ^">
         <location
@@ -300,7 +234,7 @@
 
     <issue
         id="UnspecifiedRegisterReceiverFlag"
-        message="`receiver` \&#xA;is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected \&#xA;broadcasts registered for com.samsung.pen.INSERT"
+        message="`receiver` is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected broadcasts registered for com.samsung.pen.INSERT"
         errorLine1="            context.registerReceiver("
         errorLine2="            ^">
         <location
@@ -310,36 +244,25 @@
     </issue>
 
     <issue
-        id="VectorPath"
-        message="Very long vector path (1028 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector."
-        errorLine1="    &lt;path android:fillColor=&quot;@color/white&quot; android:pathData=&quot;M15.5,14L20.5,19L19,20.5L14,15.5V14.71L13.73,14.43C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.43,13.73L14.71,14H15.5M9.5,4.5L8.95,4.53C8.71,5.05 8.34,5.93 8.07,7H10.93C10.66,5.93 10.29,5.05 10.05,4.53C9.87,4.5 9.69,4.5 9.5,4.5M13.83,7C13.24,5.97 12.29,5.17 11.15,4.78C11.39,5.31 11.7,6.08 11.93,7H13.83M5.17,7H7.07C7.3,6.08 7.61,5.31 7.85,4.78C6.71,5.17 5.76,5.97 5.17,7M4.5,9.5C4.5,10 4.58,10.53 4.73,11H6.87L6.75,9.5L6.87,8H4.73C4.58,8.47 4.5,9 4.5,9.5M14.27,11C14.42,10.53 14.5,10 14.5,9.5C14.5,9 14.42,8.47 14.27,8H12.13C12.21,8.5 12.25,9 12.25,9.5C12.25,10 12.21,10.5 12.13,11H14.27M7.87,8L7.75,9.5L7.87,11H11.13C11.21,10.5 11.25,10 11.25,9.5C11.25,9 11.21,8.5 11.13,8H7.87M9.5,14.5C9.68,14.5 9.86,14.5 10.03,14.47C10.28,13.95 10.66,13.07 10.93,12H8.07C8.34,13.07 8.72,13.95 8.97,14.47L9.5,14.5M13.83,12H11.93C11.7,12.92 11.39,13.69 11.15,14.22C12.29,13.83 13.24,13.03 13.83,12M5.17,12C5.76,13.03 6.71,13.83 7.85,14.22C7.61,13.69 7.3,12.92 7.07,12H5.17Z&quot; />"
-        errorLine2="                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        id="SetJavaScriptEnabled"
+        message="Using `setJavaScriptEnabled` can introduce XSS vulnerabilities into your application, review carefully"
+        errorLine1="            javaScriptEnabled = true"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/res/drawable/ic_search_web.xml"
-            line="7"
-            column="62"/>
+            file="src/main/java/com/marodriguezd/evertranslator/floatings/textInfoSearch/TextInfoSearchView.kt"
+            line="81"
+            column="13"/>
     </issue>
 
     <issue
-        id="VectorPath"
-        message="Very long vector path (1206 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector."
-        errorLine1="    &lt;path android:fillColor=&quot;@color/white&quot; android:pathData=&quot;M13.82 14H9.66C9.56 13.34 9.5 12.68 9.5 12S9.56 10.65 9.66 10H14.34C14.43 10.65 14.5 11.32 14.5 12C14.5 12.5 14.46 13 14.4 13.46C15 12.96 15.72 12.57 16.5 12.32C16.5 12.21 16.5 12.11 16.5 12C16.5 11.32 16.44 10.66 16.36 10H19.74C19.9 10.64 20 11.31 20 12C20 12.06 20 12.12 20 12.18C20.7 12.35 21.35 12.63 21.95 13C22 12.68 22 12.34 22 12C22 6.5 17.5 2 12 2C6.47 2 2 6.5 2 12C2 17.5 6.5 22 12 22C12.34 22 12.68 22 13 21.95C12.59 21.29 12.29 20.55 12.13 19.75C12.09 19.82 12.05 19.89 12 19.96C11.17 18.76 10.5 17.43 10.09 16H12.5C12.81 15.25 13.26 14.58 13.82 14M18.92 8H15.97C15.65 6.75 15.19 5.55 14.59 4.44C16.43 5.07 17.96 6.34 18.92 8M12 4.03C12.83 5.23 13.5 6.57 13.91 8H10.09C10.5 6.57 11.17 5.23 12 4.03M4.26 14C4.1 13.36 4 12.69 4 12S4.1 10.64 4.26 10H7.64C7.56 10.66 7.5 11.32 7.5 12S7.56 13.34 7.64 14H4.26M5.08 16H8C8.35 17.25 8.8 18.45 9.4 19.56C7.57 18.93 6.03 17.65 5.08 16M8 8H5.08C6.03 6.34 7.57 5.06 9.4 4.44C8.8 5.55 8.35 6.75 8 8M20.83 15.67L22 14.5V18.5H18L19.77 16.73C19.32 16.28 18.69 16 18 16C16.62 16 15.5 17.12 15.5 18.5S16.62 21 18 21C18.82 21 19.54 20.61 20 20H21.71C21.12 21.47 19.68 22.5 18 22.5C15.79 22.5 14 20.71 14 18.5S15.79 14.5 18 14.5C19.11 14.5 20.11 14.95 20.83 15.67Z&quot; />"
-        errorLine2="                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `Build.VERSION.SDK_INT >= Build.VERSION_CODES.M` is always true here (`SDK_INT` ≥ 23 and &lt; 28)"
+        errorLine1="            Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &amp;&amp;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/res/drawable/ic_web_refresh.xml"
-            line="7"
-            column="62"/>
-    </issue>
-
-    <issue
-        id="VectorPath"
-        message="Very long vector path (815 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector."
-        errorLine1="    &lt;path android:fillColor=&quot;@color/white&quot; android:pathData=&quot;M14.97,18.95L12.41,12.92C11.39,14.91 10.27,17 9.31,18.95C9.3,18.96 8.84,18.95 8.84,18.95C7.37,15.5 5.85,12.1 4.37,8.68C4.03,7.84 2.83,6.5 2,6.5C2,6.4 2,6.18 2,6.05H7.06V6.5C6.46,6.5 5.44,6.9 5.7,7.55C6.42,9.09 8.94,15.06 9.63,16.58C10.1,15.64 11.43,13.16 12,12.11C11.55,11.23 10.13,7.93 9.71,7.11C9.39,6.57 8.58,6.5 7.96,6.5C7.96,6.35 7.97,6.25 7.96,6.06L12.42,6.07V6.47C11.81,6.5 11.24,6.71 11.5,7.29C12.1,8.53 12.45,9.42 13,10.57C13.17,10.23 14.07,8.38 14.5,7.41C14.76,6.76 14.37,6.5 13.29,6.5C13.3,6.38 13.3,6.17 13.3,6.07C14.69,6.06 16.78,6.06 17.15,6.05V6.47C16.44,6.5 15.71,6.88 15.33,7.46L13.5,11.3C13.68,11.81 15.46,15.76 15.65,16.2L19.5,7.37C19.2,6.65 18.34,6.5 18,6.5C18,6.37 18,6.2 18,6.05L22,6.08V6.1L22,6.5C21.12,6.5 20.57,7 20.25,7.75C19.45,9.54 17,15.24 15.4,18.95C15.4,18.95 14.97,18.95 14.97,18.95Z&quot; />"
-        errorLine2="                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/drawable/ic_wikipedia.xml"
-            line="7"
-            column="62"/>
+            file="src/main/java/com/marodriguezd/evertranslator/utils/PermissionUtil.kt"
+            line="26"
+            column="13"/>
     </issue>
 
     <issue
@@ -371,7 +294,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/floating_result_view.xml"
-            line="7"
+            line="8"
             column="5"/>
     </issue>
 
@@ -426,7 +349,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="23"
+            line="26"
             column="12"/>
     </issue>
 
@@ -437,7 +360,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="24"
+            line="27"
             column="12"/>
     </issue>
 
@@ -448,7 +371,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="25"
+            line="28"
             column="12"/>
     </issue>
 
@@ -562,25 +485,91 @@
     </issue>
 
     <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="                    android:contentDescription=&quot;TODO&quot; />"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        id="UseKtx"
+        message="Use the KTX function `createBitmap` instead?"
+        errorLine1="    ) ?: Bitmap.createBitmap(width, height, config)"
+        errorLine2="         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/res/layout/floating_main_bar.xml"
-            line="50"
+            file="src/main/java/com/marodriguezd/evertranslator/utils/BitmapCache.kt"
+            line="25"
+            column="10"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="                Uri.parse(&quot;package:${requireContext().packageName}&quot;)"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/marodriguezd/evertranslator/pages/launch/permissions/PermissionFloatWindowFragment.kt"
+            line="51"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `Bitmap.get` instead?"
+        errorLine1="                if (getPixel(x, y) != 0) return false"
+        errorLine2="                    ~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/marodriguezd/evertranslator/screenshot/ScreenExtractor.kt"
+            line="466"
             column="21"/>
     </issue>
 
     <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="                android:contentDescription=&quot;TODO&quot; />"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        id="UseKtx"
+        message="Use the KTX extension function `String.toColorInt` instead?"
+        errorLine1="                android.graphics.Color.parseColor(stored)"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/res/layout/floating_main_bar.xml"
-            line="60"
+            file="src/main/java/com/marodriguezd/evertranslator/pages/setting/SettingManager.kt"
+            line="160"
             column="17"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toColorInt` instead?"
+        errorLine1="                android.graphics.Color.parseColor(DEFAULT_TRANSLATION_TEXT_COLOR)"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/marodriguezd/evertranslator/pages/setting/SettingManager.kt"
+            line="163"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="            data = Uri.parse(url)"
+        errorLine2="                   ~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/marodriguezd/evertranslator/translator/utils/TranslatorUtils.kt"
+            line="109"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="            data = Uri.parse(url)"
+        errorLine2="                   ~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/marodriguezd/evertranslator/translator/utils/TranslatorUtils.kt"
+            line="109"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {"
+        errorLine2="                                                ~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/marodriguezd/evertranslator/utils/Utils.kt"
+            line="86"
+            column="49"/>
     </issue>
 
     <issue
@@ -590,118 +579,8 @@
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/floating_main_bar.xml"
-            line="76"
-            column="17"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="                android:contentDescription=&quot;TODO&quot; />"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/floating_main_bar.xml"
-            line="84"
-            column="17"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="        android:contentDescription=&quot;TODO&quot; />"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/floating_text_info_search.xml"
             line="47"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="        android:contentDescription=&quot;TODO&quot; />"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/floating_text_info_search.xml"
-            line="56"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="        android:contentDescription=&quot;TODO&quot; />"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/floating_text_info_search.xml"
-            line="65"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="        android:contentDescription=&quot;TODO&quot; />"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/floating_text_info_search.xml"
-            line="74"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="        android:contentDescription=&quot;TODO&quot; />"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/floating_text_info_search.xml"
-            line="83"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="        android:contentDescription=&quot;TODO&quot; />"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/floating_text_info_search.xml"
-            line="92"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="        android:contentDescription=&quot;TODO&quot; />"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/floating_text_info_search.xml"
-            line="101"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="        android:contentDescription=&quot;TODO&quot; />"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/floating_text_info_search.xml"
-            line="110"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="        android:contentDescription=&quot;TODO&quot; />"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/floating_text_info_search.xml"
-            line="119"
-            column="9"/>
+            column="17"/>
     </issue>
 
     <issue
@@ -762,110 +641,11 @@
     <issue
         id="ContentDescription"
         message="Empty `contentDescription` attribute on image"
-        errorLine1="            android:contentDescription=&quot;TODO&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/view_result_panel.xml"
-            line="32"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="            android:contentDescription=&quot;TODO&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/view_result_panel.xml"
-            line="49"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="            android:contentDescription=&quot;TODO&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/view_result_panel.xml"
-            line="55"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="            android:contentDescription=&quot;TODO&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/view_result_panel.xml"
-            line="61"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="            android:contentDescription=&quot;TODO&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/view_result_panel.xml"
-            line="67"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="            android:contentDescription=&quot;TODO&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/view_result_panel.xml"
-            line="73"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="            android:contentDescription=&quot;TODO&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/view_result_panel.xml"
-            line="144"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="            android:contentDescription=&quot;TODO&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/view_result_panel.xml"
-            line="151"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
-        errorLine1="            android:contentDescription=&quot;TODO&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/view_result_panel.xml"
-            line="157"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Empty `contentDescription` attribute on image"
         errorLine1="        android:contentDescription=&quot;TODO&quot;"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/view_result_panel.xml"
-            line="210"
+            line="211"
             column="9"/>
     </issue>
 
@@ -883,22 +663,11 @@
     <issue
         id="HardcodedText"
         message="Hardcoded string &quot;TODO&quot;, should use `@string` resource"
-        errorLine1="                    android:contentDescription=&quot;TODO&quot; />"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/floating_main_bar.xml"
-            line="50"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="HardcodedText"
-        message="Hardcoded string &quot;TODO&quot;, should use `@string` resource"
         errorLine1="                android:contentDescription=&quot;TODO&quot; />"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/floating_main_bar.xml"
-            line="60"
+            line="47"
             column="17"/>
     </issue>
 
@@ -909,7 +678,7 @@
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/floating_main_bar.xml"
-            line="76"
+            line="55"
             column="17"/>
     </issue>
 
@@ -920,7 +689,18 @@
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/floating_main_bar.xml"
-            line="84"
+            line="64"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;TODO&quot;, should use `@string` resource"
+        errorLine1="                android:contentDescription=&quot;TODO&quot; />"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/floating_main_bar.xml"
+            line="72"
             column="17"/>
     </issue>
 
@@ -1092,11 +872,11 @@
     <issue
         id="HardcodedText"
         message="Hardcoded string &quot;TODO&quot;, should use `@string` resource"
-        errorLine1="            android:contentDescription=&quot;TODO&quot; />"
+        errorLine1="            android:contentDescription=&quot;TODO&quot;"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/view_result_panel.xml"
-            line="44"
+            line="40"
             column="13"/>
     </issue>
 
@@ -1107,7 +887,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/view_result_panel.xml"
-            line="49"
+            line="46"
             column="13"/>
     </issue>
 
@@ -1118,7 +898,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/view_result_panel.xml"
-            line="55"
+            line="52"
             column="13"/>
     </issue>
 
@@ -1129,7 +909,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/view_result_panel.xml"
-            line="61"
+            line="58"
             column="13"/>
     </issue>
 
@@ -1140,7 +920,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/view_result_panel.xml"
-            line="67"
+            line="64"
             column="13"/>
     </issue>
 
@@ -1151,7 +931,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/view_result_panel.xml"
-            line="73"
+            line="70"
             column="13"/>
     </issue>
 
@@ -1162,7 +942,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/view_result_panel.xml"
-            line="144"
+            line="143"
             column="13"/>
     </issue>
 
@@ -1173,7 +953,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/view_result_panel.xml"
-            line="151"
+            line="150"
             column="13"/>
     </issue>
 
@@ -1184,7 +964,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/view_result_panel.xml"
-            line="157"
+            line="156"
             column="13"/>
     </issue>
 
@@ -1195,7 +975,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/view_result_panel.xml"
-            line="210"
+            line="211"
             column="9"/>
     </issue>
 
@@ -1206,7 +986,7 @@
         errorLine2="                                                         ~~~~">
         <location
             file="src/main/java/com/marodriguezd/evertranslator/floatings/base/FloatingView.kt"
-            line="58"
+            line="61"
             column="58"/>
     </issue>
 

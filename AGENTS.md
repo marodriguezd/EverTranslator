@@ -46,10 +46,10 @@ El estándar de la casa (prototipos = renders reales del código, nunca imágene
 
 Decisiones fijadas de la pieza (21 dic 2026):
 
-- **Roborazzi y no Paparazzi**: el plugin de Paparazzi 1.3.5 exige AGP 8.4.2/Gradle 8.6 contra el toolchain fijado del proyecto (AGP 8.1.3/Gradle 8.3); el de Roborazzi es agnóstico de AGP. El plugin oficial de screenshot tests de AGP exige AGP 8.2+.
-- **SDK de render 35** aunque compileSdk sea 34: el android-all de la API 34 de Robolectric es internamente inconsistente (su `VirtualDeviceManager` referencia una clase que el propio build no trae y toda Activity muere al crearse); 35 es además el framework del dispositivo del mantenedor.
+- **Roborazzi y no Paparazzi**: el plugin de Paparazzi 1.3.5 exige AGP 8.4.2/Gradle 8.6 contra el toolchain fijado del proyecto al adoptarlo (AGP 8.1.3/Gradle 8.3); el de Roborazzi es agnóstico de AGP. El plugin oficial de screenshot tests de AGP exige AGP 8.2+.
+- **SDK de render 35** (distinto del compileSdk 37.2): el android-all de la API 34 de Robolectric es internamente inconsistente (su `VirtualDeviceManager` referencia una clase que el propio build no trae y toda Activity muere al crearse); 35 es además el framework del dispositivo del mantenedor.
 - **Dos sustituciones de hoja al inflar**, solo en el test y documentadas en su KDoc: `GifImageView` → `ImageView` (su librería nativa no carga en JVM; se pierde la animación, no el resto de la pantalla) y `WebView` → `View` (Robolectric no tiene superficie de render para él).
-- **Jetifier desactivado** en `gradle.properties`: la app es AndroidX completa y el Jetifier de AGP 8.1 no parsea los class files actuales de las dependencias de test (BouncyCastle de Robolectric).
+- **Jetifier desactivado** en `gradle.properties`: la app es AndroidX completa y el Jetifier no parsea los class files actuales de las dependencias de test (BouncyCastle de Robolectric).
 - En local, Robolectric necesita sus android-all sembrados en `~/.m2` (su descargador no atraviesa el proxy de esta máquina); en CI descarga normal. → entorno, no proyecto.
 
 ## Sistema visual de la casa (finura visual, 23 dic 2026)
@@ -66,5 +66,5 @@ La app no usa Compose: el sistema visual vive en recursos y temas, y es el de la
 
 - Todo cambio entra por rama y PR; subir la rama y abrir la PR no requiere permiso. **Fusionar y borrar la rama se acuerda con Miguel en cada caso**, aunque la CI esté en verde. → solo disciplina.
 - Builds y releases solo por GitHub Actions: `ci.yml` compila; `release.yml` (tags `v*` o `workflow_dispatch`, con `tag_name: ${{ inputs.tag_name || github.ref_name }}`) firma y adjunta los APK. La firma persistente sale de los secretos `KEYSTORE_*`; nunca se publica una release firmada con la clave debug como si fuera la buena. → solo disciplina.
-- Dependencias y toolchain en la última versión completamente estable (hoy: AGP 8.1.3, Kotlin 1.9.10, Gradle 8.3, JDK 17). → solo disciplina.
+- Dependencias y toolchain en la última versión completamente estable (hoy: AGP 9.5.3, Kotlin 2.5.0, Gradle 9.9.4, JDK 21). → solo disciplina.
 - En esta máquina no se compila a pelo con `./gradlew`: se usa el wrapper local documentado en las notas del mantenedor; en CI manda `./gauntlet.sh` tal cual. → solo disciplina.
