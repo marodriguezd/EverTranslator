@@ -145,15 +145,6 @@ android {
         warningsAsErrors = true
         abortOnError = true
         baseline = file('lint-baseline.xml')
-        // Oleada 4, paso 2: lifecycle 2.6.2's bundled lint checks were
-        // compiled against lint API 14 and AGP 9.5 (API 16) refuses the
-        // registry, which lint reports as an ObsoleteLintCustomCheck
-        // error located in the Gradle cache (not baselineable, and the
-        // two lifecycle checks are skipped either way, so disabling the
-        // meta-error loses no analysis). Remove this when lifecycle
-        // reaches a version whose checks are current; 2.11.1 already
-        // is, but it declares minSdk 23 against the project's 21.
-        disable 'ObsoleteLintCustomCheck'
     }
 
     // Robolectric (screenshot tests) loads the real merged resources.
@@ -212,13 +203,13 @@ kotlin {
 dependencies {
     implementation fileTree(include: ['*.jar', '*.aar'], dir: 'libs')
 
-    implementation 'androidx.core:core-ktx:1.12.0'
-    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core-ktx:1.20.0'
+    implementation 'androidx.appcompat:appcompat:1.8.0'
     implementation 'com.google.android.material:material:1.11.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
-    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.6.2'
-    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
+    implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.2.0"
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.11.1'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1'
     implementation "androidx.preference:preference-ktx:1.2.1"
     implementation 'androidx.webkit:webkit:1.7.0'
     //noinspection GradleDynamicVersion
