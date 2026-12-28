@@ -290,7 +290,7 @@ dependencies {
     // Retrofit
     implementation 'com.squareup.retrofit2:retrofit:3.0.0'
     implementation 'com.squareup.retrofit2:converter-moshi:3.0.0'
-    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:5.5.1'
 
     // Tesseract
     implementation 'cz.adaptech.tesseract4android:tesseract4android:4.9.0'
