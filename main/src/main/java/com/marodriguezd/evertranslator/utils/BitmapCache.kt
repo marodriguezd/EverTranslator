@@ -67,11 +67,10 @@ object BitmapCache {
         return byteCount <= this.allocationByteCount
     }
 
-    private fun Config.getBytesPerPixel(): Int =
-        when (this) {
-            Config.ARGB_8888 -> 4
-            Config.RGB_565, Config.ARGB_4444 -> 2
-            Config.ALPHA_8 -> 1
-            else -> 1
-        }
+    private fun Config.getBytesPerPixel(): Int = when (this) {
+        Config.ARGB_8888 -> 4
+        Config.RGB_565, Config.ARGB_4444 -> 2
+        Config.ALPHA_8 -> 1
+        else -> 1
+    }
 }
