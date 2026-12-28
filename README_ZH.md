@@ -51,13 +51,10 @@ Android 会要求为打开 APK 的浏览器或文件管理器授予“安装未�
 
 <div align="center">
 
-<img src="materials/PlayStore/device-2016-12-08-204259.jpg" width="240px" alt="截图 1" />
-<img src="materials/PlayStore/device-2016-12-08-205120.jpg" width="240px" alt="截图 2" />
-<img src="materials/PlayStore/device-2016-12-08-205741.jpg" width="240px" alt="截图 3" />
-<img src="materials/PlayStore/screenshot_launch.png" width="240px" alt="截图 4" />
-<img src="materials/PlayStore/screenshot_floating_bar.png" width="240px" alt="截图 5" />
-<img src="materials/PlayStore/screenshot_ocr_region.png" width="240px" alt="截图 6" />
-<img src="materials/PlayStore/screenshot_settings.png" width="240px" alt="截图 7" />
+<img src="materials/PlayStore/screenshot_launch.jpg" width="240px" alt="启动界面 — 屏幕捕获权限" />
+<img src="materials/PlayStore/screenshot_ocr_region.jpg" width="240px" alt="悬浮栏与 OCR 区域选择" />
+<img src="materials/PlayStore/screenshot_result.jpg" width="240px" alt="翻译结果面板" />
+<img src="materials/PlayStore/screenshot_settings.jpg" width="240px" alt="设置" />
 
 </div>
 

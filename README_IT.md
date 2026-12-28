@@ -51,13 +51,10 @@ Nessuna pubblicità e nessuna telemetria: questo fork ha rimosso le integrazioni
 
 <div align="center">
 
-<img src="materials/PlayStore/device-2016-12-08-204259.jpg" width="240px" alt="Schermata 1" />
-<img src="materials/PlayStore/device-2016-12-08-205120.jpg" width="240px" alt="Schermata 2" />
-<img src="materials/PlayStore/device-2016-12-08-205741.jpg" width="240px" alt="Schermata 3" />
-<img src="materials/PlayStore/screenshot_launch.png" width="240px" alt="Schermata 4" />
-<img src="materials/PlayStore/screenshot_floating_bar.png" width="240px" alt="Schermata 5" />
-<img src="materials/PlayStore/screenshot_ocr_region.png" width="240px" alt="Schermata 6" />
-<img src="materials/PlayStore/screenshot_settings.png" width="240px" alt="Schermata 7" />
+<img src="materials/PlayStore/screenshot_launch.jpg" width="240px" alt="Schermata iniziale — autorizzazione alla cattura dello schermo" />
+<img src="materials/PlayStore/screenshot_ocr_region.jpg" width="240px" alt="Barra fluttuante e selezione dell'area OCR" />
+<img src="materials/PlayStore/screenshot_result.jpg" width="240px" alt="Pannello con il risultato della traduzione" />
+<img src="materials/PlayStore/screenshot_settings.jpg" width="240px" alt="Impostazioni" />
 
 </div>
 

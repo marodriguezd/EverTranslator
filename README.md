@@ -51,13 +51,10 @@ No ads and no telemetry: this fork removed the AdMob and Firebase integrations o
 
 <div align="center">
 
-<img src="materials/PlayStore/device-2016-12-08-204259.jpg" width="240px" alt="Screenshot 1" />
-<img src="materials/PlayStore/device-2016-12-08-205120.jpg" width="240px" alt="Screenshot 2" />
-<img src="materials/PlayStore/device-2016-12-08-205741.jpg" width="240px" alt="Screenshot 3" />
-<img src="materials/PlayStore/screenshot_launch.png" width="240px" alt="Screenshot 4" />
-<img src="materials/PlayStore/screenshot_floating_bar.png" width="240px" alt="Screenshot 5" />
-<img src="materials/PlayStore/screenshot_ocr_region.png" width="240px" alt="Screenshot 6" />
-<img src="materials/PlayStore/screenshot_settings.png" width="240px" alt="Screenshot 7" />
+<img src="materials/PlayStore/screenshot_launch.jpg" width="240px" alt="Launch screen — screen capture permission" />
+<img src="materials/PlayStore/screenshot_ocr_region.jpg" width="240px" alt="Floating bar and OCR region selection" />
+<img src="materials/PlayStore/screenshot_result.jpg" width="240px" alt="Translation result panel" />
+<img src="materials/PlayStore/screenshot_settings.jpg" width="240px" alt="Settings" />
 
 </div>
 
