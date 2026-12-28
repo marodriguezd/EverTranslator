@@ -18,7 +18,7 @@ configurations {
 }
 
 dependencies {
-    ktlintTool 'com.pinterest.ktlint:ktlint-cli:1.2.1'
+    ktlintTool 'com.pinterest.ktlint:ktlint-cli:1.8.0'
 }
 
 def ktlintArgs = [

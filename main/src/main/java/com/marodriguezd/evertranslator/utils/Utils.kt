@@ -75,10 +75,8 @@ object Utils {
             null
         }
 
-    fun batteryOptimized(context: Context): Boolean {
-        return context.getSystemService<PowerManager>()
-            ?.isIgnoringBatteryOptimizations(context.packageName)?.not() ?: false
-    }
+    fun batteryOptimized(context: Context): Boolean = context.getSystemService<PowerManager>()
+        ?.isIgnoringBatteryOptimizations(context.packageName)?.not() ?: false
 
     fun openBrowser(url: String) {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {

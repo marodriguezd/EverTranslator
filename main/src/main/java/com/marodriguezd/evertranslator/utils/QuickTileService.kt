@@ -15,12 +15,10 @@ class QuickTileService : TileService() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var listeningJob: Job? = null
 
-    override fun onBind(intent: Intent?): IBinder? {
-        return try {
-            super.onBind(intent)
-        } catch (e: Exception) {
-            null
-        }
+    override fun onBind(intent: Intent?): IBinder? = try {
+        super.onBind(intent)
+    } catch (e: Exception) {
+        null
     }
 
     override fun onTileAdded() {
