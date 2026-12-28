@@ -1,7 +1,9 @@
 package com.marodriguezd.evertranslator.floatings.textInfoSearch
 
 import android.content.Context
+import android.view.ViewGroup
 import android.view.WindowManager
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -129,6 +131,19 @@ class TextInfoSearchView(
             }
 
             super.onPageFinished(view, url)
+        }
+
+        override fun onRenderProcessGone(
+            view: WebView?,
+            detail: RenderProcessGoneDetail?
+        ): Boolean {
+            // The renderer process died: this WebView is unusable and
+            // interacting with it again would crash the app, so detach
+            // and destroy it and report the event as handled (the check
+            // is WebKit 1.18's MissingOnRenderProcessGone lint).
+            (view?.parent as? ViewGroup)?.removeView(view)
+            view?.destroy()
+            return true
         }
     }
 
