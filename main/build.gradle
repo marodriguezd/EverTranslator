@@ -211,7 +211,7 @@ dependencies {
     implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.11.1'
     implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1'
     implementation "androidx.preference:preference-ktx:1.2.1"
-    implementation 'androidx.webkit:webkit:1.7.0'
+    implementation 'androidx.webkit:webkit:1.18.0'
     //noinspection GradleDynamicVersion
     testImplementation 'junit:junit:4.13.2'
     // Roborazzi + Robolectric (Apache-2.0, test scope only, nothing ships
@@ -234,7 +234,7 @@ dependencies {
     testImplementation "androidx.arch.core:core-testing:2.2.0"
 
     // Data store - preference
-    implementation "androidx.datastore:datastore-preferences:1.0.0"
+    implementation "androidx.datastore:datastore-preferences:1.3.0"
 
     // Navigation component
     implementation "androidx.navigation:navigation-fragment-ktx:$nav_version"
@@ -245,7 +245,7 @@ dependencies {
     androidTestImplementation "androidx.navigation:navigation-testing:$nav_version"
 
     // required to avoid crash on Android 12 API 31
-    implementation 'androidx.work:work-runtime-ktx:2.8.1'
+    implementation 'androidx.work:work-runtime-ktx:2.12.0'
 
     // Google MLKit - Text recognition v2
     // To recognize Latin script
