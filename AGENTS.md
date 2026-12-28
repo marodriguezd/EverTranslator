@@ -47,7 +47,7 @@ El estándar de la casa (prototipos = renders reales del código, nunca imágene
 Decisiones fijadas de la pieza (21 dic 2026):
 
 - **Roborazzi y no Paparazzi**: el plugin de Paparazzi 1.3.5 exige AGP 8.4.2/Gradle 8.6 contra el toolchain fijado del proyecto al adoptarlo (AGP 8.1.3/Gradle 8.3); el de Roborazzi es agnóstico de AGP. El plugin oficial de screenshot tests de AGP exige AGP 8.2+.
-- **SDK de render 35** aunque compileSdk sea 34: el android-all de la API 34 de Robolectric es internamente inconsistente (su `VirtualDeviceManager` referencia una clase que el propio build no trae y toda Activity muere al crearse); 35 es además el framework del dispositivo del mantenedor.
+- **SDK de render 35** (distinto del compileSdk 37.2): el android-all de la API 34 de Robolectric es internamente inconsistente (su `VirtualDeviceManager` referencia una clase que el propio build no trae y toda Activity muere al crearse); 35 es además el framework del dispositivo del mantenedor.
 - **Dos sustituciones de hoja al inflar**, solo en el test y documentadas en su KDoc: `GifImageView` → `ImageView` (su librería nativa no carga en JVM; se pierde la animación, no el resto de la pantalla) y `WebView` → `View` (Robolectric no tiene superficie de render para él).
 - **Jetifier desactivado** en `gradle.properties`: la app es AndroidX completa y el Jetifier no parsea los class files actuales de las dependencias de test (BouncyCastle de Robolectric).
 - En local, Robolectric necesita sus android-all sembrados en `~/.m2` (su descargador no atraviesa el proxy de esta máquina); en CI descarga normal. → entorno, no proyecto.
