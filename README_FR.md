@@ -51,13 +51,10 @@ Ni publicité ni télémétrie : ce fork a retiré les intégrations AdMob et Fi
 
 <div align="center">
 
-<img src="materials/PlayStore/device-2016-12-08-204259.jpg" width="240px" alt="Capture d'écran 1" />
-<img src="materials/PlayStore/device-2016-12-08-205120.jpg" width="240px" alt="Capture d'écran 2" />
-<img src="materials/PlayStore/device-2016-12-08-205741.jpg" width="240px" alt="Capture d'écran 3" />
-<img src="materials/PlayStore/screenshot_launch.png" width="240px" alt="Capture d'écran 4" />
-<img src="materials/PlayStore/screenshot_floating_bar.png" width="240px" alt="Capture d'écran 5" />
-<img src="materials/PlayStore/screenshot_ocr_region.png" width="240px" alt="Capture d'écran 6" />
-<img src="materials/PlayStore/screenshot_settings.png" width="240px" alt="Capture d'écran 7" />
+<img src="materials/PlayStore/screenshot_launch.jpg" width="240px" alt="Écran de démarrage — autorisation de capture d'écran" />
+<img src="materials/PlayStore/screenshot_ocr_region.jpg" width="240px" alt="Barre flottante et sélection de la zone OCR" />
+<img src="materials/PlayStore/screenshot_result.jpg" width="240px" alt="Panneau du résultat de traduction" />
+<img src="materials/PlayStore/screenshot_settings.jpg" width="240px" alt="Paramètres" />
 
 </div>
 

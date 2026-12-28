@@ -51,13 +51,10 @@ Sin anuncios y sin telemetría: este fork eliminó las integraciones de AdMob y 
 
 <div align="center">
 
-<img src="materials/PlayStore/device-2016-12-08-204259.jpg" width="240px" alt="Captura 1" />
-<img src="materials/PlayStore/device-2016-12-08-205120.jpg" width="240px" alt="Captura 2" />
-<img src="materials/PlayStore/device-2016-12-08-205741.jpg" width="240px" alt="Captura 3" />
-<img src="materials/PlayStore/screenshot_launch.png" width="240px" alt="Captura 4" />
-<img src="materials/PlayStore/screenshot_floating_bar.png" width="240px" alt="Captura 5" />
-<img src="materials/PlayStore/screenshot_ocr_region.png" width="240px" alt="Captura 6" />
-<img src="materials/PlayStore/screenshot_settings.png" width="240px" alt="Captura 7" />
+<img src="materials/PlayStore/screenshot_launch.jpg" width="240px" alt="Pantalla de inicio — permiso de captura de pantalla" />
+<img src="materials/PlayStore/screenshot_ocr_region.jpg" width="240px" alt="Barra flotante y selección de la región OCR" />
+<img src="materials/PlayStore/screenshot_result.jpg" width="240px" alt="Panel con el resultado de la traducción" />
+<img src="materials/PlayStore/screenshot_settings.jpg" width="240px" alt="Ajustes" />
 
 </div>
 
