@@ -9,7 +9,7 @@
 [![Última versión](https://img.shields.io/github/v/release/marodriguezd/EverTranslator?style=for-the-badge&color=007ACC&logo=github)](https://github.com/marodriguezd/EverTranslator/releases/latest)
 [![Estado de la compilación](https://img.shields.io/github/actions/workflow/status/marodriguezd/EverTranslator/ci.yml?branch=master&style=for-the-badge&logo=github-actions&logoColor=white)](https://github.com/marodriguezd/EverTranslator/actions/workflows/ci.yml)
 [![Licencia: GPL v3](https://img.shields.io/badge/License-GPL_v3-blue.svg?style=for-the-badge)](LICENSE)
-[![Plataforma](https://img.shields.io/badge/Platform-Android%205.0%2B-green.svg?style=for-the-badge&logo=android)](https://developer.android.com)
+[![Plataforma](https://img.shields.io/badge/Platform-Android%207.0%2B-green.svg?style=for-the-badge&logo=android)](https://developer.android.com)
 
 </div>
 
@@ -42,7 +42,7 @@ Sin anuncios y sin telemetría: este fork eliminó las integraciones de AdMob y 
 
 ## Requisitos y permisos
 
-- Android 5.0 (API 21) o superior.
+- Android 7.0 (API 24) o superior.
 - Permiso de «mostrar sobre otras aplicaciones», para la barra flotante.
 - Captura de pantalla (MediaProjection), que se solicita al iniciar la barra.
 - Acceso a la red, solo para los proveedores en línea y para descargar los modelos de traducción y los archivos de datos de Tesseract.

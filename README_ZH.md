@@ -9,7 +9,7 @@
 [![最新版本](https://img.shields.io/github/v/release/marodriguezd/EverTranslator?style=for-the-badge&color=007ACC&logo=github)](https://github.com/marodriguezd/EverTranslator/releases/latest)
 [![构建状态](https://img.shields.io/github/actions/workflow/status/marodriguezd/EverTranslator/ci.yml?branch=master&style=for-the-badge&logo=github-actions&logoColor=white)](https://github.com/marodriguezd/EverTranslator/actions/workflows/ci.yml)
 [![许可证：GPL v3](https://img.shields.io/badge/License-GPL_v3-blue.svg?style=for-the-badge)](LICENSE)
-[![平台](https://img.shields.io/badge/Platform-Android%205.0%2B-green.svg?style=for-the-badge&logo=android)](https://developer.android.com)
+[![平台](https://img.shields.io/badge/Platform-Android%207.0%2B-green.svg?style=for-the-badge&logo=android)](https://developer.android.com)
 
 </div>
 
@@ -42,7 +42,7 @@ Android 会要求为打开 APK 的浏览器或文件管理器授予“安装未�
 
 ## 系统要求与权限
 
-- Android 5.0（API 21）或更高版本。
+- Android 7.0（API 24）或更高版本。
 - “在其他应用上层显示”权限，用于悬浮工具栏。
 - 屏幕截取（MediaProjection），在工具栏启动时请求。
 - 网络访问，仅供在线提供方以及下载翻译模型和 Tesseract 数据文件使用。
