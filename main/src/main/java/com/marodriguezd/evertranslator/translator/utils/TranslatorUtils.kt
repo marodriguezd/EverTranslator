@@ -31,17 +31,15 @@ abstract class TranslatorUtils {
         launch(context, text)
     }
 
-    protected fun getLaunchIntent(text: String): Intent {
-        return Intent().apply {
-            type = "text/plain"
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+    protected fun getLaunchIntent(text: String): Intent = Intent().apply {
+        type = "text/plain"
+        flags = Intent.FLAG_ACTIVITY_NEW_TASK
 
-            // Only few apps support Intent.ACTION_TRANSLATE
-            action = Intent.ACTION_PROCESS_TEXT
-            putExtra(Intent.EXTRA_PROCESS_TEXT, text)
-            if (packageName.isNotBlank())
-                setPackage(packageName)
-        }
+        // Only few apps support Intent.ACTION_TRANSLATE
+        action = Intent.ACTION_PROCESS_TEXT
+        putExtra(Intent.EXTRA_PROCESS_TEXT, text)
+        if (packageName.isNotBlank())
+            setPackage(packageName)
     }
 
     open fun launch(context: Context, text: String) {
@@ -58,14 +56,12 @@ abstract class TranslatorUtils {
         }
     }
 
-    private fun getPackageInfo(): String? {
-        return Utils.getPackageInfo(packageName)?.let {
-            val code =
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode
-                else it.versionCode.toLong()
-            val name = it.versionName
-            "$name($code)"
-        }
+    private fun getPackageInfo(): String? = Utils.getPackageInfo(packageName)?.let {
+        val code =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode
+            else it.versionCode.toLong()
+        val name = it.versionName
+        "$name($code)"
     }
 
     open fun checkIsInstalled(): Boolean {
