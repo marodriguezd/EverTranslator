@@ -59,7 +59,10 @@ object BitmapCache {
             return false
         }
 
-        val targetConfig = config ?: this.config
+        // Bitmap.getConfig() is @Nullable in the SDK 37 stubs: with no
+        // requested config and no config of its own, the bitmap's byte
+        // size cannot be computed, so it cannot serve as the reuse target.
+        val targetConfig = config ?: this.config ?: return false
         val byteCount = width * height * targetConfig.getBytesPerPixel()
         return byteCount <= this.allocationByteCount
     }

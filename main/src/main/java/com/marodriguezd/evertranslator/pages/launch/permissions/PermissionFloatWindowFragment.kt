@@ -69,7 +69,6 @@ class PermissionFloatWindowFragment : Fragment(R.layout.permission_float_window_
         }
 
     private fun goCaptureScreenPage() {
-        val action = PermissionFloatWindowFragmentDirections.actionRequestCaptureScreenPage()
-        findNavController().navigate(action)
+        findNavController().navigate(R.id.action_requestCaptureScreenPage)
     }
 }
