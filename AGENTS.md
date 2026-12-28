@@ -1,6 +1,6 @@
 # AGENTS.md — EverTranslator
 
-Traductor de pantalla Android (Kotlin): burbuja overlay + MediaProjection + OCR on-device (ML Kit / Tesseract) + traducción. Fork GPL-3.0 de FireMaples/EverTranslator; la atribución vive en `NOTICE.md`.
+Traductor de pantalla Android (Kotlin): burbuja overlay + MediaProjection + OCR on-device (ML Kit / Tesseract) + traducción. Fork GPL-3.0 de FireMaples/EverTranslator; la atribución vive en `NOTICE.md` y en la pantalla «Acerca de · Licencias» de la propia app (`floatings/licenses/`), que lee sus textos de `assets/licenses/`.
 
 Toda regla mecanizable vive como mecanismo y este manual solo la referencia. Lo no mecanizable va marcado «solo disciplina». Si el manual y el código discrepan, manda el código y el manual se corrige en la misma tarea.
 
@@ -10,7 +10,7 @@ Toda regla mecanizable vive como mecanismo y este manual solo la referencia. Lo 
 ./gauntlet.sh
 ```
 
-1. **Formato** — `:main:ktlintCheck` (ktlint CLI 1.2.1 como tarea JavaExec en `main/build.gradle`; estilo en `main/.editorconfig`). Lo preexistente vive en `main/ktlint-baseline.xml`; toda violación nueva falla. Regenerar la baseline (borrar el fichero y correr `:main:ktlintGenerateBaseline`) solo al adoptar una versión nueva, nunca para tapar una violación propia.
+1. **Formato** — `:main:ktlintCheck` (ktlint CLI 1.8.0 como tarea JavaExec en `main/build.gradle`; estilo en `main/.editorconfig`). Lo preexistente vive en `main/ktlint-baseline.xml`; toda violación nueva falla. Regenerar la baseline (borrar el fichero y correr `:main:ktlintGenerateBaseline`) solo al adoptar una versión nueva, nunca para tapar una violación propia.
 2. **Análisis** — `:main:lintDevDebug` con `warningsAsErrors`: lo preexistente vive en `main/lint-baseline.xml`; todo aviso nuevo falla.
 3. **Tests unitarios** — `:main:testDevDebugUnitTest`, suite al 100% en verde.
 4. **Guardarraíles** — `GuardrailsTest` (también corre dentro de la suite; el paso 4 lo aísla para que el fallo se vea).
@@ -42,7 +42,7 @@ Ninguna skill vendored se edita en su sitio: se actualiza re-vendorizando desde 
 
 ## Previews: renders dorados de todas las pantallas
 
-El estándar de la casa (prototipos = renders reales del código, nunca imágenes generadas) se cumple en este proyecto Views/XML con **Roborazzi 1.82.0 + Robolectric 4.18.1** (solo test; nada entra en el APK): `main/src/test/java/com/marodriguezd/evertranslator/previews/AppScreensScreenshotTest.kt` renderiza **las 19 pantallas** (los 19 layouts de `res/layout`; la de ajustes ejecuta la `SettingActivity` real, cuyo fragmento aloja la pantalla de preferencias) en modo noche, locale por defecto y tamaño/densidad Pixel 5, y las imágenes doradas viven en `main/src/test/snapshots`. La puerta 3 del Gauntlet las **verifica** en cada corrida (propiedades `roborazzi.test.verify`/`roborazzi.output.dir` fijadas en `main/build.gradle`); tras un cambio visual intencionado se re-graban con `./gradlew :main:recordRoborazziDevDebug` y el diff se revisa como cualquier cambio. Toda pantalla nueva entra en el catálogo en el mismo cambio que la crea. → solo disciplina.
+El estándar de la casa (prototipos = renders reales del código, nunca imágenes generadas) se cumple en este proyecto Views/XML con **Roborazzi 1.84.0 + Robolectric 4.18.1** (solo test; nada entra en el APK): `main/src/test/java/com/marodriguezd/evertranslator/previews/AppScreensScreenshotTest.kt` renderiza **las 20 pantallas** (los 20 layouts de `res/layout`; la de ajustes ejecuta la `SettingActivity` real, cuyo fragmento aloja la pantalla de preferencias) en modo noche, locale por defecto y tamaño/densidad Pixel 5, y las imágenes doradas viven en `main/src/test/snapshots`. La puerta 3 del Gauntlet las **verifica** en cada corrida (propiedades `roborazzi.test.verify`/`roborazzi.output.dir` fijadas en `main/build.gradle`); tras un cambio visual intencionado se re-graban con `./gradlew :main:recordRoborazziDevDebug` y el diff se revisa como cualquier cambio. Toda pantalla nueva entra en el catálogo en el mismo cambio que la crea. → solo disciplina.
 
 Decisiones fijadas de la pieza (21 dic 2026):
 
@@ -54,7 +54,7 @@ Decisiones fijadas de la pieza (21 dic 2026):
 
 ## Sistema visual de la casa (finura visual, 23 dic 2026)
 
-La app no usa Compose: el sistema visual vive en recursos y temas, y es el de la flota (Verdigrís de Mountain) sobre Material Components 1.11 (decisión D1: no se sube a 1.14; eso sería una decisión de toolchain aparte).
+La app no usa Compose: el sistema visual vive en recursos y temas, y es el de la flota (Verdigrís de Mountain) sobre Material Components 1.14 (la retención en 1.11 de la decisión D1 de finura quedó levantada por la decisión 2 de la oleada 4, que lo subió en su paso 5f con los dorados verificados sin cambios).
 
 - **Color:** los roles M3 de los `colors.xml` (claro y noche) de la pasada Verdigrís; los alias legados (`background`, `foreground`, `foregroundSecond`) apuntan a roles, nunca a hex nuevos sueltos. El neón de upstream está retirado: la selección de pantalla y las cajas de OCR pintan con los roles (primario/secundario/terciario con los alphas de siempre).
 - **Forma:** tokens `ShapeAppearance.EverTranslator.*` (Card 20dp, Button 16dp, Tile 10dp) sobre los componentes nativos. Regla de la cápsula: un clicable no lleva radio ≥ mitad de su altura salvo elemento visual único. Los `<shape>` con esquinas dibujados a mano están prohibidos para clicables → guardarraíl «clickable corners come from shape appearances, not hand-drawn shapes»; la única excepción viva es `bg_web_view.xml`, marco de contenedor (no clicable) con el radio Tile y el rol outline.
