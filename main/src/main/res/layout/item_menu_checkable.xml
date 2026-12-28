@@ -12,4 +12,4 @@
     android:theme="@style/Theme.EverTranslator"
     tools:checked="true"
     tools:text="Selection"
-    tools:targetApi="m" />
+    />

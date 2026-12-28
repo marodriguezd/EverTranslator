@@ -1,6 +1,5 @@
 package com.marodriguezd.evertranslator.translator.utils
 
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -38,22 +37,10 @@ abstract class TranslatorUtils {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK
 
             // Only few apps support Intent.ACTION_TRANSLATE
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                action = Intent.ACTION_PROCESS_TEXT
-                putExtra(Intent.EXTRA_PROCESS_TEXT, text)
-                if (packageName.isNotBlank())
-                    setPackage(packageName)
-            } else {
-                action = Intent.ACTION_SEND
-                putExtra(Intent.EXTRA_TEXT, text)
-                putExtra("key_text_input", text)
-                putExtra("key_text_output", "")
-                putExtra("key_language_from", "auto")
-                putExtra("key_language_to", "")
-                putExtra("key_suggest_translation", "")
-                putExtra("key_from_floating_window", false)
-                component = ComponentName(packageName, targetActivityName)
-            }
+            action = Intent.ACTION_PROCESS_TEXT
+            putExtra(Intent.EXTRA_PROCESS_TEXT, text)
+            if (packageName.isNotBlank())
+                setPackage(packageName)
         }
     }
 

@@ -1,17 +1,14 @@
 package com.marodriguezd.evertranslator.utils
 
 import android.content.Intent
-import android.os.Build
 import android.os.IBinder
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
-import androidx.annotation.RequiresApi
 import kotlinx.coroutines.*
 import com.marodriguezd.evertranslator.floatings.manager.FloatingStateManager
 import com.marodriguezd.evertranslator.pages.launch.LaunchActivity
 import com.marodriguezd.evertranslator.screenshot.ScreenExtractor
 
-@RequiresApi(Build.VERSION_CODES.N)
 class QuickTileService : TileService() {
     private val logger: Logger by lazy { Logger(QuickTileService::class) }
 

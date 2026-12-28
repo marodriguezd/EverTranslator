@@ -14,4 +14,4 @@
     android:textColor="@color/foregroundSecond"
     android:theme="@style/Theme.EverTranslator"
     tools:text="Selection"
-    tools:targetApi="m" />
+    />
