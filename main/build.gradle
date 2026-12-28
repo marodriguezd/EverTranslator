@@ -288,8 +288,8 @@ dependencies {
 //    implementation 'com.chibatching.kotpref:preference-screen-dsl:2.13.1'
 
     // Retrofit
-    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
-    implementation 'com.squareup.retrofit2:converter-moshi:2.9.0'
+    implementation 'com.squareup.retrofit2:retrofit:3.0.0'
+    implementation 'com.squareup.retrofit2:converter-moshi:3.0.0'
     implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
 
     // Tesseract
