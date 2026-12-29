@@ -80,11 +80,40 @@ object GoogleMLKitModelManager {
         return true
     }
 
-    private suspend fun checkResources(langList: List<String>): List<String> =
+    private suspend fun checkResources(langList: List<String>): List<String> {
+        val downloaded = try {
+            downloadedLanguageCodes()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // ML Kit's bulk enumeration of the downloaded models fails
+            // inside the library on a cold model store (translate
+            // 17.0.3: getDownloadedModels dies with an NPE before any
+            // model exists; seen on device on the cold installs of
+            // 29 Dec 2026, 2/2). This check only needs the languages
+            // in langList, so fall back to asking for each one; a
+            // failure there is a real error and propagates as before.
+            return langList.filterNot { isModelDownloaded(it) }
+        }
+        return langList - downloaded
+    }
+
+    private suspend fun downloadedLanguageCodes(): Set<String> =
         suspendCancellableCoroutine {
             remoteModelManager.getDownloadedModels(TranslateRemoteModel::class.java)
                 .addOnSuccessListener { modelList ->
-                    if (it.isActive) it.resume(langList - modelList.map { it.language }.toSet())
+                    if (it.isActive) it.resume(modelList.map { it.language }.toSet())
+                }
+                .addOnFailureListener { e ->
+                    if (it.isActive) it.resumeWithException(e)
+                }
+        }
+
+    private suspend fun isModelDownloaded(lang: String): Boolean =
+        suspendCancellableCoroutine {
+            remoteModelManager.isModelDownloaded(TranslateRemoteModel.Builder(lang).build())
+                .addOnSuccessListener { downloaded ->
+                    if (it.isActive) it.resume(downloaded)
                 }
                 .addOnFailureListener { e ->
                     if (it.isActive) it.resumeWithException(e)
