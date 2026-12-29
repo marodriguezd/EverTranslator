@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import androidx.core.content.ContextCompat
 import com.marodriguezd.evertranslator.CoreApplication
 import com.marodriguezd.evertranslator.floatings.ViewHolderService
 
@@ -28,9 +29,14 @@ class SamsungSpenInsertedReceiver : BroadcastReceiver() {
                 receiver = SamsungSpenInsertedReceiver()
             }
 
-            context.registerReceiver(
+            // The S Pen insert broadcast is sent by the system, so the receiver
+            // stays not exported; since targetSdk 34 the flag is mandatory and
+            // registering without it crashes the service on start.
+            ContextCompat.registerReceiver(
+                context,
                 receiver,
-                IntentFilter(ACTION_SAMSUNG_SPEN_INSERT)
+                IntentFilter(ACTION_SAMSUNG_SPEN_INSERT),
+                ContextCompat.RECEIVER_NOT_EXPORTED
             )
             isRegistered = true
 
