@@ -709,7 +709,7 @@
         <error line="12" column="53" source="standard:trailing-comma-on-declaration-site" />
     </file>
     <file name="src/main/java/com/marodriguezd/evertranslator/widgets/HomeButtonWatcher.kt">
-        <error line="24" column="68" source="standard:trailing-comma-on-call-site" />
+        <error line="25" column="68" source="standard:trailing-comma-on-call-site" />
     </file>
     <file name="src/main/java/com/marodriguezd/evertranslator/widgets/WordBreakTextView.kt">
         <error line="18" column="23" source="standard:parameter-list-wrapping" />
