@@ -98,27 +98,25 @@ object GoogleMLKitModelManager {
         return langList - downloaded
     }
 
-    private suspend fun downloadedLanguageCodes(): Set<String> =
-        suspendCancellableCoroutine {
-            remoteModelManager.getDownloadedModels(TranslateRemoteModel::class.java)
-                .addOnSuccessListener { modelList ->
-                    if (it.isActive) it.resume(modelList.map { it.language }.toSet())
-                }
-                .addOnFailureListener { e ->
-                    if (it.isActive) it.resumeWithException(e)
-                }
-        }
+    private suspend fun downloadedLanguageCodes(): Set<String> = suspendCancellableCoroutine {
+        remoteModelManager.getDownloadedModels(TranslateRemoteModel::class.java)
+            .addOnSuccessListener { modelList ->
+                if (it.isActive) it.resume(modelList.map { it.language }.toSet())
+            }
+            .addOnFailureListener { e ->
+                if (it.isActive) it.resumeWithException(e)
+            }
+    }
 
-    private suspend fun isModelDownloaded(lang: String): Boolean =
-        suspendCancellableCoroutine {
-            remoteModelManager.isModelDownloaded(TranslateRemoteModel.Builder(lang).build())
-                .addOnSuccessListener { downloaded ->
-                    if (it.isActive) it.resume(downloaded)
-                }
-                .addOnFailureListener { e ->
-                    if (it.isActive) it.resumeWithException(e)
-                }
-        }
+    private suspend fun isModelDownloaded(lang: String): Boolean = suspendCancellableCoroutine {
+        remoteModelManager.isModelDownloaded(TranslateRemoteModel.Builder(lang).build())
+            .addOnSuccessListener { downloaded ->
+                if (it.isActive) it.resume(downloaded)
+            }
+            .addOnFailureListener { e ->
+                if (it.isActive) it.resumeWithException(e)
+            }
+    }
 
     /**
      * Maps ISO-639-1 codes to the human readable language names declared in resources,
