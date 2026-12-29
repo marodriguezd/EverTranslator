@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import androidx.core.content.ContextCompat
 import com.marodriguezd.evertranslator.utils.Logger
 
 /**
@@ -30,7 +31,15 @@ class HomeButtonWatcher(
     fun startWatch() {
         if (watching) return
 
-        context.registerReceiver(receiver, filter)
+        // ACTION_CLOSE_SYSTEM_DIALOGS is broadcast by the system; other apps
+        // must not be able to spoof it, so the receiver stays not exported.
+        // The flag is mandatory since targetSdk 34: registering without it
+        // crashes the process when the result panel first attaches (H3,
+        // device evidence 29 Dec 2026).
+        ContextCompat.registerReceiver(
+            context, receiver, filter,
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
         watching = true
     }
 
