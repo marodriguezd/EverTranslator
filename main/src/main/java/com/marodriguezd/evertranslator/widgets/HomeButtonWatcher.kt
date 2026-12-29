@@ -37,7 +37,9 @@ class HomeButtonWatcher(
         // crashes the process when the result panel first attaches (H3,
         // device evidence 29 Dec 2026).
         ContextCompat.registerReceiver(
-            context, receiver, filter,
+            context,
+            receiver,
+            filter,
             ContextCompat.RECEIVER_NOT_EXPORTED
         )
         watching = true
