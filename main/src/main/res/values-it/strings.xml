@@ -79,13 +79,8 @@
     <string name="text_ocr_text">Testo OCR</string>
     <string name="text_translated_text">Testo tradotto</string>
     <string name="text_translated_by">tradotto da</string>
-    <string name="msg_models_to_download">Questi modelli linguistici non sono ancora stati scaricati. Vuoi scaricarli adesso?</string>
     <string name="msg_downloading_language_models">Download dei modelli linguistici. Tieni l\'app aperta fino al completamento.</string>
     <string name="msg_downloading_current_model">Download: %1$s</string>
-    <string name="msg_download_progress_count">Modello %1$d di %2$d</string>
-    <string name="msg_download_pending_models">In attesa: %1$s</string>
-    <string name="msg_download_completed_models">Completati: %1$s</string>
-    <string name="msg_resouces_downloaded">Risorse scaricate, tocca OK per continuare.</string>
     <string name="msg_select_lang_in_translate_app">Seleziona la lingua di traduzione in [%s]</string>
     <string name="msg_ocr_only_mode_hint">La selezione della lingua di traduzione non è disponibile nella modalità solo OCR</string>
     <string name="text_request_permission">Richiedi autorizzazione</string>
@@ -105,10 +100,7 @@
     <string name="title_version_history">Cronologia versioni</string>
     <string name="title_error">Errore</string>
     <string name="title_guide">Come si usa</string>
-    <string name="title_failed_to_check_resources">Impossibile controllare le risorse</string>
-    <string name="title_download">Download</string>
     <string name="title_resources_downloading">Download delle risorse</string>
-    <string name="title_resouces_downloaded">Risorse scaricate</string>
     <string name="title_downloading_resouces_failed">Download delle risorse non riuscito</string>
     <string name="title_result_window_font_size_adjuster">Regola la dimensione del carattere</string>
 

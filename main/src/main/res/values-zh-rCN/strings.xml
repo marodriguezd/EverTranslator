@@ -79,13 +79,8 @@
     <string name="text_ocr_text">OCR 文本</string>
     <string name="text_translated_text">译文</string>
     <string name="text_translated_by">翻译来源</string>
-    <string name="msg_models_to_download">以下语言模型尚未下载。现在下载吗？</string>
     <string name="msg_downloading_language_models">正在下载语言模型。请保持应用打开，直到下载完成。</string>
     <string name="msg_downloading_current_model">正在下载：%1$s</string>
-    <string name="msg_download_progress_count">第 %1$d 个模型，共 %2$d 个</string>
-    <string name="msg_download_pending_models">待下载：%1$s</string>
-    <string name="msg_download_completed_models">已完成：%1$s</string>
-    <string name="msg_resouces_downloaded">资源已下载，点击确定继续。</string>
     <string name="msg_select_lang_in_translate_app">请在 [%s] 中选择翻译语言</string>
     <string name="msg_ocr_only_mode_hint">仅 OCR 模式下无法选择翻译语言</string>
     <string name="text_request_permission">请求权限</string>
@@ -105,10 +100,7 @@
     <string name="title_version_history">版本历史</string>
     <string name="title_error">错误</string>
     <string name="title_guide">使用方法</string>
-    <string name="title_failed_to_check_resources">检查资源失败</string>
-    <string name="title_download">下载</string>
     <string name="title_resources_downloading">正在下载资源</string>
-    <string name="title_resouces_downloaded">资源已下载</string>
     <string name="title_downloading_resouces_failed">下载资源失败</string>
     <string name="title_result_window_font_size_adjuster">调整字号</string>
 
