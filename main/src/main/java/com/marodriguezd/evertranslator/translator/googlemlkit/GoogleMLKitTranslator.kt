@@ -1,12 +1,20 @@
 package com.marodriguezd.evertranslator.translator.googlemlkit
 
+import com.google.mlkit.common.model.DownloadConditions
 import com.google.mlkit.nl.translate.TranslateLanguage
 import com.google.mlkit.nl.translate.Translation
 import com.google.mlkit.nl.translate.TranslatorOptions
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeoutOrNull
 import com.marodriguezd.evertranslator.R
+import com.marodriguezd.evertranslator.floatings.dialog.DialogView
+import com.marodriguezd.evertranslator.log.EventLog
 import com.marodriguezd.evertranslator.pref.AppPref
 import com.marodriguezd.evertranslator.translator.TranslationLanguage
 import com.marodriguezd.evertranslator.translator.TranslationProviderType
@@ -18,6 +26,9 @@ import com.marodriguezd.evertranslator.utils.firstPart
 object GoogleMLKitTranslator : Translator {
     override val type: TranslationProviderType
         get() = TranslationProviderType.GoogleMLKit
+
+    private const val DOWNLOAD_SITE = "GoogleMLKit"
+    private const val MODEL_ENSURE_GRACE_MS = 500L
 
     private val clientLock = Any()
     private var currentClient: ClientHolder? = null
@@ -89,12 +100,119 @@ object GoogleMLKitTranslator : Translator {
     }
 
     override suspend fun checkEnvironment(): Boolean {
-        val langList = supportedLanguages().filter {
-            it.code.firstPart() == AppPref.selectedOCRLangCode.firstPart()
-                    || it.code.firstPart() == AppPref.selectedTranslationLangCode.firstPart()
-        }.map { it.code.value }.toList()
+        val sourceLang =
+            TranslateLanguage.fromLanguageTag(AppPref.selectedOCRLangCode.firstPart())
+        val targetLang = supportedLanguages().firstOrNull { it.selected }?.code?.let {
+            TranslateLanguage.fromLanguageTag(it.value)
+        }
 
-        return GoogleMLKitModelManager.checkTranslationResources(langList)
+        // Pairs that cannot be resolved, and same-language pairs, need no
+        // model download: translate() reports its own error for them, as
+        // it did when the old model check found nothing to download.
+        if (sourceLang == null || targetLang == null || sourceLang == targetLang) {
+            return true
+        }
+
+        val holder = acquireClient("${sourceLang}_$targetLang", sourceLang, targetLang)
+        return try {
+            ensureModelDownloaded(holder.client, sourceLang, targetLang)
+        } finally {
+            releaseClient(holder)
+        }
+    }
+
+    /**
+     * Makes sure the pair's translation model is on the device, through
+     * the Translator client itself (downloadModelIfNeeded). The route
+     * through RemoteModelManager is gone: its model queries fail inside
+     * ML Kit on a cold model store (H2, device evidence 29 Dec 2026),
+     * while the client route is the library's own supported path.
+     *
+     * What the user sees: a model that is already downloaded completes
+     * the task inside the grace window and no dialog ever appears. A
+     * real download outlives the window and gets the indeterminate
+     * progress dialog; cancelling it aborts the wait (the library keeps
+     * downloading in the background, and the next attempt finds the
+     * model or waits again). A failure always ends in the error dialog,
+     * never in silence.
+     */
+    private suspend fun ensureModelDownloaded(
+        client: com.google.mlkit.nl.translate.Translator,
+        sourceLang: String,
+        targetLang: String
+    ): Boolean = coroutineScope {
+        val download = async { downloadModel(client) }
+        val pair = "$sourceLang,$targetLang"
+
+        val finishedInGrace = try {
+            withTimeoutOrNull(MODEL_ENSURE_GRACE_MS) {
+                download.await()
+                true
+            } ?: false
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            EventLog.logException(e)
+            showDownloadFailedDialog(e)
+            return@coroutineScope false
+        }
+        if (finishedInGrace) return@coroutineScope true
+
+        EventLog.logStartDownloadOCRFile(pair, DOWNLOAD_SITE)
+        val dialog = DialogView(context).apply {
+            setTitle(context.getString(R.string.title_resources_downloading))
+            setMessage(context.getString(R.string.msg_downloading_language_models))
+            setIndeterminateDownloadProgress()
+            setDialogType(DialogView.DialogType.CANCEL_ONLY)
+            setCancelByClickingOutside(false)
+            onButtonCancelClicked = { download.cancel() }
+            attachToScreen()
+        }
+
+        try {
+            download.await()
+            dialog.detachFromScreen()
+            EventLog.logOCRFileDownloadFinished()
+            true
+        } catch (e: CancellationException) {
+            dialog.detachFromScreen()
+            // The dialog's cancel button cancels the download wait;
+            // only a cancellation of this coroutine itself propagates.
+            if (isActive) {
+                false
+            } else {
+                throw e
+            }
+        } catch (e: Exception) {
+            dialog.detachFromScreen()
+            EventLog.logException(e)
+            EventLog.logOCRFileDownloadFailed(
+                pair,
+                DOWNLOAD_SITE,
+                e.localizedMessage ?: e.message
+            )
+            showDownloadFailedDialog(e)
+            false
+        }
+    }
+
+    private suspend fun downloadModel(client: com.google.mlkit.nl.translate.Translator) =
+        suspendCancellableCoroutine { c ->
+            client
+                .downloadModelIfNeeded(DownloadConditions.Builder().build())
+                .addOnSuccessListener {
+                    if (c.isActive) c.resume(Unit)
+                }.addOnFailureListener { e ->
+                    if (c.isActive) c.resumeWithException(e)
+                }
+        }
+
+    private fun showDownloadFailedDialog(e: Exception) {
+        DialogView(context).apply {
+            setTitle(context.getString(R.string.title_downloading_resouces_failed))
+            setMessage(e.localizedMessage ?: context.getString(R.string.error_unknown))
+            setDialogType(DialogView.DialogType.CONFIRM_ONLY)
+        }.attachToScreen()
     }
 
     override suspend fun translate(text: String, sourceLangCode: LangCode): TranslationResult {

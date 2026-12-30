@@ -79,13 +79,8 @@
     <string name="text_ocr_text">OCR-Text</string>
     <string name="text_translated_text">Übersetzter Text</string>
     <string name="text_translated_by">übersetzt von</string>
-    <string name="msg_models_to_download">Diese Sprachmodelle wurden noch nicht heruntergeladen. Möchten Sie sie jetzt herunterladen?</string>
     <string name="msg_downloading_language_models">Sprachmodelle werden heruntergeladen. Bitte lassen Sie die App geöffnet, bis der Vorgang abgeschlossen ist.</string>
     <string name="msg_downloading_current_model">Wird heruntergeladen: %1$s</string>
-    <string name="msg_download_progress_count">Modell %1$d von %2$d</string>
-    <string name="msg_download_pending_models">Ausstehend: %1$s</string>
-    <string name="msg_download_completed_models">Abgeschlossen: %1$s</string>
-    <string name="msg_resouces_downloaded">Ressourcen heruntergeladen, tippen Sie auf OK, um fortzufahren.</string>
     <string name="msg_select_lang_in_translate_app">Wählen Sie die Übersetzungssprache in [%s]</string>
     <string name="msg_ocr_only_mode_hint">Die Auswahl der Übersetzungssprache ist im Nur-OCR-Modus nicht verfügbar</string>
     <string name="text_request_permission">Berechtigung anfordern</string>
@@ -105,10 +100,7 @@
     <string name="title_version_history">Versionsverlauf</string>
     <string name="title_error">Fehler</string>
     <string name="title_guide">Anleitung</string>
-    <string name="title_failed_to_check_resources">Ressourcen konnten nicht geprüft werden</string>
-    <string name="title_download">Herunterladen</string>
     <string name="title_resources_downloading">Ressourcen werden heruntergeladen</string>
-    <string name="title_resouces_downloaded">Ressourcen heruntergeladen</string>
     <string name="title_downloading_resouces_failed">Herunterladen der Ressourcen fehlgeschlagen</string>
     <string name="title_result_window_font_size_adjuster">Schriftgröße anpassen</string>
 
