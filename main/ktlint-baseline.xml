@@ -567,22 +567,22 @@
     </file>
     <file name="src/main/java/com/marodriguezd/evertranslator/translator/googlemlkit/GoogleMLKitTranslator.kt">
         <error line="3" column="1" source="standard:import-ordering" />
-        <error line="224" column="59" source="standard:argument-list-wrapping" />
-        <error line="224" column="84" source="standard:argument-list-wrapping" />
-        <error line="224" column="101" source="standard:max-line-length" />
-        <error line="224" column="121" source="standard:argument-list-wrapping" />
-        <error line="224" column="122" source="standard:argument-list-wrapping" />
-        <error line="226" column="59" source="standard:argument-list-wrapping" />
-        <error line="226" column="84" source="standard:argument-list-wrapping" />
-        <error line="226" column="101" source="standard:max-line-length" />
-        <error line="226" column="146" source="standard:argument-list-wrapping" />
-        <error line="226" column="147" source="standard:argument-list-wrapping" />
-        <error line="228" column="59" source="standard:argument-list-wrapping" />
-        <error line="228" column="84" source="standard:argument-list-wrapping" />
-        <error line="228" column="101" source="standard:max-line-length" />
-        <error line="228" column="146" source="standard:argument-list-wrapping" />
-        <error line="228" column="147" source="standard:argument-list-wrapping" />
-        <error line="249" column="33" source="standard:argument-list-wrapping" />
+        <error line="223" column="59" source="standard:argument-list-wrapping" />
+        <error line="223" column="84" source="standard:argument-list-wrapping" />
+        <error line="223" column="101" source="standard:max-line-length" />
+        <error line="223" column="121" source="standard:argument-list-wrapping" />
+        <error line="223" column="122" source="standard:argument-list-wrapping" />
+        <error line="225" column="59" source="standard:argument-list-wrapping" />
+        <error line="225" column="84" source="standard:argument-list-wrapping" />
+        <error line="225" column="101" source="standard:max-line-length" />
+        <error line="225" column="146" source="standard:argument-list-wrapping" />
+        <error line="225" column="147" source="standard:argument-list-wrapping" />
+        <error line="227" column="59" source="standard:argument-list-wrapping" />
+        <error line="227" column="84" source="standard:argument-list-wrapping" />
+        <error line="227" column="101" source="standard:max-line-length" />
+        <error line="227" column="146" source="standard:argument-list-wrapping" />
+        <error line="227" column="147" source="standard:argument-list-wrapping" />
+        <error line="248" column="33" source="standard:argument-list-wrapping" />
     </file>
     <file name="src/main/java/com/marodriguezd/evertranslator/translator/mymemory/MyMemoryAPIService.kt">
         <error line="14" column="33" source="standard:trailing-comma-on-declaration-site" />
