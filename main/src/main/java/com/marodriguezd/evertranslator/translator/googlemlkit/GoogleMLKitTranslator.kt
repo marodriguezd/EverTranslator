@@ -195,14 +195,13 @@ object GoogleMLKitTranslator : Translator {
         }
     }
 
-    private suspend fun downloadModel(
-        client: com.google.mlkit.nl.translate.Translator) =
+    private suspend fun downloadModel(client: com.google.mlkit.nl.translate.Translator) =
         suspendCancellableCoroutine { c ->
-            client.downloadModelIfNeeded(DownloadConditions.Builder().build())
+            client
+                .downloadModelIfNeeded(DownloadConditions.Builder().build())
                 .addOnSuccessListener {
                     if (c.isActive) c.resume(Unit)
-                }
-                .addOnFailureListener { e ->
+                }.addOnFailureListener { e ->
                     if (c.isActive) c.resumeWithException(e)
                 }
         }
