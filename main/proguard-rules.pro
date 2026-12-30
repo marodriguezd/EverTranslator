@@ -74,3 +74,13 @@
 -if interface * { @retrofit2.http.* public *** *(...); }
 -keep,allowoptimization,allowshrinking,allowobfuscation class <3>
 ##### Proguard2 End
+
+# ML Kit internals are not safe to shrink or obfuscate: the libraries
+# wire their model management and recognizers through reflection and
+# service lookup, and the release build broke all three surfaces
+# (model enumeration, model download, text recognition) inside the
+# library while the unminified build works. Keep ML Kit code intact;
+# the app's own code stays minified.
+-keep class com.google.mlkit.** { *; }
+-keep class com.google.android.gms.internal.mlkit_** { *; }
+-keep class com.google.android.gms.internal.mlkit.** { *; }
